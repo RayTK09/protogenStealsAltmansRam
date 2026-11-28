@@ -125,3 +125,7 @@ offset_bottom = 883.0
 layout_mode = 2
 text = "placeholder"
 label_settings = SubResource("LabelSettings_2qw5g")
+
+[node name="wallrunTimer" type="Timer" parent="." unique_id=309350906]
+wait_time = 3.0
+one_shot = true

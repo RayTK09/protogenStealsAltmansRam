@@ -3,14 +3,15 @@ extends CharacterBody3D
 class_name player
 
 const SPEED := 7.0
-const ACCEL := 25.0
 const JUMP_VELOCITY := 6
+const DASH := 15
 
 @onready var global : globals = get_node("/root/Gobals")
 @onready var camera := $Camera3D
 @onready var weapon := $Camera3D/weapons
 @onready var animationPlayer := $AnimationPlayer
 @onready var currentWeaponLabel := $Control/AspectRatioContainer/Label
+@onready var wallrunTimer := $wallrunTimer
 
 var health := 100
 var def := 50
@@ -21,6 +22,8 @@ var currentPlayerState : playerState = playerState.PLAY
 var doubleJump := false
 var canWallrun := true
 var wallNormal
+var lastWallTouched
+var latch := false
 
 enum playerState {
 	PLAY,
@@ -74,7 +77,7 @@ func _input(event: InputEvent) -> void:
 func _physics_process(delta: float) -> void:
 	if currentPlayerState == playerState.PLAY:
 		# Add the gravity.
-		if !is_on_floor() and !is_on_wall():
+		if !is_on_floor():
 			velocity += get_gravity() * delta
 		
 		# Handle jump.
@@ -84,17 +87,29 @@ func _physics_process(delta: float) -> void:
 			velocity.y = JUMP_VELOCITY
 			doubleJump = true
 		
-		if is_on_floor() or is_on_wall():
+		if is_on_floor():
 			doubleJump = false
+			lastWallTouched = null
+			wallrunTimer.stop()
+		elif !is_on_floor() and !is_on_wall():
+			wallrunTimer.stop()
+		
 		
 		var input_dir := Input.get_vector("left", "right", "forward", "backward")
 		var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
 		if direction:
-			velocity.x = move_toward(velocity.x, (SPEED * speedMod) * direction.x, ACCEL * delta)
-			velocity.z = move_toward(velocity.z, (SPEED * speedMod) * direction.z, ACCEL * delta) 
+			#dodge/dash
+			if Input.is_action_just_pressed("dodge"):
+				#var dodgeTween = get_tree().create_tween()
+				#dodgeTween.tween_property($".", "position", position + (DASH * direction), 0.1)
+				velocity.x = DASH * direction.x
+				velocity.z = DASH * direction.z
+			else:
+				velocity.x = SPEED * direction.x
+				velocity.z = SPEED * direction.z
 		else:
-			velocity.x = move_toward(velocity.x, 0, ACCEL * delta)
-			velocity.z = move_toward(velocity.z, 0, ACCEL * delta)
+			velocity.x = 0
+			velocity.z = 0
 		
 		move_and_slide()
 		
@@ -102,17 +117,37 @@ func _physics_process(delta: float) -> void:
 		#thank you garbaj :)
 		#https://www.youtube.com/watch?v=tF36jenSDD4
 		wallrun(direction, delta)
-		print(canWallrun)
+		print(velocity)
+		
 
 
 func wallrun(direction, delta):
-	if is_on_wall() and !is_on_floor() and direction and canWallrun:
-		velocity.y = 0
+	if is_on_wall():
 		wallNormal = get_slide_collision(0)
+	
+	if is_on_wall() and !is_on_floor() and direction and canWallrun and lastWallTouched != wallNormal.get_collider_rid():
+		print("isWallrunning")
+		velocity.y = 0
 		velocity += -wallNormal.get_normal()
+		camera.rotation = lerp(camera.rotation, Vector3(0, 0, deg_to_rad(-15)), 0.5)
+		
+		if wallrunTimer.time_left == 0.0:
+			wallrunTimer.start()
 		
 		if Input.is_action_just_pressed("jump"):
 			canWallrun = false
 			velocity.y = JUMP_VELOCITY
+			doubleJump = false
+			lastWallTouched = wallNormal.get_collider_rid()
+			wallrunTimer.stop()
+			await get_tree().create_timer(2).timeout
+			canWallrun = true
+		
+		if wallrunTimer.time_left <= 0.1:
+			print("timeout")
+			canWallrun = false
+			doubleJump = false
+			lastWallTouched = wallNormal.get_collider_rid()
+			wallrunTimer.stop()
 			await get_tree().create_timer(2).timeout
 			canWallrun = true
