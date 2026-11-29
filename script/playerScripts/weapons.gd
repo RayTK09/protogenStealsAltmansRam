@@ -2,6 +2,7 @@ extends Node3D
 
 class_name weapons
 
+@onready var global : globals = get_node("/root/Gobals")
 @onready var weaponRange := $RayCast3D
 @onready var melee := $Area3D
 @onready var timer := $Timer
@@ -16,17 +17,8 @@ class_name weapons
 @export var timeBetweenShots := 0.1
 @export var reloadTime := 2
 
-var hasWeapons := {
-	meleeWeapon = true,
-	pistol = true,
-	rifle = false,
-	smg = false,
-	shotgun = false,
-	rpg = false
-}
 
 enum weapon {
-	MELEE,
 	PISTOL,
 	ASSULT_RIFLE,
 	SMG,
@@ -60,44 +52,54 @@ func _process(delta: float) -> void:
 				weaponRange.get_collider().health -= damage
 				print(weaponRange.get_collider().health)
 				timer.start()
+	print(currentWeapon)
 
 
 func changeWeapon(changeToWeapon : int):
 	currentWeapon += changeToWeapon
-	checkHasWeapon(changeToWeapon)
+	if currentWeapon == 5:
+		checkHasWeapon(changeToWeapon)
 	if currentWeapon > len(weapon):
 		currentWeapon = len(weapon)
 	elif currentWeapon < 0:
 		currentWeapon = 0
 	match currentWeapon:
-		weapon.MELEE:
-			damage = 20
-			weaponName = ""
 		weapon.PISTOL:
 			damage = 10
 			weaponName = "Pistol"
 		weapon.ASSULT_RIFLE:
-			damage = 20
-			weaponName = "Assult Rifle"
+			if global.rifle:
+				damage = 20
+				weaponName = "Assult Rifle"
+			else:
+				currentWeapon += changeToWeapon
+				changeWeapon(changeToWeapon)
 		weapon.SMG:
-			damage = 15
-			weaponName = "SMG"
+			if global.smg:
+				damage = 15
+				weaponName = "SMG"
+			else:
+				currentWeapon += changeToWeapon
+				changeWeapon(changeToWeapon)
 		weapon.SHOTGUN:
-			damage = 25
-			weaponName = "Shotgun"
+			if global.shotgun:
+				damage = 25
+				weaponName = "Shotgun"
+			else:
+				currentWeapon += changeToWeapon
+				changeWeapon(changeToWeapon)
 		weapon.ROCKET_LAUNCHER:
-			damage = 120
-			weaponName = "RPG"
+			if global.rpg:
+				damage = 120
+				weaponName = "RPG"
+			else:
+				currentWeapon += changeToWeapon
+				changeWeapon(changeToWeapon)
 
 
 func checkHasWeapon(changeToWeapon : int):
-	if currentWeapon == 2 and hasWeapons.get("rifle") == false:
-		currentWeapon += changeToWeapon
-	if currentWeapon == 3 and hasWeapons.get("smg") == false:
-		currentWeapon += changeToWeapon
-	if currentWeapon == 4 and hasWeapons.get("shotgun") == false:
-		currentWeapon += changeToWeapon
-	if currentWeapon == 5 and hasWeapons.get("rpg") == false:
-		currentWeapon += changeToWeapon
-	if currentWeapon == 6:
-		currentWeapon = weapon.PISTOL
+	var topWeapon := [global.rpg, global.shotgun, global.smg, global.rifle, global.pistol]
+	for i in topWeapon.size():
+		if topWeapon[i] == true:
+			currentWeapon = abs(i - 4)
+			return

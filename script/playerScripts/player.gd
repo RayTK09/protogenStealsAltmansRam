@@ -39,7 +39,7 @@ enum playerState {
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-	weapon.currentWeapon = 1
+	weapon.currentWeapon = weapon.weapon.PISTOL
 	currentWeaponLabel.text = weapon.weaponName
 
 

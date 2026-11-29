@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://nwf3gw3x7a60"]
+
+[ext_resource type="Script" uid="uid://cs35uq4pdq213" path="res://script/weaponPickup.gd" id="1_f7ns1"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_2qw5g"]
+size = Vector3(0.8, 0.3, 0.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2qw5g"]
+size = Vector3(1, 0.4, 0.90000004)
+
+[node name="weaponPickup" type="Node3D" unique_id=1963500979]
+script = ExtResource("1_f7ns1")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=203952770]
+collision_layer = 4
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Area3D" unique_id=1243335516]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.9802322e-08, 0.049999982, -0.050000012)
+mesh = SubResource("BoxMesh_2qw5g")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1959722085]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.10000004, -0.049999967)
+shape = SubResource("BoxShape3D_2qw5g")
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]

@@ -97,6 +97,7 @@ dodge={
 
 3d_physics/layer_1="wallCollision"
 3d_physics/layer_2="enemyDetection"
+3d_physics/layer_3="weaponPickup"
 
 [physics]
 

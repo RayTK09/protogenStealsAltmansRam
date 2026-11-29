@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://dvvg307gmlhc6" path="res://scenes/playerStuff/player.tscn" id="1_errlg"]
 [ext_resource type="PackedScene" uid="uid://bqwhgpw8dsxoa" path="res://scenes/enemy_test.tscn" id="2_bl13t"]
+[ext_resource type="PackedScene" uid="uid://nwf3gw3x7a60" path="res://scenes/playerStuff/weaponPickup.tscn" id="3_iyx0m"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_bl13t"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -76,3 +77,18 @@ shape = SubResource("BoxShape3D_78ya6")
 [node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D2" unique_id=1520446108]
 transform = Transform3D(2, 0, 0, 0, 0.99999994, 0, 0, 0, 6.7000003, 0, -2.0000002, 0.03339844)
 mesh = SubResource("PlaneMesh_2qw5g")
+
+[node name="weaponPickup" parent="." unique_id=1963500979 instance=ExtResource("3_iyx0m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, -5)
+
+[node name="weaponPickup2" parent="." unique_id=959502909 instance=ExtResource("3_iyx0m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9, 0.3, -5)
+whichWeapon = 1
+
+[node name="weaponPickup3" parent="." unique_id=611727442 instance=ExtResource("3_iyx0m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.3, -5)
+whichWeapon = 2
+
+[node name="weaponPickup4" parent="." unique_id=167350240 instance=ExtResource("3_iyx0m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.3, -5)
+whichWeapon = 3

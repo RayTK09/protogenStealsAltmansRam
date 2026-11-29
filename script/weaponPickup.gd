@@ -1,0 +1,38 @@
+extends Node3D
+
+@onready var collectBox := $Area3D
+@onready var global : globals = get_node("/root/Gobals")
+@onready var mesh := $Area3D/MeshInstance3D
+
+@export var whichWeapon := weapon.RIFLE
+
+enum weapon {
+	RIFLE,
+	SMG,
+	SHOTGUN,
+	RPG
+}
+
+
+func _process(delta: float) -> void:
+	mesh.rotate_y(5 * delta)
+
+
+func _on_area_3d_body_entered(body: Node3D) -> void:
+	match whichWeapon:
+		weapon.RIFLE:
+			if global.rifle == false:
+				global.rifle = true
+				queue_free()
+		weapon.SMG:
+			if global.smg == false:
+				global.smg = true
+				queue_free()
+		weapon.SHOTGUN:
+			if global.shotgun == false:
+				global.shotgun = true
+				queue_free()
+		weapon.RPG:
+			if global.rpg == false:
+				global.rpg = true
+				queue_free()
