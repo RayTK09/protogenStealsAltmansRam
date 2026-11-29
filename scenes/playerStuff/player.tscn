@@ -34,7 +34,7 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("Camera3D:position")
+tracks/2/path = NodePath("zPivot/Camera3D:position")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
@@ -74,7 +74,7 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("Camera3D:position")
+tracks/2/path = NodePath("zPivot/Camera3D:position")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
@@ -99,11 +99,13 @@ script = ExtResource("1_3vyb7")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1210811836]
 shape = SubResource("CapsuleShape3D_2qw5g")
 
-[node name="Camera3D" type="Camera3D" parent="." unique_id=1127335141]
+[node name="zPivot" type="Node3D" parent="." unique_id=1389736319]
+
+[node name="Camera3D" type="Camera3D" parent="zPivot" unique_id=1127335141]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 fov = 90.0
 
-[node name="weapons" parent="Camera3D" unique_id=1990929830 instance=ExtResource("2_gjgum")]
+[node name="weapons" parent="zPivot/Camera3D" unique_id=1990929830 instance=ExtResource("2_gjgum")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, -0.5, -0.4)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1668722399]
@@ -129,3 +131,11 @@ label_settings = SubResource("LabelSettings_2qw5g")
 [node name="wallrunTimer" type="Timer" parent="." unique_id=309350906]
 wait_time = 3.0
 one_shot = true
+
+[node name="detectwallLeft" type="RayCast3D" parent="." unique_id=106197331]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 0, 0)
+target_position = Vector3(-1, 0, 0)
+
+[node name="detectwallRight" type="RayCast3D" parent="." unique_id=1272112101]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0, 0)
+target_position = Vector3(1, 0, 0)

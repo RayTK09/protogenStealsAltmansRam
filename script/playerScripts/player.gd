@@ -7,11 +7,14 @@ const JUMP_VELOCITY := 6
 const DASH := 15
 
 @onready var global : globals = get_node("/root/Gobals")
-@onready var camera := $Camera3D
-@onready var weapon := $Camera3D/weapons
+@onready var camZPivot := $zPivot
+@onready var camera := $zPivot/Camera3D
+@onready var weapon := $zPivot/Camera3D/weapons
 @onready var animationPlayer := $AnimationPlayer
 @onready var currentWeaponLabel := $Control/AspectRatioContainer/Label
 @onready var wallrunTimer := $wallrunTimer
+@onready var detectLeft := $detectwallLeft
+@onready var detectRight := $detectwallRight
 
 var health := 100
 var def := 50
@@ -24,6 +27,7 @@ var canWallrun := true
 var wallNormal
 var lastWallTouched
 var latch := false
+var wallrunning := false
 
 enum playerState {
 	PLAY,
@@ -93,20 +97,21 @@ func _physics_process(delta: float) -> void:
 			wallrunTimer.stop()
 		elif !is_on_floor() and !is_on_wall():
 			wallrunTimer.stop()
+			wallrunning = false
+			
+		if !wallrunning:
+			camZPivot.rotation.z = 0
 		
 		
 		var input_dir := Input.get_vector("left", "right", "forward", "backward")
 		var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
-		if direction:
-			#dodge/dash
-			if Input.is_action_just_pressed("dodge"):
-				#var dodgeTween = get_tree().create_tween()
-				#dodgeTween.tween_property($".", "position", position + (DASH * direction), 0.1)
-				velocity.x = DASH * direction.x
-				velocity.z = DASH * direction.z
-			else:
-				velocity.x = SPEED * direction.x
-				velocity.z = SPEED * direction.z
+		#dodge/dash
+		if Input.is_action_just_pressed("dodge"):
+			var dodgeTween = get_tree().create_tween()
+			dodgeTween.tween_property($".", "velocity", velocity + (DASH * direction), 0.1)
+		elif direction:
+			velocity.x = SPEED * direction.x
+			velocity.z = SPEED * direction.z
 		else:
 			velocity.x = 0
 			velocity.z = 0
@@ -117,8 +122,8 @@ func _physics_process(delta: float) -> void:
 		#thank you garbaj :)
 		#https://www.youtube.com/watch?v=tF36jenSDD4
 		wallrun(direction, delta)
-		print(velocity)
-		
+		#originally was going to use the dot product of the player and the wall to change the lean direction.
+		#it did not work out
 
 
 func wallrun(direction, delta):
@@ -129,7 +134,12 @@ func wallrun(direction, delta):
 		print("isWallrunning")
 		velocity.y = 0
 		velocity += -wallNormal.get_normal()
-		camera.rotation = lerp(camera.rotation, Vector3(0, 0, deg_to_rad(-15)), 0.5)
+		wallrunning = true
+		
+		if detectLeft.is_colliding():
+			camZPivot.rotation.z = deg_to_rad(-15)
+		elif detectRight.is_colliding():
+			camZPivot.rotation.z = deg_to_rad(15)
 		
 		if wallrunTimer.time_left == 0.0:
 			wallrunTimer.start()
@@ -140,6 +150,7 @@ func wallrun(direction, delta):
 			doubleJump = false
 			lastWallTouched = wallNormal.get_collider_rid()
 			wallrunTimer.stop()
+			wallrunning = false
 			await get_tree().create_timer(2).timeout
 			canWallrun = true
 		
@@ -149,5 +160,6 @@ func wallrun(direction, delta):
 			doubleJump = false
 			lastWallTouched = wallNormal.get_collider_rid()
 			wallrunTimer.stop()
+			wallrunning = false
 			await get_tree().create_timer(2).timeout
 			canWallrun = true
