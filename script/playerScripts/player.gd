@@ -4,7 +4,7 @@ class_name player
 
 const SPEED := 7.0
 const JUMP_VELOCITY := 6
-const DASH := 15
+const DASH := 20
 
 @onready var global : globals = get_node("/root/Gobals")
 @onready var camZPivot := $zPivot
@@ -16,6 +16,7 @@ const DASH := 15
 @onready var detectLeft := $detectwallLeft
 @onready var detectRight := $detectwallRight
 
+var currentSpeed := SPEED
 var health := 100
 var def := 50
 var rotY : float
@@ -106,12 +107,14 @@ func _physics_process(delta: float) -> void:
 		var input_dir := Input.get_vector("left", "right", "forward", "backward")
 		var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
 		#dodge/dash
-		if Input.is_action_just_pressed("dodge"):
-			var dodgeTween = get_tree().create_tween()
-			dodgeTween.tween_property($".", "velocity", velocity + (DASH * direction), 0.1)
-		elif direction:
-			velocity.x = SPEED * direction.x
-			velocity.z = SPEED * direction.z
+		if Input.is_action_just_pressed("dodge") and $dodgeCooldown.is_stopped():
+			$dodgeCooldown.start()
+			currentSpeed = DASH
+			await get_tree().create_timer(0.2).timeout
+			currentSpeed = SPEED
+		if direction:
+			velocity.x = currentSpeed * direction.x
+			velocity.z = currentSpeed * direction.z
 		else:
 			velocity.x = 0
 			velocity.z = 0
@@ -122,11 +125,10 @@ func _physics_process(delta: float) -> void:
 		#thank you garbaj :)
 		#https://www.youtube.com/watch?v=tF36jenSDD4
 		wallrun(direction, delta)
-		#originally was going to use the dot product of the player and the wall to change the lean direction.
-		#it did not work out
 
 
 func wallrun(direction, delta):
+	camZPivot.rotation.z = lerpf(camZPivot.rotation.z , 0, 0.3)
 	if is_on_wall():
 		wallNormal = get_slide_collision(0)
 	
@@ -136,10 +138,13 @@ func wallrun(direction, delta):
 		velocity += -wallNormal.get_normal()
 		wallrunning = true
 		
+		#originally was going to use the dot product of the player and the wall to change the lean direction.
+		#it did not work out
+		camZPivot.rotation.z = clampf(camZPivot.rotation.z, deg_to_rad(-15), deg_to_rad(15))
 		if detectLeft.is_colliding():
-			camZPivot.rotation.z = deg_to_rad(-15)
+			camZPivot.rotation.z = lerpf(camZPivot.rotation.z ,deg_to_rad(-15), 0.3)
 		elif detectRight.is_colliding():
-			camZPivot.rotation.z = deg_to_rad(15)
+			camZPivot.rotation.z = lerpf(camZPivot.rotation.z ,deg_to_rad(15), 0.3)
 		
 		if wallrunTimer.time_left == 0.0:
 			wallrunTimer.start()
@@ -151,7 +156,8 @@ func wallrun(direction, delta):
 			lastWallTouched = wallNormal.get_collider_rid()
 			wallrunTimer.stop()
 			wallrunning = false
-			await get_tree().create_timer(2).timeout
+			camZPivot.rotation.z = lerpf(camZPivot.rotation.z , 0, 0.3)
+			await get_tree().create_timer(0.1).timeout
 			canWallrun = true
 		
 		if wallrunTimer.time_left <= 0.1:
@@ -161,5 +167,6 @@ func wallrun(direction, delta):
 			lastWallTouched = wallNormal.get_collider_rid()
 			wallrunTimer.stop()
 			wallrunning = false
-			await get_tree().create_timer(2).timeout
+			camZPivot.rotation.z = lerpf(camZPivot.rotation.z , 0, 0.3)
+			await get_tree().create_timer(0.1).timeout
 			canWallrun = true
