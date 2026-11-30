@@ -12,7 +12,8 @@ LMB to fire<br>
 mousewheel to change weapons<br>
 R to reload<br>
 SHIFT to dash<br>
-go up to a wall to wallrun
+go up to a wall to wallrun<br>
+also pick up the "guns" from the floor.
 
 # Download link
 https://github.com/RayTK09/protogenStealsAltmansRam/releases/tag/v0.1
