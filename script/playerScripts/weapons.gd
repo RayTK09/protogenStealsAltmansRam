@@ -50,8 +50,11 @@ func _input(event: InputEvent) -> void:
 		if weaponRange.get_collider() == null:
 			pass
 		else:
-			weaponRange.get_collider().health -= damage
-			print(weaponRange.get_collider().health)
+			if currentWeapon == weapon.ROCKET_LAUNCHER:
+				pass
+			else:
+				weaponRange.get_collider().health -= damage
+				print(weaponRange.get_collider().health)
 		timer.start()
 
 

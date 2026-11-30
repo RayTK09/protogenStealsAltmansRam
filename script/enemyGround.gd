@@ -7,7 +7,7 @@ const ACCEL := 3.0
 @onready var mesh := $CollisionShape3D/MeshInstance3D
 @onready var shootTimer := $shootTimer
 @onready var bullet := preload("res://scenes/bullet.tscn")
-@onready var activeBullets := $CollisionShape3D/MeshInstance3D/activeBullets
+@onready var activeBullets := $activeBullets
 
 @export var player : player
 @export var enemyType : String
@@ -66,3 +66,7 @@ func _on_shoot_timer_timeout() -> void:
 	activeBullets.add_child(currentBullet)
 	currentBullet.player = player
 	currentBullet.shootDirection(player.position)
+
+
+func changeHealth(damage : int):
+	health += damage

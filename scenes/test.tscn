@@ -98,6 +98,6 @@ whichWeapon = 1
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.3, -5)
 whichWeapon = 2
 
-[node name="weaponPickup4" parent="." unique_id=167350240 instance=ExtResource("3_iyx0m")]
+[node name="weaponPickup4" parent="." unique_id=8567704 instance=ExtResource("3_iyx0m")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.3, -5)
 whichWeapon = 3

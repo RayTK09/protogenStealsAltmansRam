@@ -11,19 +11,27 @@ const DASH := 20
 @onready var camera := $zPivot/Camera3D
 @onready var weapon := $zPivot/Camera3D/weapons
 @onready var animationPlayer := $AnimationPlayer
+#labels
 @onready var currentWeaponLabel := $Control/AspectRatioContainer/Label
 @onready var currentAmmo := $Control/AspectRatioContainer/ammo
+@onready var printHealth := $Control/AspectRatioContainer/health
+@onready var printDefense := $Control/AspectRatioContainer/defense
+#wallrun stuff
 @onready var wallrunTimer := $wallrunTimer
 @onready var detectLeft := $detectwallLeft
 @onready var detectRight := $detectwallRight
+#rockets
+@onready var rocketNode := $rocket
+@onready var bullet := preload("res://scenes/bullet.tscn")
 
-var currentSpeed := SPEED
-var speedMod := 1.0
 var health := 100
 var defense := 50
+var currentSpeed := SPEED
+var speedMod := 1.0
 var rotY : float
 var rotX : float
 var currentPlayerState : playerState = playerState.PLAY
+#more wallrun stuff
 var doubleJump := false
 var canWallrun := true
 var wallNormal
@@ -43,6 +51,8 @@ func _ready() -> void:
 	weapon.currentWeapon = weapon.weapon.PISTOL
 	currentWeaponLabel.text = weapon.weaponName
 	currentAmmo.text = str(weapon.ammo)
+	printHealth.text = "health: " + str(health)
+	printDefense.text = "defense: " + str(defense)
 
 
 func _input(event: InputEvent) -> void:
@@ -71,6 +81,7 @@ func _input(event: InputEvent) -> void:
 		animationPlayer.play_backwards("crouch")
 		speedMod = 1
 	
+	#change weapons
 	if Input.is_action_just_pressed("changeWeaponNext") and weapon.scrollTimeout.is_stopped():
 		weapon.changeWeapon(1)
 		weapon.scrollTimeout.start()
@@ -79,6 +90,16 @@ func _input(event: InputEvent) -> void:
 		weapon.changeWeapon(-1)
 		weapon.scrollTimeout.start()
 		currentWeaponLabel.text = weapon.weaponName
+	
+	#rockets
+	if Input.is_action_just_pressed("fire") and weapon.currentWeapon == weapon.weapon.ROCKET_LAUNCHER and weapon.reloadTimer.is_stopped():
+		var rocket : bullets = bullet.instantiate()
+		rocket.bulletType = rocket.type.EXPLOSIVE
+		rocket.isPlayerShooting = true
+		rocket.damage = -80
+		get_parent().add_child(rocket)
+		rocket.global_position = rocketNode.global_position
+		rocket.direction = -camera.global_transform.basis.z
 
 
 func _physics_process(delta: float) -> void:
@@ -178,9 +199,11 @@ func wallrun(direction, delta):
 
 func changeHealth(damage : int):
 	if defense != 0:
+		defense += damage
 		if defense < 0:
 			defense = 0
-		else:
-			defense += damage
 	else:
 		health += damage
+	
+	printHealth.text = "health: " + str(health)
+	printDefense.text = "defense: " + str(defense)

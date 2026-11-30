@@ -93,6 +93,14 @@ _data = {
 [sub_resource type="LabelSettings" id="LabelSettings_2qw5g"]
 font_size = 60
 
+[sub_resource type="LabelSettings" id="LabelSettings_78ya6"]
+font_size = 60
+font_color = Color(0.74658525, 2.0094587e-06, 8.663535e-07, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_gjgum"]
+font_size = 60
+font_color = Color(0, 0.7921569, 1, 1)
+
 [node name="player" type="CharacterBody3D" unique_id=1397619536]
 collision_layer = 9
 collision_mask = 5
@@ -139,6 +147,23 @@ text = "placeholder"
 label_settings = SubResource("LabelSettings_2qw5g")
 horizontal_alignment = 1
 
+[node name="health" type="Label" parent="Control/AspectRatioContainer" unique_id=479016134]
+custom_maximum_size = Vector2(300, -1)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(-30, -700)
+text = "Health:"
+label_settings = SubResource("LabelSettings_78ya6")
+horizontal_alignment = 1
+
+[node name="defense" type="Label" parent="Control/AspectRatioContainer" unique_id=1265819659]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(-30, -615)
+text = "Defense:"
+label_settings = SubResource("LabelSettings_gjgum")
+horizontal_alignment = 1
+
 [node name="crosshair" type="AspectRatioContainer" parent="Control" unique_id=1041610994]
 layout_mode = 0
 offset_left = 950.0
@@ -164,3 +189,6 @@ target_position = Vector3(1, 0, 0)
 [node name="dodgeCooldown" type="Timer" parent="." unique_id=248475690]
 wait_time = 0.5
 one_shot = true
+
+[node name="rocket" type="Node3D" parent="." unique_id=1316741395]
+transform = Transform3D(0.8660254, 0, 0.5, 0, 1, 0, -0.5, 0, 0.8660254, 0.4, 1.4901161e-08, -1.4000001)

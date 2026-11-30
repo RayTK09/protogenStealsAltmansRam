@@ -15,6 +15,7 @@ points = PackedVector3Array(0, 0, 0, -10, -1, -20, 10, -1, -20, 10, 10, -20, -10
 [node name="enemyTest" type="CharacterBody3D" unique_id=146386525]
 collision_layer = 2
 script = ExtResource("1_y7jog")
+enemyType = null
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=617028326]
 shape = SubResource("CapsuleShape3D_2qw5g")
@@ -33,9 +34,6 @@ shape = SubResource("BoxShape3D_y7jog")
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="CollisionShape3D/MeshInstance3D/playerDetect" unique_id=1825474241]
 shape = SubResource("ConvexPolygonShape3D_2qw5g")
 
-[node name="activeBullets" type="Node3D" parent="CollisionShape3D/MeshInstance3D" unique_id=386193505]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4901161e-08, -1)
-
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=263217497]
 target_desired_distance = 3.0
 debug_enabled = true
@@ -43,6 +41,8 @@ debug_enabled = true
 [node name="shootTimer" type="Timer" parent="." unique_id=1909512403]
 wait_time = 2.0
 one_shot = true
+
+[node name="activeBullets" type="Node3D" parent="." unique_id=386193505]
 
 [connection signal="body_entered" from="CollisionShape3D/MeshInstance3D/playerDetect" to="." method="_on_player_detect_body_entered"]
 [connection signal="timeout" from="shootTimer" to="." method="_on_shoot_timer_timeout"]

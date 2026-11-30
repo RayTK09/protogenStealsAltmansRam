@@ -3,6 +3,7 @@ extends RigidBody3D
 class_name bullets
 
 @onready var checkCollision := $checkCollision
+@onready var explosionRadius := $explosionRadius
 
 @export var bulletType := type.BULLET
 @export var damage := -10
@@ -10,6 +11,7 @@ class_name bullets
 
 var direction
 var player
+var isPlayerShooting := false
 
 enum type {
 	BULLET,
@@ -19,16 +21,37 @@ enum type {
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
-	linear_velocity = direction * speed
-	var colliding = checkCollision.get_overlapping_bodies()
-	if colliding != []:
-		if colliding[0].get("name") == "player":
-			player.changeHealth(damage)
+	if !isPlayerShooting:
+		linear_velocity = direction * speed
+		var colliding = checkCollision.get_overlapping_bodies()
+		if colliding != []:
+			if colliding[0].get("name") == "player":
+				player.changeHealth(damage)
+				queue_free()
+			else:
+				queue_free()
+				if position.x > 500 or position.x < -500 or position.y > 500 or position.z > 500 or position.z < -500:
+					queue_free()
+					print("too far, deleting.")
+	else:
+		linear_velocity = direction * speed
+		var colliding = checkCollision.get_overlapping_bodies()
+		if colliding != []:
+			explosionRadius.monitoring = true
+			linear_velocity = Vector3(0, 0, 0)
+			for i in explosionRadius.get_overlapping_bodies().size():
+				var bodies : Array = explosionRadius.get_overlapping_bodies()
+				#thanks to this thread
+				#https://forum.godotengine.org/t/how-do-you-repel-objects-away-form-a-area2d-when-the-objects-are-inside-it/63590
+				var diff = global_position - bodies[i].global_position
+				bodies[i].velocity = diff.normalized() * delta * -1000
+				bodies[i].changeHealth(damage)
+			await get_tree().physics_frame
 			queue_free()
-		else:
+		if position.x > 500 or position.x < -500 or position.y > 500 or position.z > 500 or position.z < -500:
 			queue_free()
-
+			print("too far, deleting.")
 
 func shootDirection(playerPosition : Vector3):
 	direction = global_position.direction_to(playerPosition)
-	print(direction)
+	look_at(playerPosition)
