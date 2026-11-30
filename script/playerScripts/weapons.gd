@@ -2,12 +2,18 @@ extends Node3D
 
 class_name weapons
 
+const PISTOL_AMMO := 17
+const RIFLE_AMMO := 30
+const SMG_AMMO := 45
+const SHOTGUN_AMMO := 12
+const RPG_AMMO := 1
+
 @onready var global : globals = get_node("/root/Gobals")
 @onready var weaponRange := $RayCast3D
-@onready var melee := $Area3D
 @onready var timer := $Timer
 @onready var reloadTimer := $reloadTimer
 @onready var scrollTimeout := $scrollTimer
+@onready var mesh := $MeshInstance3D
 
 @export var weaponName := "Pistol"
 @export var currentWeapon := weapon.PISTOL
@@ -17,6 +23,11 @@ class_name weapons
 @export var timeBetweenShots := 0.1
 @export var reloadTime := 2
 
+var currentPistolAmmo := PISTOL_AMMO
+var currentRifleAmmo := RIFLE_AMMO
+var currentSmgAmmo := SMG_AMMO
+var currentShotgunAmmo := SHOTGUN_AMMO
+var currentRpgAmmo := RPG_AMMO
 
 enum weapon {
 	PISTOL,
@@ -34,43 +45,66 @@ func _ready() -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if Input.is_action_just_pressed("fire") and timer.is_stopped():
+	if Input.is_action_just_pressed("fire") and timer.is_stopped() and reloadTimer.is_stopped():
+		ammo -= 1
 		if weaponRange.get_collider() == null:
 			pass
 		else:
 			weaponRange.get_collider().health -= damage
 			print(weaponRange.get_collider().health)
-			timer.start()
+		timer.start()
 
 
 func _process(delta: float) -> void:
-	if Input.is_action_pressed("fire") and timer.is_stopped():
-		if weaponRange.get_collider() == null:
-			pass
-		else:
-			if currentWeapon == weapon.ASSULT_RIFLE or currentWeapon == weapon.SMG:
+	if currentWeapon == weapon.ASSULT_RIFLE or currentWeapon == weapon.SMG:
+		if Input.is_action_pressed("fire") and timer.is_stopped() and reloadTimer.is_stopped():
+			ammo -= 1
+			if weaponRange.get_collider() == null:
+				pass
+			else:
 				weaponRange.get_collider().health -= damage
 				print(weaponRange.get_collider().health)
-				timer.start()
-	print(currentWeapon)
+			timer.start()
+	#print(ammo)
+	
+	if ammo <= 0 and reloadTimer.is_stopped() or Input.is_action_just_pressed("reload") and reloadTimer.is_stopped():
+		reloadTimer.start()
+	
+	if reloadTimer.time_left != 0:
+		mesh.rotation.x = lerp(mesh.rotation.x, 4 * PI, 0.02)
+	
 
 
 func changeWeapon(changeToWeapon : int):
+	#save current ammo
+	match currentWeapon:
+		weapon.PISTOL:
+			currentPistolAmmo = ammo
+		weapon.ASSULT_RIFLE:
+			currentRifleAmmo = ammo
+		weapon.SMG:
+			currentSmgAmmo = ammo
+		weapon.SHOTGUN:
+			currentShotgunAmmo = ammo
+		weapon.ROCKET_LAUNCHER:
+			currentRpgAmmo = ammo
+			
 	currentWeapon += changeToWeapon
-	if currentWeapon == 5:
-		checkHasWeapon(changeToWeapon)
 	if currentWeapon > len(weapon):
 		currentWeapon = len(weapon)
 	elif currentWeapon < 0:
 		currentWeapon = 0
+	
 	match currentWeapon:
 		weapon.PISTOL:
 			damage = 10
 			weaponName = "Pistol"
+			ammo = currentPistolAmmo
 		weapon.ASSULT_RIFLE:
 			if global.rifle:
 				damage = 20
 				weaponName = "Assult Rifle"
+				ammo = currentRifleAmmo
 			else:
 				currentWeapon += changeToWeapon
 				changeWeapon(changeToWeapon)
@@ -78,6 +112,7 @@ func changeWeapon(changeToWeapon : int):
 			if global.smg:
 				damage = 15
 				weaponName = "SMG"
+				ammo = currentSmgAmmo
 			else:
 				currentWeapon += changeToWeapon
 				changeWeapon(changeToWeapon)
@@ -85,6 +120,7 @@ func changeWeapon(changeToWeapon : int):
 			if global.shotgun:
 				damage = 25
 				weaponName = "Shotgun"
+				ammo = currentShotgunAmmo
 			else:
 				currentWeapon += changeToWeapon
 				changeWeapon(changeToWeapon)
@@ -92,9 +128,12 @@ func changeWeapon(changeToWeapon : int):
 			if global.rpg:
 				damage = 120
 				weaponName = "RPG"
+				ammo = currentRpgAmmo
 			else:
 				currentWeapon += changeToWeapon
 				changeWeapon(changeToWeapon)
+	if currentWeapon == 5:
+		checkHasWeapon(changeToWeapon)
 
 
 func checkHasWeapon(changeToWeapon : int):
@@ -103,3 +142,18 @@ func checkHasWeapon(changeToWeapon : int):
 		if topWeapon[i] == true:
 			currentWeapon = abs(i - 4)
 			return
+
+
+func _on_reload_timer_timeout() -> void:
+	match currentWeapon:
+		weapon.PISTOL:
+			ammo = PISTOL_AMMO
+		weapon.ASSULT_RIFLE:
+			ammo = RIFLE_AMMO
+		weapon.SMG:
+			ammo = SMG_AMMO
+		weapon.SHOTGUN:
+			ammo = SHOTGUN_AMMO
+		weapon.ROCKET_LAUNCHER:
+			ammo = RPG_AMMO
+	mesh.transform.basis = Basis()

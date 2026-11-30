@@ -94,6 +94,7 @@ _data = {
 font_size = 60
 
 [node name="player" type="CharacterBody3D" unique_id=1397619536]
+collision_layer = 9
 collision_mask = 5
 script = ExtResource("1_3vyb7")
 
@@ -120,14 +121,33 @@ offset_bottom = 40.0
 
 [node name="AspectRatioContainer" type="AspectRatioContainer" parent="Control" unique_id=42109893]
 layout_mode = 0
+offset_left = 40.0
 offset_top = 800.0
-offset_right = 343.0
+offset_right = 383.0
 offset_bottom = 883.0
 
 [node name="Label" type="Label" parent="Control/AspectRatioContainer" unique_id=204068676]
 layout_mode = 2
 text = "placeholder"
 label_settings = SubResource("LabelSettings_2qw5g")
+
+[node name="ammo" type="Label" parent="Control/AspectRatioContainer" unique_id=460732797]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 100)
+text = "placeholder"
+label_settings = SubResource("LabelSettings_2qw5g")
+horizontal_alignment = 1
+
+[node name="crosshair" type="AspectRatioContainer" parent="Control" unique_id=1041610994]
+layout_mode = 0
+offset_left = 950.0
+offset_top = 530.0
+offset_right = 960.0
+offset_bottom = 540.0
+
+[node name="ColorRect" type="ColorRect" parent="Control/crosshair" unique_id=2078359656]
+layout_mode = 2
 
 [node name="wallrunTimer" type="Timer" parent="." unique_id=309350906]
 wait_time = 3.0

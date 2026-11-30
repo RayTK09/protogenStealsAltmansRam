@@ -12,16 +12,17 @@ const DASH := 20
 @onready var weapon := $zPivot/Camera3D/weapons
 @onready var animationPlayer := $AnimationPlayer
 @onready var currentWeaponLabel := $Control/AspectRatioContainer/Label
+@onready var currentAmmo := $Control/AspectRatioContainer/ammo
 @onready var wallrunTimer := $wallrunTimer
 @onready var detectLeft := $detectwallLeft
 @onready var detectRight := $detectwallRight
 
 var currentSpeed := SPEED
+var speedMod := 1.0
 var health := 100
-var def := 50
+var defense := 50
 var rotY : float
 var rotX : float
-var speedMod := 1.0
 var currentPlayerState : playerState = playerState.PLAY
 var doubleJump := false
 var canWallrun := true
@@ -41,6 +42,7 @@ func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	weapon.currentWeapon = weapon.weapon.PISTOL
 	currentWeaponLabel.text = weapon.weaponName
+	currentAmmo.text = str(weapon.ammo)
 
 
 func _input(event: InputEvent) -> void:
@@ -84,6 +86,8 @@ func _physics_process(delta: float) -> void:
 		# Add the gravity.
 		if !is_on_floor():
 			velocity += get_gravity() * delta
+		
+		currentAmmo.text = str(weapon.ammo)
 		
 		# Handle jump.
 		if Input.is_action_just_pressed("jump") and is_on_floor():
@@ -133,7 +137,7 @@ func wallrun(direction, delta):
 		wallNormal = get_slide_collision(0)
 	
 	if is_on_wall() and !is_on_floor() and direction and canWallrun and lastWallTouched != wallNormal.get_collider_rid():
-		print("isWallrunning")
+		#print("isWallrunning")
 		velocity.y = 0
 		velocity += -wallNormal.get_normal()
 		wallrunning = true
@@ -161,7 +165,7 @@ func wallrun(direction, delta):
 			canWallrun = true
 		
 		if wallrunTimer.time_left <= 0.1:
-			print("timeout")
+			#print("timeout")
 			canWallrun = false
 			doubleJump = false
 			lastWallTouched = wallNormal.get_collider_rid()
@@ -170,3 +174,13 @@ func wallrun(direction, delta):
 			camZPivot.rotation.z = lerpf(camZPivot.rotation.z , 0, 0.3)
 			await get_tree().create_timer(0.1).timeout
 			canWallrun = true
+
+
+func changeHealth(damage : int):
+	if defense != 0:
+		if defense < 0:
+			defense = 0
+		else:
+			defense += damage
+	else:
+		health += damage
