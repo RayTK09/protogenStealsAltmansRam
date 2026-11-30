@@ -2,7 +2,8 @@
 
 You're a protogen, you're tired of the ram crisis. **Time to take it back**
 
-### I was inspired by jaivi00134's ram altman drawing to make this. GIVE US OUR RAM, ALTMAN.
+### I was inspired by jaivi00134's ram altman drawing to make this. and also general frustration with ai taking all of the ram on the planet and making everything so expensive
+can't believe that framework has had to up their prices **AGAIN.**
 
 # how to play
 WASD to move<br>
