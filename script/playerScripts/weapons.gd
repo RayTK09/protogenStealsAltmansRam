@@ -78,7 +78,7 @@ func _process(delta: float) -> void:
 	
 
 
-func changeWeapon(changeToWeapon : int):
+func changeWeapon(changeToWeapon : int, usingNumbers : bool):
 	#save current ammo
 	match currentWeapon:
 		weapon.PISTOL:
@@ -91,52 +91,89 @@ func changeWeapon(changeToWeapon : int):
 			currentShotgunAmmo = ammo
 		weapon.ROCKET_LAUNCHER:
 			currentRpgAmmo = ammo
-			
-	currentWeapon += changeToWeapon
-	if currentWeapon > len(weapon):
-		currentWeapon = len(weapon)
-	elif currentWeapon < 0:
-		currentWeapon = 0
 	
-	match currentWeapon:
-		weapon.PISTOL:
-			damage = 10
-			weaponName = "Pistol"
-			ammo = currentPistolAmmo
-		weapon.ASSULT_RIFLE:
-			if global.rifle:
-				damage = 20
-				weaponName = "Assult Rifle"
-				ammo = currentRifleAmmo
-			else:
-				currentWeapon += changeToWeapon
-				changeWeapon(changeToWeapon)
-		weapon.SMG:
-			if global.smg:
-				damage = 15
-				weaponName = "SMG"
-				ammo = currentSmgAmmo
-			else:
-				currentWeapon += changeToWeapon
-				changeWeapon(changeToWeapon)
-		weapon.SHOTGUN:
-			if global.shotgun:
-				damage = 25
-				weaponName = "Shotgun"
-				ammo = currentShotgunAmmo
-			else:
-				currentWeapon += changeToWeapon
-				changeWeapon(changeToWeapon)
-		weapon.ROCKET_LAUNCHER:
-			if global.rpg:
-				damage = 120
-				weaponName = "RPG"
-				ammo = currentRpgAmmo
-			else:
-				currentWeapon += changeToWeapon
-				changeWeapon(changeToWeapon)
-	if currentWeapon == 5:
-		checkHasWeapon(changeToWeapon)
+	if usingNumbers:
+		var lastWeapon = currentWeapon
+		currentWeapon = changeToWeapon
+		match currentWeapon:
+			weapon.PISTOL:
+				damage = 10
+				weaponName = "Pistol"
+				ammo = currentPistolAmmo
+			weapon.ASSULT_RIFLE:
+				if global.rifle:
+					damage = 20
+					weaponName = "Assult Rifle"
+					ammo = currentRifleAmmo
+				else:
+					currentWeapon = lastWeapon
+			weapon.SMG:
+				if global.smg:
+					damage = 15
+					weaponName = "SMG"
+					ammo = currentSmgAmmo
+				else:
+					currentWeapon = lastWeapon
+			weapon.SHOTGUN:
+				if global.shotgun:
+					damage = 25
+					weaponName = "Shotgun"
+					ammo = currentShotgunAmmo
+				else:
+					currentWeapon = lastWeapon
+			weapon.ROCKET_LAUNCHER:
+				if global.rpg:
+					damage = 120
+					weaponName = "RPG"
+					ammo = currentRpgAmmo
+				else:
+					currentWeapon = lastWeapon
+	else:
+		currentWeapon += changeToWeapon
+		if currentWeapon > len(weapon):
+			currentWeapon = len(weapon)
+		elif currentWeapon < 0:
+			currentWeapon = 0
+	
+		match currentWeapon:
+			weapon.PISTOL:
+				damage = 10
+				weaponName = "Pistol"
+				ammo = currentPistolAmmo
+			weapon.ASSULT_RIFLE:
+				if global.rifle:
+					damage = 20
+					weaponName = "Assult Rifle"
+					ammo = currentRifleAmmo
+				else:
+					currentWeapon += changeToWeapon
+					changeWeapon(changeToWeapon, false)
+			weapon.SMG:
+				if global.smg:
+					damage = 15
+					weaponName = "SMG"
+					ammo = currentSmgAmmo
+				else:
+					currentWeapon += changeToWeapon
+					changeWeapon(changeToWeapon, false)
+			weapon.SHOTGUN:
+				if global.shotgun:
+					damage = 25
+					weaponName = "Shotgun"
+					ammo = currentShotgunAmmo
+				else:
+					currentWeapon += changeToWeapon
+					changeWeapon(changeToWeapon, false)
+			weapon.ROCKET_LAUNCHER:
+				if global.rpg:
+					damage = 120
+					weaponName = "RPG"
+					ammo = currentRpgAmmo
+				else:
+					currentWeapon += changeToWeapon
+					changeWeapon(changeToWeapon, false)
+		if currentWeapon == 5:
+			checkHasWeapon(changeToWeapon)
 
 
 func checkHasWeapon(changeToWeapon : int):

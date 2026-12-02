@@ -3,6 +3,7 @@ extends RigidBody3D
 class_name bullets
 
 @onready var explosionRadius := $explosionRadius
+@onready var dodgeArea := $dodgeArea
 
 @export var bulletType := type.BULLET
 @export var damage := -10
@@ -40,11 +41,16 @@ func _physics_process(delta: float) -> void:
 			linear_velocity = Vector3(0, 0, 0)
 			for i in explosionRadius.get_overlapping_bodies().size():
 				var bodies : Array = explosionRadius.get_overlapping_bodies()
-				#thanks to this thread
-				#https://forum.godotengine.org/t/how-do-you-repel-objects-away-form-a-area2d-when-the-objects-are-inside-it/63590
-				var diff = global_position - bodies[i].global_position
-				bodies[i].velocity = diff.normalized() * delta * -1000
-				bodies[i].changeHealth(damage)
+				if bodies[i].get("name") == "player":
+					var diff = global_position - bodies[i].global_position
+					bodies[i].velocity = diff.normalized() * delta * -1000
+					bodies[i].changeHealth(damage / 2)
+				else:
+					#thanks to this thread
+					#https://forum.godotengine.org/t/how-do-you-repel-objects-away-form-a-area2d-when-the-objects-are-inside-it/63590
+					var diff = global_position - bodies[i].global_position
+					bodies[i].velocity = diff.normalized() * delta * -1000
+					bodies[i].changeHealth(damage)
 			await get_tree().physics_frame
 			queue_free()
 		if position.x > 500 or position.x < -500 or position.y > 500 or position.z > 500 or position.z < -500:
@@ -54,3 +60,12 @@ func _physics_process(delta: float) -> void:
 func shootDirection(playerPosition : Vector3):
 	direction = global_position.direction_to(playerPosition)
 	look_at(playerPosition)
+
+
+func _on_dodge_area_body_exited(body: Node3D) -> void:
+	if body.get("name") == "player":
+		Engine.time_scale = Engine.time_scale / 2 
+		await get_tree().create_timer(1).timeout
+		Engine.time_scale = 1
+	print("dodge")
+ 

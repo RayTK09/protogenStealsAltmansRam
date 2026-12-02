@@ -9,7 +9,7 @@ const DASH := 20
 @onready var global : globals = get_node("/root/Gobals")
 @onready var camZPivot := $zPivot
 @onready var camera := $zPivot/Camera3D
-@onready var weapon := $zPivot/Camera3D/weapons
+@onready var weaponNode := $zPivot/Camera3D/weapons
 @onready var animationPlayer := $AnimationPlayer
 #labels
 @onready var currentWeaponLabel := $Control/AspectRatioContainer/Label
@@ -48,9 +48,9 @@ enum playerState {
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-	weapon.currentWeapon = weapon.weapon.PISTOL
-	currentWeaponLabel.text = weapon.weaponName
-	currentAmmo.text = str(weapon.ammo)
+	weaponNode.currentWeapon = weaponNode.weapon.PISTOL
+	currentWeaponLabel.text = weaponNode.weaponName
+	currentAmmo.text = str(weaponNode.ammo)
 	printHealth.text = "health: " + str(health)
 	printDefense.text = "defense: " + str(defense)
 
@@ -69,9 +69,11 @@ func _input(event: InputEvent) -> void:
 	
 	if Input.is_action_just_pressed("esc") and currentPlayerState != playerState.PAUSE:
 		currentPlayerState = playerState.PAUSE
+		Engine.time_scale = 0
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	elif Input.is_action_just_pressed("esc") and currentPlayerState == playerState.PAUSE:
 		currentPlayerState = playerState.PLAY
+		Engine.time_scale = 1
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	
 	if Input.is_action_just_pressed("crouch"):
@@ -82,17 +84,34 @@ func _input(event: InputEvent) -> void:
 		speedMod = 1
 	
 	#change weapons
-	if Input.is_action_just_pressed("changeWeaponNext") and weapon.scrollTimeout.is_stopped():
-		weapon.changeWeapon(1)
-		weapon.scrollTimeout.start()
-		currentWeaponLabel.text = weapon.weaponName
-	elif Input.is_action_just_pressed("changeWeaponPrevious") and weapon.scrollTimeout.is_stopped():
-		weapon.changeWeapon(-1)
-		weapon.scrollTimeout.start()
-		currentWeaponLabel.text = weapon.weaponName
+	if Input.is_action_just_pressed("changeWeaponNext") and weaponNode.scrollTimeout.is_stopped():
+		weaponNode.changeWeapon(1, false)
+		weaponNode.scrollTimeout.start()
+		currentWeaponLabel.text = weaponNode.weaponName
+	elif Input.is_action_just_pressed("changeWeaponPrevious") and weaponNode.scrollTimeout.is_stopped():
+		weaponNode.changeWeapon(-1, false)
+		weaponNode.scrollTimeout.start()
+		currentWeaponLabel.text = weaponNode.weaponName
+	
+	#switch with numbers
+	if Input.is_action_just_pressed("switch weapon - 1"):
+		weaponNode.changeWeapon(weaponNode.weapon.PISTOL, true)
+		currentWeaponLabel.text = weaponNode.weaponName
+	elif Input.is_action_just_pressed("switch weapon - 2"):
+		weaponNode.changeWeapon(weaponNode.weapon.ASSULT_RIFLE, true)
+		currentWeaponLabel.text = weaponNode.weaponName
+	elif Input.is_action_just_pressed("switch weapon - 3"):
+		weaponNode.changeWeapon(weaponNode.weapon.SMG, true)
+		currentWeaponLabel.text = weaponNode.weaponName
+	elif Input.is_action_just_pressed("switch weapon - 4"):
+		weaponNode.changeWeapon(weaponNode.weapon.SHOTGUN, true)
+		currentWeaponLabel.text = weaponNode.weaponName
+	elif Input.is_action_just_pressed("switch weapon - 5"):
+		weaponNode.changeWeapon(weaponNode.weapon.ROCKET_LAUNCHER, true)
+		currentWeaponLabel.text = weaponNode.weaponName
 	
 	#rockets
-	if Input.is_action_just_pressed("fire") and weapon.currentWeapon == weapon.weapon.ROCKET_LAUNCHER and weapon.reloadTimer.is_stopped():
+	if Input.is_action_just_pressed("fire") and weaponNode.currentWeapon == weaponNode.weapon.ROCKET_LAUNCHER and weaponNode.reloadTimer.is_stopped():
 		var rocket : bullets = bullet.instantiate()
 		rocket.bulletType = rocket.type.EXPLOSIVE
 		rocket.isPlayerShooting = true
@@ -100,6 +119,7 @@ func _input(event: InputEvent) -> void:
 		get_parent().add_child(rocket)
 		rocket.global_position = rocketNode.global_position
 		rocket.direction = -camera.global_transform.basis.z
+		rocket.rotation = camera.global_rotation
 
 
 func _physics_process(delta: float) -> void:
@@ -108,7 +128,7 @@ func _physics_process(delta: float) -> void:
 		if !is_on_floor():
 			velocity += get_gravity() * delta
 		
-		currentAmmo.text = str(weapon.ammo)
+		currentAmmo.text = str(weaponNode.ammo)
 		
 		# Handle jump.
 		if Input.is_action_just_pressed("jump") and is_on_floor():

@@ -33,18 +33,18 @@ func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 	#print(playerDetected)
-	if playerDetected:
+	if playerDetected or health < 100:
 		mesh.look_at(player.position)
 		
 		#I have used this tutorial to figure out how to move the enemy to the players position
 		#https://www.youtube.com/watch?v=XvRY-g27OQk
 		var direction = (nav.get_next_path_position() - global_position).normalized()
 		if !nav.is_navigation_finished():
-			velocity.x = move_toward(0, SPEED * direction.x, ACCEL)
-			velocity.z = move_toward(0, SPEED * direction.z, ACCEL)
+			velocity.x = SPEED * direction.x
+			velocity.z = SPEED * direction.z
 		else:
-			velocity.x = move_toward(velocity.x, 0, ACCEL)
-			velocity.z = move_toward(velocity.z, 0, ACCEL)
+			velocity.x = 0
+			velocity.z = 0
 		#print(nav.get_next_path_position())
 		nav.target_position = player.position
 		
