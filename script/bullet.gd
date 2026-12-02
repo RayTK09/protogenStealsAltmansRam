@@ -2,7 +2,6 @@ extends RigidBody3D
 
 class_name bullets
 
-@onready var checkCollision := $checkCollision
 @onready var explosionRadius := $explosionRadius
 
 @export var bulletType := type.BULLET
@@ -23,7 +22,7 @@ enum type {
 func _physics_process(delta: float) -> void:
 	if !isPlayerShooting:
 		linear_velocity = direction * speed
-		var colliding = checkCollision.get_overlapping_bodies()
+		var colliding = get_colliding_bodies()
 		if colliding != []:
 			if colliding[0].get("name") == "player":
 				player.changeHealth(damage)
@@ -35,7 +34,7 @@ func _physics_process(delta: float) -> void:
 					print("too far, deleting.")
 	else:
 		linear_velocity = direction * speed
-		var colliding = checkCollision.get_overlapping_bodies()
+		var colliding = get_colliding_bodies()
 		if colliding != []:
 			explosionRadius.monitoring = true
 			linear_velocity = Vector3(0, 0, 0)
