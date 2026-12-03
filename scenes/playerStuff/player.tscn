@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://chc0uckreu163" path="res://script/playerScripts/player.gd" id="1_3vyb7"]
 [ext_resource type="PackedScene" uid="uid://dtb04b2bo35og" path="res://scenes/playerStuff/weapons.tscn" id="2_gjgum"]
+[ext_resource type="Shader" uid="uid://1yln5hmv35ca" path="res://script/playerScripts/hit.gdshader" id="3_qs625"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_2qw5g"]
 
@@ -90,6 +91,11 @@ _data = {
 &"crouch": SubResource("Animation_qs625")
 }
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2qw5g"]
+shader = ExtResource("3_qs625")
+shader_parameter/hitColor = Vector3(1, 0, 0)
+shader_parameter/alpha = 0.0
+
 [sub_resource type="LabelSettings" id="LabelSettings_2qw5g"]
 font_size = 60
 
@@ -126,6 +132,13 @@ layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
+
+[node name="shader" type="ColorRect" parent="Control" unique_id=2077923512]
+material = SubResource("ShaderMaterial_2qw5g")
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+color = Color(1, 1, 1, 0)
 
 [node name="AspectRatioContainer" type="AspectRatioContainer" parent="Control" unique_id=42109893]
 layout_mode = 0

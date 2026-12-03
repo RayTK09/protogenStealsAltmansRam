@@ -27,6 +27,7 @@ func _physics_process(delta: float) -> void:
 		if colliding != []:
 			if colliding[0].get("name") == "player":
 				player.changeHealth(damage)
+				dodgeArea.monitoring = false
 				queue_free()
 			else:
 				queue_free()
@@ -35,6 +36,7 @@ func _physics_process(delta: float) -> void:
 					print("too far, deleting.")
 	else:
 		linear_velocity = direction * speed
+		dodgeArea.monitoring = false
 		var colliding = get_colliding_bodies()
 		if colliding != []:
 			explosionRadius.monitoring = true
@@ -53,7 +55,7 @@ func _physics_process(delta: float) -> void:
 					bodies[i].changeHealth(damage)
 			await get_tree().physics_frame
 			queue_free()
-		if position.x > 500 or position.x < -500 or position.y > 500 or position.z > 500 or position.z < -500:
+		if position.x > 300 or position.x < -300 or position.y > 300 or position.z > 300 or position.z < -300:
 			queue_free()
 			print("too far, deleting.")
 
@@ -63,9 +65,9 @@ func shootDirection(playerPosition : Vector3):
 
 
 func _on_dodge_area_body_exited(body: Node3D) -> void:
-	if body.get("name") == "player":
+	print("dodge")
+	if body.get("name") == "player" and player.isDodging:
 		Engine.time_scale = Engine.time_scale / 2 
 		await get_tree().create_timer(1).timeout
 		Engine.time_scale = 1
-	print("dodge")
  

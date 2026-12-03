@@ -11,6 +11,7 @@ const DASH := 20
 @onready var camera := $zPivot/Camera3D
 @onready var weaponNode := $zPivot/Camera3D/weapons
 @onready var animationPlayer := $AnimationPlayer
+@onready var shader := $Control/shader
 #labels
 @onready var currentWeaponLabel := $Control/AspectRatioContainer/Label
 @onready var currentAmmo := $Control/AspectRatioContainer/ammo
@@ -24,10 +25,12 @@ const DASH := 20
 @onready var rocketNode := $rocket
 @onready var bullet := preload("res://scenes/bullet.tscn")
 
+
 var health := 100
 var defense := 50
 var currentSpeed := SPEED
 var speedMod := 1.0
+var isDodging := false
 var rotY : float
 var rotX : float
 var currentPlayerState : playerState = playerState.PLAY
@@ -38,6 +41,7 @@ var wallNormal
 var lastWallTouched
 var latch := false
 var wallrunning := false
+var hitAlpha := 0.0
 
 enum playerState {
 	PLAY,
@@ -148,15 +152,22 @@ func _physics_process(delta: float) -> void:
 		if !wallrunning:
 			camZPivot.rotation.z = 0
 		
+		hitAlpha -= delta
+		shader.get_material().set_shader_parameter("alpha", hitAlpha)
+		if hitAlpha < 0:
+			hitAlpha = 0
+		
 		
 		var input_dir := Input.get_vector("left", "right", "forward", "backward")
 		var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
 		#dodge/dash
-		if Input.is_action_just_pressed("dodge") and $dodgeCooldown.is_stopped():
+		if Input.is_action_just_pressed("dodge") and $dodgeCooldown.is_stopped() and direction:
 			$dodgeCooldown.start()
 			currentSpeed = DASH
+			isDodging = true
 			await get_tree().create_timer(0.2).timeout
 			currentSpeed = SPEED
+			isDodging = false
 		if direction:
 			velocity.x = currentSpeed * direction.x
 			velocity.z = currentSpeed * direction.z
@@ -218,12 +229,16 @@ func wallrun(direction, delta):
 
 
 func changeHealth(damage : int):
+	hitAlpha = 0.5
 	if defense != 0:
+		shader.get_material().set_shader_parameter("hitColor", Vector3(0, 0, 1))
 		defense += damage
 		if defense < 0:
 			defense = 0
 	else:
 		health += damage
+		shader.get_material().set_shader_parameter("hitColor", Vector3(1, 0, 0))
+		shader.get_material().set_shader_parameter("alpha", hitAlpha)
 	
 	printHealth.text = "health: " + str(health)
 	printDefense.text = "defense: " + str(defense)
