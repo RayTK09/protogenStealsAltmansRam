@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://cqkkjjp5781mf"]
+
+[ext_resource type="PackedScene" uid="uid://dvvg307gmlhc6" path="res://scenes/playerStuff/player.tscn" id="1_c13y7"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_78ya6"]
+points = PackedVector3Array(6, 0, 6, -6, 0, -6, -6, 0, 6, 6, 0, -6)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_2qw5g"]
+
+[node name="tutorial" type="Node3D" unique_id=959674038]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1940589138]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1319072481]
+shape = SubResource("ConvexPolygonShape3D_78ya6")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=87888409]
+transform = Transform3D(6, 0, 0, 0, 1, 0, 0, 0, 6, 0, 0, 0)
+mesh = SubResource("PlaneMesh_2qw5g")
+
+[node name="player" parent="." unique_id=1397619536 instance=ExtResource("1_c13y7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)

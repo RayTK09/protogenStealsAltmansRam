@@ -1,18 +1,20 @@
 [gd_scene format=3 uid="uid://dqo0y2uvqor2v"]
 
 [ext_resource type="Script" uid="uid://bmowm68iaxu15" path="res://script/bullet.gd" id="1_mkf8s"]
+[ext_resource type="PackedScene" uid="uid://dquyv0ua7mkv0" path="res://assets/models/bullet.gltf" id="2_l5glv"]
+[ext_resource type="PackedScene" uid="uid://bhwbeple56wan" path="res://assets/models/rocket.gltf" id="3_eoqba"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_qncy5"]
+size = Vector3(0.1, 0.080236815, 0.15495361)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_2qw5g"]
-size = Vector3(0.2, 0.2, 0.6)
-
-[sub_resource type="BoxMesh" id="BoxMesh_2qw5g"]
-size = Vector3(0.2, 0.2, 0.6)
+size = Vector3(0.103710935, 0.10251465, 0.7723877)
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_2qw5g"]
 radius = 3.0
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_mkf8s"]
-size = Vector3(0.6, 0.2, 1.4)
+size = Vector3(0.4, 0.2, 0.90000004)
 
 [node name="bullet" type="RigidBody3D" unique_id=824097360]
 collision_layer = 0
@@ -20,13 +22,15 @@ contact_monitor = true
 max_contacts_reported = 1
 script = ExtResource("1_mkf8s")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1181913394]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9802322e-08, 2.9802322e-08, 0)
-shape = SubResource("BoxShape3D_2qw5g")
+[node name="bullet" type="CollisionShape3D" parent="." unique_id=1181913394]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.272163e-05, -0.014151612)
+shape = SubResource("BoxShape3D_qncy5")
+disabled = true
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1280501760]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.450581e-09, 7.450581e-09, 0)
-mesh = SubResource("BoxMesh_2qw5g")
+[node name="rocket" type="CollisionShape3D" parent="." unique_id=1300712453]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.763241e-05, 0.0009887926, 0.10484621)
+shape = SubResource("BoxShape3D_2qw5g")
+disabled = true
 
 [node name="explosionRadius" type="Area3D" parent="." unique_id=784767338]
 collision_layer = 0
@@ -42,7 +46,14 @@ collision_layer = 0
 collision_mask = 8
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="dodgeArea" unique_id=1809661521]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2351742e-08, 2.9802322e-08, -1.0999999)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.450581e-09, 2.9802322e-08, -0.5931257)
 shape = SubResource("BoxShape3D_mkf8s")
+
+[node name="bulletMesh" parent="." unique_id=1112402188 instance=ExtResource("2_l5glv")]
+transform = Transform3D(1.4, 0, 0, 0, 1.4, 0, 0, 0, 1.4, 0, 0, -0.10623018)
+visible = false
+
+[node name="rocketMesh" parent="." unique_id=1030452273 instance=ExtResource("3_eoqba")]
+visible = false
 
 [connection signal="body_exited" from="dodgeArea" to="." method="_on_dodge_area_body_exited"]

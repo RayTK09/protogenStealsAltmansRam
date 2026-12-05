@@ -4,6 +4,10 @@ class_name bullets
 
 @onready var explosionRadius := $explosionRadius
 @onready var dodgeArea := $dodgeArea
+@onready var bulletOn := $bullet
+@onready var rocketOn := $rocket
+@onready var bulletMesh := $bulletMesh
+@onready var rocketMesh := $rocketMesh
 
 @export var bulletType := type.BULLET
 @export var damage := -10
@@ -21,6 +25,13 @@ enum type {
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
+	if bulletType == type.BULLET:
+		bulletOn.disabled = false
+		bulletMesh.visible = true
+	else:
+		rocketOn.disabled = false
+		rocketMesh.visible = true
+	
 	if !isPlayerShooting:
 		linear_velocity = direction * speed
 		var colliding = get_colliding_bodies()
@@ -46,7 +57,7 @@ func _physics_process(delta: float) -> void:
 				if bodies[i].get("name") == "player":
 					var diff = global_position - bodies[i].global_position
 					bodies[i].velocity = diff.normalized() * delta * -1000
-					bodies[i].changeHealth(damage / 2)
+					bodies[i].changeHealth(damage / 4)
 				else:
 					#thanks to this thread
 					#https://forum.godotengine.org/t/how-do-you-repel-objects-away-form-a-area2d-when-the-objects-are-inside-it/63590

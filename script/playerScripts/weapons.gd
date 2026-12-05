@@ -8,12 +8,18 @@ const SMG_AMMO := 45
 const SHOTGUN_AMMO := 12
 const RPG_AMMO := 1
 
+const PISTOL_DMG := 10
+const RIFLE_DMG := 20
+const SMG_DMG := 15
+const SHOTGUN_DMG := 25
+const RPG_DMG := 100
+
 @onready var global : globals = get_node("/root/Gobals")
 @onready var weaponRange := $RayCast3D
 @onready var timer := $Timer
 @onready var reloadTimer := $reloadTimer
 @onready var scrollTimeout := $scrollTimer
-@onready var mesh := $MeshInstance3D
+@onready var mesh := $weaponMesh
 
 @export var weaponName := "Pistol"
 @export var currentWeapon := weapon.PISTOL
@@ -79,6 +85,7 @@ func _process(delta: float) -> void:
 
 
 func changeWeapon(changeToWeapon : int, usingNumbers : bool):
+	print(currentWeapon)
 	#save current ammo
 	match currentWeapon:
 		weapon.PISTOL:
@@ -92,6 +99,7 @@ func changeWeapon(changeToWeapon : int, usingNumbers : bool):
 		weapon.ROCKET_LAUNCHER:
 			currentRpgAmmo = ammo
 	
+	#change to the weapon by its position in the enum
 	if usingNumbers:
 		var lastWeapon = currentWeapon
 		currentWeapon = changeToWeapon
@@ -128,6 +136,7 @@ func changeWeapon(changeToWeapon : int, usingNumbers : bool):
 					ammo = currentRpgAmmo
 				else:
 					currentWeapon = lastWeapon
+	#change with scrollwheel
 	else:
 		currentWeapon += changeToWeapon
 		if currentWeapon > len(weapon):
@@ -137,12 +146,12 @@ func changeWeapon(changeToWeapon : int, usingNumbers : bool):
 	
 		match currentWeapon:
 			weapon.PISTOL:
-				damage = 10
+				damage = PISTOL_DMG
 				weaponName = "Pistol"
 				ammo = currentPistolAmmo
 			weapon.ASSULT_RIFLE:
 				if global.rifle:
-					damage = 20
+					damage = RIFLE_DMG
 					weaponName = "Assult Rifle"
 					ammo = currentRifleAmmo
 				else:
@@ -150,7 +159,7 @@ func changeWeapon(changeToWeapon : int, usingNumbers : bool):
 					changeWeapon(changeToWeapon, false)
 			weapon.SMG:
 				if global.smg:
-					damage = 15
+					damage = SMG_DMG
 					weaponName = "SMG"
 					ammo = currentSmgAmmo
 				else:
@@ -158,7 +167,7 @@ func changeWeapon(changeToWeapon : int, usingNumbers : bool):
 					changeWeapon(changeToWeapon, false)
 			weapon.SHOTGUN:
 				if global.shotgun:
-					damage = 25
+					damage = SHOTGUN_DMG
 					weaponName = "Shotgun"
 					ammo = currentShotgunAmmo
 				else:
@@ -166,7 +175,7 @@ func changeWeapon(changeToWeapon : int, usingNumbers : bool):
 					changeWeapon(changeToWeapon, false)
 			weapon.ROCKET_LAUNCHER:
 				if global.rpg:
-					damage = 120
+					damage = RPG_DMG
 					weaponName = "RPG"
 					ammo = currentRpgAmmo
 				else:
@@ -180,7 +189,7 @@ func checkHasWeapon(changeToWeapon : int):
 	var topWeapon := [global.rpg, global.shotgun, global.smg, global.rifle, global.pistol]
 	for i in topWeapon.size():
 		if topWeapon[i] == true:
-			currentWeapon = abs(i - 4)
+			changeWeapon(abs(i - 4), true)
 			return
 
 

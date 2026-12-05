@@ -42,6 +42,7 @@ var lastWallTouched
 var latch := false
 var wallrunning := false
 var hitAlpha := 0.0
+var viewBob := 0.0
 
 enum playerState {
 	PLAY,
@@ -171,9 +172,15 @@ func _physics_process(delta: float) -> void:
 		if direction:
 			velocity.x = currentSpeed * direction.x
 			velocity.z = currentSpeed * direction.z
+			weaponNode.mesh.position.x = sin(3 * viewBob) / 10
+			weaponNode.mesh.position.y = sin(viewBob) / 30
+			viewBob += delta
 		else:
 			velocity.x = 0
 			velocity.z = 0
+			weaponNode.mesh.position.x = lerp(weaponNode.mesh.position.x, 0.0, 0.1)
+			weaponNode.mesh.position.y = lerp(weaponNode.mesh.position.y, 0.0, 0.1)
+			viewBob = 0
 		
 		move_and_slide()
 		

@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d1qn71tb7qbbo"
-path.s3tc="res://.godot/imported/Metal009_1K-JPG_Displacement.jpg-a8addb223ca7b497eae1388218e5221e.s3tc.ctex"
+uid="uid://c36o873a3fqgc"
+path.s3tc="res://.godot/imported/Metal009_1K-JPG_Metalness.jpg-7cdc593073c94bcc9a7755bb5313bd62.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://assets/Metal009_1K-JPG_Displacement.jpg"
-dest_files=["res://.godot/imported/Metal009_1K-JPG_Displacement.jpg-a8addb223ca7b497eae1388218e5221e.s3tc.ctex"]
+source_file="res://assets/materials/metal/Metal009_1K-JPG_Metalness.jpg"
+dest_files=["res://.godot/imported/Metal009_1K-JPG_Metalness.jpg-7cdc593073c94bcc9a7755bb5313bd62.s3tc.ctex"]
 
 [params]
 
@@ -26,8 +26,8 @@ compress/normal_map=0
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1
-roughness/mode=7
-roughness/src_normal="res://assets/Metal009_1K-JPG_NormalGL.jpg"
+roughness/mode=0
+roughness/src_normal=""
 process/channel_remap/red=0
 process/channel_remap/green=1
 process/channel_remap/blue=2
