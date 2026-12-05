@@ -19,7 +19,7 @@ const RPG_DMG := 100
 @onready var timer := $Timer
 @onready var reloadTimer := $reloadTimer
 @onready var scrollTimeout := $scrollTimer
-@onready var mesh := $arms
+@onready var mesh : arms = $arms
 
 @export var weaponName := "Pistol"
 @export var currentWeapon := weapon.PISTOL
@@ -60,6 +60,9 @@ func _input(event: InputEvent) -> void:
 				weaponRange.get_collider().health -= damage
 				print(weaponRange.get_collider().health)
 		timer.start()
+		mesh.changeAnimation(mesh.state.FIRE)
+		await timer.timeout
+		mesh.changeAnimation(mesh.state.IDLE)
 
 
 func _process(delta: float) -> void:
@@ -204,4 +207,3 @@ func _on_reload_timer_timeout() -> void:
 			ammo = SHOTGUN_AMMO
 		weapon.ROCKET_LAUNCHER:
 			ammo = RPG_AMMO
-	mesh.transform.basis = Basis()

@@ -1,30 +1,33 @@
 extends Node3D
 
+class_name arms
+
 @onready var weaponMeshes := $weaponMeshes.get_children()
-@onready var aniTree := $AnimationTree
+@onready var stateMachine = $AnimationTree
 @onready var subCam := %weaponCam
 
 @export var currentWeapon : int
-@export var reloading := false
-@export var isFiring := false
+@export var currentState := state.IDLE
 
-var stateMachine
-
-
-
-func _ready() -> void:
-	stateMachine = aniTree.get("parameters/playback")
-	stateMachine.travel("takeoutPistol")
+enum state {
+	IDLE,
+	FIRE,
+	RELOAD,
+	WEAPONCHANGE
+}
 
 
-func _process(delta: float) -> void:
-	changeAnimation()
+func _process(_delta: float) -> void:
+	print(stateMachine["parameters/conditions/fire"])
 
 
-func changeAnimation():
-	if reloading:
-		stateMachine.travel("")
-	
-	if isFiring:
-		 
+func changeAnimation(changeToState):
+	currentState = changeToState
+	match currentState:
+		state.IDLE:
+			stateMachine["parameters/conditions/idle"] = true
+			stateMachine["parameters/conditions/fire"] = false
+		state.FIRE:
+			stateMachine["parameters/conditions/idle"] = false
+			stateMachine["parameters/conditions/fire"] = true
 	

@@ -9,7 +9,7 @@ const DASH := 20
 @onready var global : globals = get_node("/root/Gobals")
 @onready var camZPivot := $zPivot
 @onready var camera := $zPivot/Camera3D
-@onready var weaponNode := $zPivot/Camera3D/weapons
+@onready var weaponNode : weapons = $zPivot/Camera3D/weapons
 @onready var animationPlayer := $AnimationPlayer
 @onready var shader := $Control/shader
 #labels
