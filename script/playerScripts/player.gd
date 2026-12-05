@@ -127,6 +127,11 @@ func _input(event: InputEvent) -> void:
 		rocket.rotation = camera.global_rotation
 
 
+func _process(_delta: float) -> void:
+	#https://www.youtube.com/watch?v=aw142MrJVyc
+	weaponNode.mesh.subCam.global_transform = camera.global_transform
+
+
 func _physics_process(delta: float) -> void:
 	if currentPlayerState == playerState.PLAY:
 		# Add the gravity.

@@ -1,24 +1,19 @@
 [gd_scene format=3 uid="uid://dtb04b2bo35og"]
 
 [ext_resource type="Script" uid="uid://cju7y3xhpj0gu" path="res://script/playerScripts/weapons.gd" id="1_fjp46"]
-[ext_resource type="PackedScene" uid="uid://g71hg6cmrelb" path="res://assets/models/M4A1.fbx" id="2_71vbo"]
-[ext_resource type="PackedScene" uid="uid://dw3cu4yyim77q" path="res://assets/models/M1911Tactical.fbx" id="3_da0cy"]
-[ext_resource type="PackedScene" uid="uid://5uton07p2uxe" path="res://assets/models/MP5.fbx" id="4_wor6v"]
-[ext_resource type="PackedScene" uid="uid://dvixet0hh23e5" path="res://assets/models/rpg7.gltf" id="5_864rh"]
-[ext_resource type="PackedScene" uid="uid://b5orwv1seqpji" path="res://assets/models/shotgun.gltf" id="6_kae4j"]
-[ext_resource type="PackedScene" uid="uid://t358fknnl1ko" path="res://assets/models/arms.glb" id="7_da0cy"]
+[ext_resource type="PackedScene" uid="uid://jvcopae5mhwd" path="res://scenes/playerStuff/arms.scn" id="2_2bujg"]
 
 [node name="weapons" type="Node3D" unique_id=1990929830]
 script = ExtResource("1_fjp46")
 
 [node name="RayCast3D" type="RayCast3D" parent="." unique_id=702965883]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 0.5, 0)
-target_position = Vector3(0, 0, -50)
+target_position = Vector3(0, 0, -500)
 collision_mask = 2
 debug_shape_custom_color = Color(1, 1, 1, 1)
 
 [node name="Timer" type="Timer" parent="." unique_id=744338224]
-wait_time = 0.2
+wait_time = 0.15
 one_shot = true
 
 [node name="scrollTimer" type="Timer" parent="." unique_id=1510861561]
@@ -29,27 +24,6 @@ one_shot = true
 wait_time = 2.0
 one_shot = true
 
-[node name="weaponMesh" type="Node3D" parent="." unique_id=149137371]
-
-[node name="M4A1" parent="weaponMesh" unique_id=627632574 instance=ExtResource("2_71vbo")]
-transform = Transform3D(-0.2, 0, -1.7484556e-08, 0, 0.2, 0, 1.7484556e-08, 0, -0.2, 0, 0, 0)
-
-[node name="M1911Tactical" parent="weaponMesh" unique_id=1647163315 instance=ExtResource("3_da0cy")]
-transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0, 0)
-visible = false
-
-[node name="MP5" parent="weaponMesh" unique_id=1484539365 instance=ExtResource("4_wor6v")]
-transform = Transform3D(-0.2, 0, -1.7484556e-08, 0, 0.2, 0, 1.7484556e-08, 0, -0.2, 0, 0, 0)
-visible = false
-
-[node name="launcher" parent="weaponMesh" unique_id=2046079801 instance=ExtResource("5_864rh")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
-visible = false
-
-[node name="shotgun" parent="weaponMesh" unique_id=216553032 instance=ExtResource("6_kae4j")]
-visible = false
-
-[node name="arms" parent="." unique_id=1342069054 instance=ExtResource("7_da0cy")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
+[node name="arms" parent="." unique_id=1342069054 instance=ExtResource("2_2bujg")]
 
 [connection signal="timeout" from="reloadTimer" to="." method="_on_reload_timer_timeout"]

@@ -1,11 +1,30 @@
 extends Node3D
 
+@onready var weaponMeshes := $weaponMeshes.get_children()
+@onready var aniTree := $AnimationTree
+@onready var subCam := %weaponCam
 
-# Called when the node enters the scene tree for the first time.
+@export var currentWeapon : int
+@export var reloading := false
+@export var isFiring := false
+
+var stateMachine
+
+
+
 func _ready() -> void:
-	pass # Replace with function body.
+	stateMachine = aniTree.get("parameters/playback")
+	stateMachine.travel("takeoutPistol")
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	pass
+	changeAnimation()
+
+
+func changeAnimation():
+	if reloading:
+		stateMachine.travel("")
+	
+	if isFiring:
+		 
+	

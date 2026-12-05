@@ -19,12 +19,11 @@ const RPG_DMG := 100
 @onready var timer := $Timer
 @onready var reloadTimer := $reloadTimer
 @onready var scrollTimeout := $scrollTimer
-@onready var mesh := $weaponMesh
+@onready var mesh := $arms
 
 @export var weaponName := "Pistol"
 @export var currentWeapon := weapon.PISTOL
 @export var ammo := 17
-@export var range := 10
 @export var damage := 10
 @export var timeBetweenShots := 0.1
 @export var reloadTime := 2
@@ -46,7 +45,6 @@ enum weapon {
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	weaponRange.target_position = Vector3(0, 0, -range)
 	timer.wait_time = timeBetweenShots
 
 
@@ -183,6 +181,7 @@ func changeWeapon(changeToWeapon : int, usingNumbers : bool):
 					changeWeapon(changeToWeapon, false)
 		if currentWeapon == 5:
 			checkHasWeapon(changeToWeapon)
+	mesh.currentWeapon = currentWeapon
 
 
 func checkHasWeapon(changeToWeapon : int):
