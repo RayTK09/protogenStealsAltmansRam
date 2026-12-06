@@ -19,10 +19,10 @@ also pick up the "guns" from the floor.
 https://github.com/RayTK09/protogenStealsAltmansRam/releases/tag/v0.1
 
 # assets used
-metal texture from ambientcg - https://ambientcg.com/a/Metal009
-most guns - https://delthor-games.itch.io/free-low-poly-weapons-pack-3
-shotgun - https://3dmodelscc0.itch.io/free-cc0-guns-explosives-pack
-grid texture - https://assetstore.unity.com/packages/2d/textures-materials/gridbox-prototype-materials-129127#publisher
+metal texture from ambientcg - https://ambientcg.com/a/Metal009<br>
+most guns - https://delthor-games.itch.io/free-low-poly-weapons-pack-3<br>
+shotgun - https://3dmodelscc0.itch.io/free-cc0-guns-explosives-pack<br>
+grid texture - https://assetstore.unity.com/packages/2d/textures-materials/gridbox-prototype-materials-129127#publisher<br>
 
 # Screenshots
 
