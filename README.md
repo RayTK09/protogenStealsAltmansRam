@@ -20,6 +20,8 @@ https://github.com/RayTK09/protogenStealsAltmansRam/releases/tag/v0.1
 
 # assets used
 metal texture from ambientcg - https://ambientcg.com/a/Metal009
+most guns - https://delthor-games.itch.io/free-low-poly-weapons-pack-3
+shotgun - https://3dmodelscc0.itch.io/free-cc0-guns-explosives-pack
 
 # Screenshots
 
