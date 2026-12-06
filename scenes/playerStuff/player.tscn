@@ -107,6 +107,9 @@ font_color = Color(0.74658525, 2.0094587e-06, 8.663535e-07, 1)
 font_size = 60
 font_color = Color(0, 0.7921569, 1, 1)
 
+[sub_resource type="LabelSettings" id="LabelSettings_natlx"]
+font_size = 50
+
 [node name="player" type="CharacterBody3D" unique_id=1397619536]
 collision_layer = 12
 script = ExtResource("1_3vyb7")
@@ -144,6 +147,7 @@ material = SubResource("ShaderMaterial_2qw5g")
 layout_mode = 0
 offset_right = 1920.0
 offset_bottom = 1080.0
+mouse_filter = 2
 color = Color(1, 1, 1, 0)
 
 [node name="AspectRatioContainer" type="AspectRatioContainer" parent="Control" unique_id=42109893]
@@ -152,6 +156,7 @@ offset_left = 40.0
 offset_top = 800.0
 offset_right = 383.0
 offset_bottom = 883.0
+mouse_filter = 2
 
 [node name="Label" type="Label" parent="Control/AspectRatioContainer" unique_id=204068676]
 layout_mode = 2
@@ -189,9 +194,49 @@ offset_left = 950.0
 offset_top = 530.0
 offset_right = 960.0
 offset_bottom = 540.0
+mouse_filter = 2
 
 [node name="ColorRect" type="ColorRect" parent="Control/crosshair" unique_id=2078359656]
 layout_mode = 2
+
+[node name="death" type="Control" parent="Control" unique_id=1601418912]
+visible = false
+light_mask = 0
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="ColorRect" type="ColorRect" parent="Control/death" unique_id=72524641]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+color = Color(0, 0, 0, 1)
+
+[node name="Label" type="Label" parent="Control/death" unique_id=843506649]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 828.0
+offset_top = 450.0
+offset_right = 1052.0
+offset_bottom = 591.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "You died."
+label_settings = SubResource("LabelSettings_natlx")
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="Control/death" unique_id=1143843553]
+layout_mode = 0
+offset_left = 851.0
+offset_top = 549.0
+offset_right = 1069.0
+offset_bottom = 640.0
+theme_override_font_sizes/font_size = 60
+text = "Restart"
 
 [node name="wallrunTimer" type="Timer" parent="." unique_id=309350906]
 wait_time = 3.0
@@ -208,3 +253,5 @@ target_position = Vector3(1, 0, 0)
 [node name="dodgeCooldown" type="Timer" parent="." unique_id=248475690]
 wait_time = 0.5
 one_shot = true
+
+[connection signal="pressed" from="Control/death/Button" to="." method="_on_button_pressed"]

@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="protogenStealsAltmansRam"
-run/main_scene="uid://g81qq63051vn"
+run/main_scene="uid://cqkkjjp5781mf"
 config/features=PackedStringArray("4.7", "Mobile")
 config/icon="res://icon.svg"
 
@@ -23,8 +23,7 @@ Gobals="*uid://d1oq8aynywxex"
 
 window/size/viewport_width=1920
 window/size/viewport_height=1080
-window/stretch/mode="canvas_items"
-window/stretch/aspect="expand"
+window/stretch/mode="viewport"
 
 [editor_plugins]
 

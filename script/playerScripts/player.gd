@@ -17,6 +17,8 @@ const DASH := 20
 @onready var currentAmmo := $Control/AspectRatioContainer/ammo
 @onready var printHealth := $Control/AspectRatioContainer/health
 @onready var printDefense := $Control/AspectRatioContainer/defense
+#death control
+@onready var deathScreen := $Control/death
 #wallrun stuff
 @onready var wallrunTimer := $wallrunTimer
 @onready var detectLeft := $detectwallLeft
@@ -47,7 +49,8 @@ var viewBob := 0.0
 enum playerState {
 	PLAY,
 	PAUSE,
-	CUTSCENE
+	CUTSCENE,
+	DEAD
 }
 
 
@@ -72,11 +75,11 @@ func _input(event: InputEvent) -> void:
 		camera.rotation.x = clampf(camera.rotation.x, -(PI / 2), PI / 2)
 		rotY = clampf(rotY, -(PI / 2), PI / 2)
 	
-	if Input.is_action_just_pressed("esc") and currentPlayerState != playerState.PAUSE:
+	if Input.is_action_just_pressed("esc") and currentPlayerState != playerState.PAUSE and currentPlayerState != playerState.DEAD:
 		currentPlayerState = playerState.PAUSE
 		Engine.time_scale = 0
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	elif Input.is_action_just_pressed("esc") and currentPlayerState == playerState.PAUSE:
+	elif Input.is_action_just_pressed("esc") and currentPlayerState == playerState.PAUSE and currentPlayerState != playerState.DEAD:
 		currentPlayerState = playerState.PLAY
 		Engine.time_scale = 1
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -133,10 +136,10 @@ func _process(_delta: float) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if !is_on_floor():
+		velocity += get_gravity() * delta
+	
 	if currentPlayerState == playerState.PLAY:
-		# Add the gravity.
-		if !is_on_floor():
-			velocity += get_gravity() * delta
 		
 		currentAmmo.text = str(weaponNode.ammo)
 		
@@ -162,6 +165,13 @@ func _physics_process(delta: float) -> void:
 		shader.get_material().set_shader_parameter("alpha", hitAlpha)
 		if hitAlpha < 0:
 			hitAlpha = 0
+		
+		if health <= 0:
+			currentPlayerState = playerState.DEAD
+			deathScreen.show()
+			weaponNode.hide()
+			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+			
 		
 		
 		var input_dir := Input.get_vector("left", "right", "forward", "backward")
@@ -257,3 +267,13 @@ func changeHealth(damage : int):
 	
 	printHealth.text = "health: " + str(health)
 	printDefense.text = "defense: " + str(defense)
+
+
+func dodge():
+	Engine.time_scale = Engine.time_scale / 2 
+	await get_tree().create_timer(1).timeout
+	Engine.time_scale = 1
+
+
+func _on_button_pressed() -> void:
+	get_tree().reload_current_scene()

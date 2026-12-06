@@ -2,7 +2,7 @@ extends Node3D
 
 @onready var collectBox := $Area3D
 @onready var global : globals = get_node("/root/Gobals")
-@onready var mesh := $Area3D/MeshInstance3D
+@onready var mesh := $weaponMeshes
 
 @export var whichWeapon := weapon.RIFLE
 
@@ -12,6 +12,18 @@ enum weapon {
 	SHOTGUN,
 	RPG
 }
+
+
+func _ready() -> void:
+	match whichWeapon:
+		weapon.RIFLE:
+			mesh.get_child(0).show()
+		weapon.SMG:
+			mesh.get_child(1).show()
+		weapon.SHOTGUN:
+			mesh.get_child(2).show()
+		weapon.RPG:
+			mesh.get_child(3).show()
 
 
 func _process(delta: float) -> void:

@@ -79,7 +79,5 @@ func shootDirection(playerPosition : Vector3):
 func _on_dodge_area_body_exited(body: Node3D) -> void:
 	print("dodge")
 	if body.get("name") == "player" and player.isDodging:
-		Engine.time_scale = Engine.time_scale / 2 
-		await get_tree().create_timer(1).timeout
-		Engine.time_scale = 1
+		player.dodge()
  

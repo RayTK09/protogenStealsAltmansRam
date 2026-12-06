@@ -1,9 +1,11 @@
 [gd_scene format=3 uid="uid://nwf3gw3x7a60"]
 
 [ext_resource type="Script" uid="uid://cs35uq4pdq213" path="res://script/weaponPickup.gd" id="1_f7ns1"]
-
-[sub_resource type="BoxMesh" id="BoxMesh_2qw5g"]
-size = Vector3(0.8, 0.3, 0.3)
+[ext_resource type="PackedScene" uid="uid://g71hg6cmrelb" path="res://assets/models/M4A1.fbx" id="2_xs2mw"]
+[ext_resource type="PackedScene" uid="uid://5uton07p2uxe" path="res://assets/models/MP5.fbx" id="3_ifxeg"]
+[ext_resource type="PackedScene" uid="uid://b5orwv1seqpji" path="res://assets/models/shotgun.gltf" id="4_bxe6u"]
+[ext_resource type="PackedScene" uid="uid://dvixet0hh23e5" path="res://assets/models/rpg7.gltf" id="5_3ilij"]
+[ext_resource type="PackedScene" uid="uid://bhwbeple56wan" path="res://assets/models/rocket.gltf" id="6_7ru6n"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_2qw5g"]
 size = Vector3(1, 0.4, 0.90000004)
@@ -15,12 +17,28 @@ script = ExtResource("1_f7ns1")
 collision_layer = 0
 collision_mask = 4
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Area3D" unique_id=1243335516]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.9802322e-08, 0.049999982, -0.050000012)
-mesh = SubResource("BoxMesh_2qw5g")
-
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1959722085]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.10000004, -0.049999967)
 shape = SubResource("BoxShape3D_2qw5g")
+
+[node name="weaponMeshes" type="Node3D" parent="." unique_id=2123549885]
+transform = Transform3D(-3.584334e-09, 0, 0.082, 0, 0.082, 0, -0.082, 0, -3.584334e-09, 0, 0, 0)
+
+[node name="M4A1" parent="weaponMeshes" unique_id=291345524 instance=ExtResource("2_xs2mw")]
+visible = false
+
+[node name="MP5" parent="weaponMeshes" unique_id=1484539365 instance=ExtResource("3_ifxeg")]
+visible = false
+
+[node name="shotgun" parent="weaponMeshes" unique_id=1000009633 instance=ExtResource("4_bxe6u")]
+transform = Transform3D(19.405, 0, 0, 0, 19.405, 0, 0, 0, 19.405, 0, 0.84575826, -3.717347)
+visible = false
+
+[node name="launcher" parent="weaponMeshes" unique_id=554525547 instance=ExtResource("5_3ilij")]
+transform = Transform3D(19.405, 0, 0, 0, 19.405, 0, 0, 0, 19.405, 0, 0, 0)
+visible = false
+
+[node name="rocket" parent="weaponMeshes/launcher" unique_id=584635769 instance=ExtResource("6_7ru6n")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -5.1640043e-08, 0.044784904, 0.59069324)
 
 [connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]

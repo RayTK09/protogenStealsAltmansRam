@@ -10,7 +10,11 @@
 [ext_resource type="Texture2D" uid="uid://2jt8sbgann3i" path="res://assets/textures/controls/control3.png" id="6_gbqnl"]
 [ext_resource type="Texture2D" uid="uid://b2dyw5hh53mr6" path="res://assets/textures/controls/control6.png" id="8_ckvwl"]
 [ext_resource type="Material" uid="uid://ctd6db2haiwc0" path="res://assets/materials/lava.tres" id="10_0epgs"]
+[ext_resource type="Texture2D" uid="uid://dynp0gpm3pai6" path="res://assets/textures/controls/control5.png" id="10_ej4tf"]
 [ext_resource type="Script" uid="uid://beyqeoqcxaejc" path="res://script/lava.gd" id="10_g2equ"]
+[ext_resource type="Texture2D" uid="uid://b73m0wq6r81ti" path="res://assets/textures/controls/control4.png" id="11_0hilk"]
+[ext_resource type="PackedScene" uid="uid://bqwhgpw8dsxoa" path="res://scenes/enemy_test.tscn" id="14_0hilk"]
+[ext_resource type="PackedScene" uid="uid://nwf3gw3x7a60" path="res://scenes/playerStuff/weaponPickup.tscn" id="15_wr8iv"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_8ho6b"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -26,6 +30,10 @@ glow_enabled = true
 
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_ph3nu"]
 points = PackedVector3Array(20, 0, 20, -20, 0, -20, -20, 0, 20, 20, 0, -20)
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_78ya6"]
+vertices = PackedVector3Array(-19.5, 0.5, -19.5, -19.5, 0.5, 19.5, 19.5, 0.5, 19.5, 19.5, 0.5, -19.5)
+polygons = [PackedInt32Array(3, 2, 0), PackedInt32Array(0, 2, 1)]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_2qw5g"]
 
@@ -68,13 +76,19 @@ albedo_texture = ExtResource("4_nlqja")
 [sub_resource type="BoxMesh" id="BoxMesh_6yjpi"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ckvwl"]
-size = Vector3(3.6000001, 4, 8)
+size = Vector3(3.6000001, 4, 8.339966)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_g2equ"]
 albedo_texture = ExtResource("4_gbqnl")
 
 [sub_resource type="BoxMesh" id="BoxMesh_tbcdj"]
-size = Vector3(0.2, 4, 1)
+size = Vector3(0.2, 4, 1.0457764)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0hilk"]
+size = Vector3(18.5, 0.8643799, 10.29187)
+
+[sub_resource type="BoxMesh" id="BoxMesh_wr8iv"]
+size = Vector3(1.1, 0.8475342, 1.2851075)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_g2equ"]
 size = Vector3(19, 3.4715576, 8)
@@ -97,7 +111,10 @@ environment = SubResource("Environment_4kmhl")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="floors/StaticBody3D" unique_id=1319072481]
 shape = SubResource("ConvexPolygonShape3D_ph3nu")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="floors/StaticBody3D" unique_id=87888409]
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="floors/StaticBody3D" unique_id=917389574]
+navigation_mesh = SubResource("NavigationMesh_78ya6")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="floors/StaticBody3D/NavigationRegion3D" unique_id=87888409]
 transform = Transform3D(20, 0, 0, 0, 1, 0, 0, 0, 20, 0, 0, 0)
 material_override = ExtResource("2_8ho6b")
 mesh = SubResource("PlaneMesh_2qw5g")
@@ -207,6 +224,30 @@ transform = Transform3D(18, -2.2068611e-36, 1.5058364e-21, 7.8240904e-35, 1, 0, 
 material_override = SubResource("StandardMaterial3D_g2equ")
 mesh = SubResource("BoxMesh_tbcdj")
 
+[node name="StaticBody3D11" type="StaticBody3D" parent="walls" unique_id=1172577817]
+transform = Transform3D(-4.371139e-08, 1, 7.1054274e-15, -1, -4.371139e-08, 0, -4.2351647e-22, -7.1054274e-15, 1, 11, 7.5, -16.556461)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="walls/StaticBody3D11" unique_id=216800969]
+transform = Transform3D(1, -2.2068611e-36, 0, 3.0092655e-36, 1, 0, 0, 0, 1, 6.2, 1.5, 0.16998291)
+shape = SubResource("BoxShape3D_ckvwl")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="walls/StaticBody3D11" unique_id=1100692145]
+transform = Transform3D(18, -2.2068611e-36, 1.5058364e-21, 7.8240904e-35, 1, 0, -3.3881318e-21, 0, 8, 6.2000003, 1.5, 0.18310547)
+material_override = SubResource("StandardMaterial3D_g2equ")
+mesh = SubResource("BoxMesh_tbcdj")
+
+[node name="StaticBody3D12" type="StaticBody3D" parent="walls" unique_id=1170806270]
+transform = Transform3D(-4.371139e-08, 1, -1.7484555e-07, -1, -4.371139e-08, 0, -7.642742e-15, 1.7484555e-07, 1, 10.983167, 9, -12)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="walls/StaticBody3D12" unique_id=1243905816]
+transform = Transform3D(1, -1.3362995e-21, 0, -1.3362995e-21, 1, 0, 0, 0, 1, -0.34999943, -0.067806244, 4.854065)
+shape = SubResource("BoxShape3D_0hilk")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="walls/StaticBody3D12" unique_id=559488164]
+transform = Transform3D(18, -1.3362995e-21, 0, -2.4053391e-20, 1, 0, 0, 0, 8, -0.09999752, -0.076229095, 4.813476)
+material_override = SubResource("StandardMaterial3D_0epgs")
+mesh = SubResource("BoxMesh_wr8iv")
+
 [node name="controls" type="Node3D" parent="." unique_id=1323548108]
 
 [node name="Sprite3D" type="Sprite3D" parent="controls" unique_id=1965826566]
@@ -218,12 +259,20 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -19.
 texture = ExtResource("4_cq4me")
 
 [node name="Sprite3D3" type="Sprite3D" parent="controls" unique_id=782817245]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.978231, 2.800745, 0.060985565)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.978231, 2.800745, 0.54855275)
 texture = ExtResource("6_gbqnl")
 
 [node name="Sprite3D4" type="Sprite3D" parent="controls" unique_id=847077476]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.978231, 2.800745, -19.939014)
 texture = ExtResource("8_ckvwl")
+
+[node name="Sprite3D5" type="Sprite3D" parent="controls" unique_id=164848716]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.978231, 4.800745, -19.939014)
+texture = ExtResource("10_ej4tf")
+
+[node name="Sprite3D6" type="Sprite3D" parent="controls" unique_id=1000638763]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.978231, 7.4037313, -19.939014)
+texture = ExtResource("11_0hilk")
 
 [node name="hazards" type="Node3D" parent="." unique_id=19996240]
 
@@ -241,3 +290,44 @@ shape = SubResource("BoxShape3D_g2equ")
 transform = Transform3D(18, 0, 0, 0, 1, 0, 0, 0, 8, 7.4944334, -0.28851318, 0)
 material_override = ExtResource("10_0epgs")
 mesh = SubResource("BoxMesh_ej4tf")
+
+[node name="enemyTest" parent="." unique_id=146386525 instance=ExtResource("14_0hilk")]
+transform = Transform3D(-0.2588191, 0, -0.9659258, 0, 1, 0, 0.9659258, 0, -0.2588191, -3.177323, 1, 6.753285)
+
+[node name="enemyTest2" parent="." unique_id=659926286 instance=ExtResource("14_0hilk")]
+transform = Transform3D(-0.2588191, 0, -0.9659258, 0, 1, 0, 0.9659258, 0, -0.2588191, -4.3112974, 1, 2.7891831)
+
+[node name="enemyTest3" parent="." unique_id=1394458752 instance=ExtResource("14_0hilk")]
+transform = Transform3D(-0.2588191, 0, -0.9659258, 0, 1, 0, 0.9659258, 0, -0.2588191, -0.21322143, 1, 3.8872595)
+
+[node name="enemyTest4" parent="." unique_id=436840467 instance=ExtResource("14_0hilk")]
+transform = Transform3D(-0.2588191, 0, -0.9659258, 0, 1, 0, 0.9659258, 0, -0.2588191, -1.1773233, 1, 10.217386)
+
+[node name="enemyTest5" parent="." unique_id=1723756892 instance=ExtResource("14_0hilk")]
+transform = Transform3D(-0.2588191, 0, -0.9659258, 0, 1, 0, 0.9659258, 0, -0.2588191, 1.420753, 1, 8.717386)
+
+[node name="enemyTest6" parent="." unique_id=1333489029 instance=ExtResource("14_0hilk")]
+transform = Transform3D(-0.2588191, 0, -0.9659258, 0, 1, 0, 0.9659258, 0, -0.2588191, -3.5792465, 1, 0.057132244)
+
+[node name="enemyTest7" parent="." unique_id=1314999567 instance=ExtResource("14_0hilk")]
+transform = Transform3D(-0.2588191, 0, -0.9659258, 0, 1, 0, 0.9659258, 0, -0.2588191, -0.4811703, 1, -0.5768423)
+
+[node name="enemyTest8" parent="." unique_id=2006764631 instance=ExtResource("14_0hilk")]
+transform = Transform3D(-0.2588191, 0, -0.9659258, 0, 1, 0, 0.9659258, 0, -0.2588191, 0.5188296, 1, 1.1552086)
+
+[node name="weaponPickups" type="Node3D" parent="." unique_id=225608397]
+
+[node name="weaponPickup" parent="weaponPickups" unique_id=1963500979 instance=ExtResource("15_wr8iv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.567767, 0.5189934, -7.3750973)
+
+[node name="weaponPickup2" parent="weaponPickups" unique_id=676028674 instance=ExtResource("15_wr8iv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.567767, 0.5189934, -5.958371)
+whichWeapon = 1
+
+[node name="weaponPickup3" parent="weaponPickups" unique_id=503552945 instance=ExtResource("15_wr8iv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.567767, 0.5189934, -4.0755672)
+whichWeapon = 2
+
+[node name="weaponPickup4" parent="weaponPickups" unique_id=574626501 instance=ExtResource("15_wr8iv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.567767, 0.5189934, -2.824842)
+whichWeapon = 3
