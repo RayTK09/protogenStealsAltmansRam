@@ -18,6 +18,7 @@ size = Vector3(0.4, 0.2, 0.90000004)
 
 [node name="bullet" type="RigidBody3D" unique_id=824097360]
 collision_layer = 0
+collision_mask = 3
 contact_monitor = true
 max_contacts_reported = 1
 script = ExtResource("1_mkf8s")

@@ -2,13 +2,20 @@ extends Node3D
 
 class_name arms
 
-@onready var weaponMeshes := $weaponMeshes.get_children()
+const ROCKET_DEFAULT := 0.567
+const ROCKET_FIRED := -10
+
+@onready var mesh := $Armature/Skeleton3D/weaponMeshes
+@onready var weaponMeshes := $Armature/Skeleton3D/weaponMeshes.get_children()
 @onready var stateMachine = $AnimationTree
 @onready var subCam := %weaponCam
-@onready var rocket := $weaponMeshes/launcher/rocket
+@onready var rocket := $Armature/Skeleton3D/weaponMeshes/launcher/rocket
 
 @export var currentWeapon : int
 @export var currentState := state.IDLE
+
+var rocketPosition := ROCKET_DEFAULT
+var meshRotation := 0.0
 
 enum state {
 	IDLE,
@@ -24,6 +31,10 @@ enum weapon {
 	SHOTGUN,
 	RPG
 }
+
+
+func _process(delta: float) -> void:
+	rocket.position.z = rocketPosition
 
 
 func changeAnimation(changeToState):
@@ -56,7 +67,6 @@ func changeAnimation(changeToState):
 					stateMachine["parameters/conditions/idleRifle"] = false
 					stateMachine["parameters/conditions/fire"] = false
 					stateMachine["parameters/conditions/rifleFire"] = false
-					rocket.position.z = -10
 		state.FIRE:
 			stateMachine["parameters/conditions/idlePistol"] = false
 			stateMachine["parameters/conditions/fire"] = true
@@ -86,7 +96,7 @@ func changeAnimation(changeToState):
 					stateMachine["parameters/conditions/idleRifle"] = false
 					stateMachine["parameters/conditions/fire"] = true
 					stateMachine["parameters/conditions/rifleFire"] = false
-					rocket.position.z = -10
+					rocketPosition = ROCKET_FIRED
 
 
 func changeWeapon():
@@ -122,3 +132,18 @@ func changeWeapon():
 			weaponMeshes.get(weapon.SMG).visible = false
 			weaponMeshes.get(weapon.SHOTGUN).visible = false
 			weaponMeshes.get(weapon.RPG).visible = true
+
+
+func reload(reloadTime : float):
+	stateMachine["parameters/conditions/reload"] = true
+	changeAnimation(state.IDLE)
+	var pistolIdle = stateMachine["parameters/conditions/idlePistol"]
+	var rifleIdle = stateMachine["parameters/conditions/idleRifle"]
+	stateMachine["parameters/conditions/idlePistol"] = false
+	stateMachine["parameters/conditions/idleRifle"] = false
+	stateMachine["parameters/conditions/fire"] = false
+	stateMachine["parameters/conditions/rifleFire"] = false
+	await get_tree().create_timer(reloadTime).timeout
+	stateMachine["parameters/conditions/reload"] = false
+	stateMachine["parameters/conditions/idlePistol"] = pistolIdle
+	stateMachine["parameters/conditions/idleRifle"] = rifleIdle

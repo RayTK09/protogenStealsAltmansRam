@@ -25,7 +25,6 @@ const RPG_DMG := 100
 @export var currentWeapon := weapon.PISTOL
 @export var ammo := 17
 @export var damage := 10
-@export var timeBetweenShots := 0.1
 @export var reloadTime := 2
 
 var currentPistolAmmo := PISTOL_AMMO
@@ -41,11 +40,6 @@ enum weapon {
 	SHOTGUN,
 	ROCKET_LAUNCHER
 }
-
-
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	timer.wait_time = timeBetweenShots
 
 
 func _input(event: InputEvent) -> void:
@@ -85,8 +79,7 @@ func _process(delta: float) -> void:
 		reloadTimer.start()
 	
 	if reloadTimer.time_left != 0:
-		mesh.rotation.x = lerp(mesh.rotation.x, 4 * PI, 0.02)
-		mesh.changeAnimation(mesh.state.IDLE)
+		mesh.reload(reloadTime)
 	
 
 
