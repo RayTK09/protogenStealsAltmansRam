@@ -123,16 +123,28 @@ cull_mask = 524287
 fov = 90.0
 
 [node name="weapons" parent="zPivot/Camera3D" unique_id=1990929830 instance=ExtResource("2_gjgum")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, -0.5, -1.3000001)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, -0.5, -0.64947534)
+weaponName = null
+currentWeapon = null
+ammo = null
+damage = null
+timeBetweenShots = null
+reloadTime = null
+
+[node name="rocket" type="Node3D" parent="zPivot/Camera3D" unique_id=1316741395]
+transform = Transform3D(0.8660254, 0, 0.5, 0, 1, 0, -0.5, 0, 0.8660254, 0.39999998, -0.40000004, -2.7)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1668722399]
 libraries/ = SubResource("AnimationLibrary_xwbnl")
 
 [node name="Control" type="Control" parent="." unique_id=520407866]
 layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
 
 [node name="shader" type="ColorRect" parent="Control" unique_id=2077923512]
 material = SubResource("ShaderMaterial_2qw5g")
@@ -203,6 +215,3 @@ target_position = Vector3(1, 0, 0)
 [node name="dodgeCooldown" type="Timer" parent="." unique_id=248475690]
 wait_time = 0.5
 one_shot = true
-
-[node name="rocket" type="Node3D" parent="." unique_id=1316741395]
-transform = Transform3D(0.8660254, 0, 0.5, 0, 1, 0, -0.5, 0, 0.8660254, 0.4, 1.4901161e-08, -1.4000001)

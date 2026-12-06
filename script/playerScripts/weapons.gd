@@ -185,6 +185,7 @@ func changeWeapon(changeToWeapon : int, usingNumbers : bool):
 		if currentWeapon == 5:
 			checkHasWeapon(changeToWeapon)
 	mesh.currentWeapon = currentWeapon
+	mesh.changeWeapon()
 
 
 func checkHasWeapon(changeToWeapon : int):

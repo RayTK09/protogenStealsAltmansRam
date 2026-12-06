@@ -22,7 +22,7 @@ const DASH := 20
 @onready var detectLeft := $detectwallLeft
 @onready var detectRight := $detectwallRight
 #rockets
-@onready var rocketNode := $rocket
+@onready var rocketNode := $zPivot/Camera3D/rocket
 @onready var bullet := preload("res://scenes/bullet.tscn")
 
 
