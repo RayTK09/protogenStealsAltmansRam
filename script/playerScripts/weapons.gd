@@ -74,7 +74,11 @@ func _process(delta: float) -> void:
 			else:
 				weaponRange.get_collider().health -= damage
 				print(weaponRange.get_collider().health)
+			mesh.changeAnimation(mesh.state.FIRE)
 			timer.start()
+		elif Input.is_action_just_released("fire"):
+			mesh.changeAnimation(mesh.state.IDLE)
+		
 	#print(ammo)
 	
 	if ammo <= 0 and reloadTimer.is_stopped() or Input.is_action_just_pressed("reload") and reloadTimer.is_stopped():
@@ -82,6 +86,7 @@ func _process(delta: float) -> void:
 	
 	if reloadTimer.time_left != 0:
 		mesh.rotation.x = lerp(mesh.rotation.x, 4 * PI, 0.02)
+		mesh.changeAnimation(mesh.state.IDLE)
 	
 
 
@@ -186,6 +191,7 @@ func changeWeapon(changeToWeapon : int, usingNumbers : bool):
 			checkHasWeapon(changeToWeapon)
 	mesh.currentWeapon = currentWeapon
 	mesh.changeWeapon()
+	mesh.changeAnimation(mesh.state.IDLE)
 
 
 func checkHasWeapon(changeToWeapon : int):
@@ -193,6 +199,7 @@ func checkHasWeapon(changeToWeapon : int):
 	for i in topWeapon.size():
 		if topWeapon[i] == true:
 			changeWeapon(abs(i - 4), true)
+			mesh.changeAnimation(mesh.state.IDLE)
 			return
 
 

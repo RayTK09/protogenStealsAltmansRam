@@ -30,21 +30,62 @@ func changeAnimation(changeToState):
 	currentState = changeToState
 	match currentState:
 		state.IDLE:
-			stateMachine["parameters/conditions/idle"] = true
-			stateMachine["parameters/conditions/fire"] = false
+			match currentWeapon:
+				weapon.PISTOL:
+					stateMachine["parameters/conditions/idlePistol"] = true
+					stateMachine["parameters/conditions/idleRifle"] = false
+					stateMachine["parameters/conditions/fire"] = false
+					stateMachine["parameters/conditions/rifleFire"] = false
+				weapon.RIFLE:
+					stateMachine["parameters/conditions/idlePistol"] = false
+					stateMachine["parameters/conditions/idleRifle"] = true
+					stateMachine["parameters/conditions/fire"] = false
+					stateMachine["parameters/conditions/rifleFire"] = false
+				weapon.SMG:
+					stateMachine["parameters/conditions/idlePistol"] = false
+					stateMachine["parameters/conditions/idleRifle"] = true
+					stateMachine["parameters/conditions/fire"] = false
+					stateMachine["parameters/conditions/rifleFire"] = false
+				weapon.SHOTGUN:
+					stateMachine["parameters/conditions/idlePistol"] = false
+					stateMachine["parameters/conditions/idleRifle"] = false
+					stateMachine["parameters/conditions/fire"] = false
+					stateMachine["parameters/conditions/rifleFire"] = false
+				weapon.RPG:
+					stateMachine["parameters/conditions/idlePistol"] = true
+					stateMachine["parameters/conditions/idleRifle"] = false
+					stateMachine["parameters/conditions/fire"] = false
+					stateMachine["parameters/conditions/rifleFire"] = false
+					rocket.position.z = -10
 		state.FIRE:
-			stateMachine["parameters/conditions/idle"] = false
+			stateMachine["parameters/conditions/idlePistol"] = false
 			stateMachine["parameters/conditions/fire"] = true
 			match currentWeapon:
 				weapon.PISTOL:
-					pass
+					stateMachine["parameters/conditions/idlePistol"] = false
+					stateMachine["parameters/conditions/idleRifle"] = false
+					stateMachine["parameters/conditions/fire"] = true
+					stateMachine["parameters/conditions/rifleFire"] = false
 				weapon.RIFLE:
-					pass
+					stateMachine["parameters/conditions/idlePistol"] = false
+					stateMachine["parameters/conditions/idleRifle"] = false
+					stateMachine["parameters/conditions/fire"] = false
+					stateMachine["parameters/conditions/rifleFire"] = true
 				weapon.SMG:
-					pass
+					stateMachine["parameters/conditions/idlePistol"] = false
+					stateMachine["parameters/conditions/idleRifle"] = false
+					stateMachine["parameters/conditions/fire"] = false
+					stateMachine["parameters/conditions/rifleFire"] = true
 				weapon.SHOTGUN:
-					pass
+					stateMachine["parameters/conditions/idlePistol"] = false
+					stateMachine["parameters/conditions/idleRifle"] = false
+					stateMachine["parameters/conditions/fire"] = false
+					stateMachine["parameters/conditions/rifleFire"] = false
 				weapon.RPG:
+					stateMachine["parameters/conditions/idlePistol"] = false
+					stateMachine["parameters/conditions/idleRifle"] = false
+					stateMachine["parameters/conditions/fire"] = true
+					stateMachine["parameters/conditions/rifleFire"] = false
 					rocket.position.z = -10
 
 
@@ -56,6 +97,7 @@ func changeWeapon():
 			weaponMeshes.get(weapon.SMG).visible = false
 			weaponMeshes.get(weapon.SHOTGUN).visible = false
 			weaponMeshes.get(weapon.RPG).visible = false
+			stateMachine
 		weapon.RIFLE:
 			weaponMeshes.get(weapon.PISTOL).visible = false
 			weaponMeshes.get(weapon.RIFLE).visible = true
