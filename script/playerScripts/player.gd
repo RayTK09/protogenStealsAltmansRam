@@ -189,6 +189,7 @@ func _physics_process(delta: float) -> void:
 		
 		move_and_slide()
 		
+		#print(velocity)
 		#wallrunning
 		#thank you garbaj :)
 		#https://www.youtube.com/watch?v=tF36jenSDD4
@@ -203,7 +204,6 @@ func wallrun(direction, delta):
 	if is_on_wall() and !is_on_floor() and direction and canWallrun and lastWallTouched != wallNormal.get_collider_rid():
 		#print("isWallrunning")
 		velocity.y = 0
-		velocity += -wallNormal.get_normal()
 		wallrunning = true
 		
 		#originally was going to use the dot product of the player and the wall to change the lean direction.
@@ -241,11 +241,14 @@ func wallrun(direction, delta):
 
 
 func changeHealth(damage : int):
+	var getRemainder
 	hitAlpha = 0.5
 	if defense != 0:
 		shader.get_material().set_shader_parameter("hitColor", Vector3(0, 0, 1))
 		defense += damage
 		if defense < 0:
+			getRemainder = defense
+			health += getRemainder
 			defense = 0
 	else:
 		health += damage

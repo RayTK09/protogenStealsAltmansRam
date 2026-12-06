@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://ctd6db2haiwc0"]
+
+[resource]
+albedo_color = Color(1, 0.7921569, 0, 1)
+emission_enabled = true
+emission = Color(1, 0.23137255, 0, 1)
+emission_energy_multiplier = 6.42

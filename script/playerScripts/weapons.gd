@@ -25,7 +25,7 @@ const RPG_DMG := 100
 @export var currentWeapon := weapon.PISTOL
 @export var ammo := 17
 @export var damage := 10
-@export var reloadTime := 2
+@export var reloadTime := 1.5
 
 var currentPistolAmmo := PISTOL_AMMO
 var currentRifleAmmo := RIFLE_AMMO
