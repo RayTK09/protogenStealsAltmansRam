@@ -174,6 +174,7 @@ func changeWeapon(changeToWeapon : int, usingNumbers : bool):
 					changeWeapon(changeToWeapon, false)
 			weapon.ROCKET_LAUNCHER:
 				if global.rpg:
+					print("wasd")
 					damage = RPG_DMG
 					weaponName = "RPG"
 					ammo = currentRpgAmmo

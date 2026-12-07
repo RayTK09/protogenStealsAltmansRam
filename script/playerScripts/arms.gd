@@ -143,6 +143,8 @@ func reload(reloadTime : float):
 	stateMachine["parameters/conditions/idleRifle"] = false
 	stateMachine["parameters/conditions/fire"] = false
 	stateMachine["parameters/conditions/rifleFire"] = false
+	await get_tree().create_timer(0.5).timeout
+	rocketPosition = ROCKET_DEFAULT
 	await get_tree().create_timer(reloadTime).timeout
 	stateMachine["parameters/conditions/reload"] = false
 	stateMachine["parameters/conditions/idlePistol"] = pistolIdle

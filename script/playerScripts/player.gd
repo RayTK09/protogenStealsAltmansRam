@@ -76,10 +76,12 @@ func _input(event: InputEvent) -> void:
 		rotY = clampf(rotY, -(PI / 2), PI / 2)
 	
 	if Input.is_action_just_pressed("esc") and currentPlayerState != playerState.PAUSE and currentPlayerState != playerState.DEAD:
+		await get_tree().physics_frame
 		currentPlayerState = playerState.PAUSE
 		Engine.time_scale = 0
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	elif Input.is_action_just_pressed("esc") and currentPlayerState == playerState.PAUSE and currentPlayerState != playerState.DEAD:
+		await get_tree().physics_frame
 		currentPlayerState = playerState.PLAY
 		Engine.time_scale = 1
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -123,7 +125,7 @@ func _input(event: InputEvent) -> void:
 		var rocket : bullets = bullet.instantiate()
 		rocket.bulletType = rocket.type.EXPLOSIVE
 		rocket.isPlayerShooting = true
-		rocket.damage = -80
+		rocket.damage = -weaponNode.damage
 		get_parent().add_child(rocket)
 		rocket.global_position = rocketNode.global_position
 		rocket.direction = -camera.global_transform.basis.z
