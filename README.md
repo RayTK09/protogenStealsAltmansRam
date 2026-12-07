@@ -13,7 +13,8 @@ mousewheel to change weapons<br>
 R to reload<br>
 SHIFT to dash<br>
 go up to a wall to wallrun<br>
-also pick up the "guns" from the floor.
+pick up the guns from the floor.<br>
+perfectly dashing from an enemies bullet will cause you to move in slow motion
 
 # Download link
 https://github.com/RayTK09/protogenStealsAltmansRam/releases/tag/v0.1
