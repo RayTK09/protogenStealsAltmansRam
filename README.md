@@ -26,10 +26,9 @@ grid texture - https://assetstore.unity.com/packages/2d/textures-materials/gridb
 
 # Screenshots
 
-<img width="1920" height="1080" alt="20261129212711" src="https://github.com/user-attachments/assets/c5c5f7e9-f839-4cab-8a8d-0a2699639de8" />
-<img width="1920" height="1080" alt="20261129212706" src="https://github.com/user-attachments/assets/b2d5a8c1-cb2f-4304-ba37-9f48014dcfad" />
-<img width="1920" height="1080" alt="20261129212703" src="https://github.com/user-attachments/assets/dde8644d-40f1-4b56-9929-bf46f1c5d151" />
-<img width="1920" height="1080" alt="20261129212652" src="https://github.com/user-attachments/assets/1b18e15e-574a-48b2-8321-97fc9b202c3a" />
-<img width="1920" height="1080" alt="20261129212648" src="https://github.com/user-attachments/assets/b5bf9105-520a-468a-84fa-a8ed61dbea59" />
-<img width="1920" height="1080" alt="20261129212630" src="https://github.com/user-attachments/assets/a0afe504-8847-448e-8c19-b763c4bd4d24" />
+<img width="1838" height="1036" alt="20261206180626" src="https://github.com/user-attachments/assets/d800fcec-33f1-43ea-aec9-faefde6aff0c" />
+<img width="1841" height="1035" alt="20261206180605" src="https://github.com/user-attachments/assets/55cd219e-ed76-4019-b061-241ff783c470" />
+<img width="1840" height="1032" alt="20261206180547" src="https://github.com/user-attachments/assets/44bedac3-f784-4d66-a895-2e39705c8044" />
+<img width="1840" height="1025" alt="20261206180512" src="https://github.com/user-attachments/assets/cf592b46-2286-49c4-8c6c-8bdf373deaf9" />
+
 
