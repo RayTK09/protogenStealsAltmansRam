@@ -8,6 +8,8 @@ const ACCEL := 3.0
 @onready var shootTimer := $shootTimer
 @onready var bullet := preload("res://scenes/bullet.tscn")
 @onready var activeBullets := $activeBullets
+@onready var healthBar := %healthBar
+@onready var playerDetector := %playerDetect
 
 @export var player : player
 @export var enemyType : String
@@ -25,16 +27,40 @@ enum enemyState {
 
 func _ready() -> void:
 	var getParentNode = get_parent()
-	player = getParentNode.get_child(0)
+	player = getParentNode.get_node("player")
 
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
 	if not is_on_floor():
 		velocity += get_gravity() * delta
-	#print(playerDetected)
+	
+	print(healthBar.frame)
+	healthBar.look_at(player.position)
+	
+	if health <= 90:
+		healthBar.frame = 1
+	if health <= 80:
+		healthBar.frame = 2
+	if health <= 70:
+		healthBar.frame = 3
+	if health <= 60:
+		healthBar.frame = 4
+	if health <= 50:
+		healthBar.frame = 5
+	if health <= 40:
+		healthBar.frame = 6
+	if health <= 30:
+		healthBar.frame = 7
+	if health <= 20:
+		healthBar.frame = 8
+	if health <= 10:
+		healthBar.frame = 9
+	if health == 0:
+		healthBar.frame = 10
+	
 	if playerDetected or health < 100:
-		mesh.look_at(player.position)
+		playerDetector.look_at(player.position)
 		
 		#I have used this tutorial to figure out how to move the enemy to the players position
 		#https://www.youtube.com/watch?v=XvRY-g27OQk

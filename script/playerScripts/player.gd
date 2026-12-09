@@ -144,7 +144,6 @@ func _physics_process(delta: float) -> void:
 	if currentPlayerState == playerState.PLAY:
 		
 		currentAmmo.text = str(weaponNode.ammo)
-		
 		# Handle jump.
 		if Input.is_action_just_pressed("jump") and is_on_floor():
 			velocity.y = JUMP_VELOCITY
@@ -226,7 +225,7 @@ func wallrun(direction, delta):
 		elif detectRight.is_colliding():
 			camZPivot.rotation.z = lerpf(camZPivot.rotation.z ,deg_to_rad(15), 0.3)
 		
-		if wallrunTimer.time_left == 0.0:
+		if wallrunTimer.is_stopped():
 			wallrunTimer.start()
 		
 		if Input.is_action_just_pressed("jump"):

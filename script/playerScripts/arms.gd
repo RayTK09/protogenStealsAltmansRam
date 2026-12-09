@@ -2,9 +2,6 @@ extends Node3D
 
 class_name arms
 
-const ROCKET_DEFAULT := 0.567
-const ROCKET_FIRED := -10
-
 @onready var mesh := $Armature/Skeleton3D/weaponMeshes
 @onready var weaponMeshes := $Armature/Skeleton3D/weaponMeshes.get_children()
 @onready var stateMachine = $AnimationTree
@@ -14,7 +11,6 @@ const ROCKET_FIRED := -10
 @export var currentWeapon : int
 @export var currentState := state.IDLE
 
-var rocketPosition := ROCKET_DEFAULT
 var meshRotation := 0.0
 
 enum state {
@@ -31,10 +27,6 @@ enum weapon {
 	SHOTGUN,
 	RPG
 }
-
-
-func _process(delta: float) -> void:
-	rocket.position.z = rocketPosition
 
 
 func changeAnimation(changeToState):
@@ -96,7 +88,6 @@ func changeAnimation(changeToState):
 					stateMachine["parameters/conditions/idleRifle"] = false
 					stateMachine["parameters/conditions/fire"] = true
 					stateMachine["parameters/conditions/rifleFire"] = false
-					rocketPosition = ROCKET_FIRED
 
 
 func changeWeapon():
@@ -143,8 +134,6 @@ func reload(reloadTime : float):
 	stateMachine["parameters/conditions/idleRifle"] = false
 	stateMachine["parameters/conditions/fire"] = false
 	stateMachine["parameters/conditions/rifleFire"] = false
-	await get_tree().create_timer(0.5).timeout
-	rocketPosition = ROCKET_DEFAULT
 	await get_tree().create_timer(reloadTime).timeout
 	stateMachine["parameters/conditions/reload"] = false
 	stateMachine["parameters/conditions/idlePistol"] = pistolIdle

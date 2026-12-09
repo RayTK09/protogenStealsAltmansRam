@@ -84,7 +84,6 @@ func _process(delta: float) -> void:
 
 
 func changeWeapon(changeToWeapon : int, usingNumbers : bool):
-	print(currentWeapon)
 	#save current ammo
 	match currentWeapon:
 		weapon.PISTOL:
@@ -154,7 +153,6 @@ func changeWeapon(changeToWeapon : int, usingNumbers : bool):
 					weaponName = "Assult Rifle"
 					ammo = currentRifleAmmo
 				else:
-					currentWeapon += changeToWeapon
 					changeWeapon(changeToWeapon, false)
 			weapon.SMG:
 				if global.smg:
@@ -162,7 +160,6 @@ func changeWeapon(changeToWeapon : int, usingNumbers : bool):
 					weaponName = "SMG"
 					ammo = currentSmgAmmo
 				else:
-					currentWeapon += changeToWeapon
 					changeWeapon(changeToWeapon, false)
 			weapon.SHOTGUN:
 				if global.shotgun:
@@ -170,22 +167,20 @@ func changeWeapon(changeToWeapon : int, usingNumbers : bool):
 					weaponName = "Shotgun"
 					ammo = currentShotgunAmmo
 				else:
-					currentWeapon += changeToWeapon
 					changeWeapon(changeToWeapon, false)
 			weapon.ROCKET_LAUNCHER:
 				if global.rpg:
-					print("wasd")
 					damage = RPG_DMG
 					weaponName = "RPG"
 					ammo = currentRpgAmmo
 				else:
-					currentWeapon += changeToWeapon
 					changeWeapon(changeToWeapon, false)
 		if currentWeapon == 5:
 			checkHasWeapon(changeToWeapon)
 	mesh.currentWeapon = currentWeapon
 	mesh.changeWeapon()
 	mesh.changeAnimation(mesh.state.IDLE)
+	print(currentWeapon)
 
 
 func checkHasWeapon(changeToWeapon : int):
