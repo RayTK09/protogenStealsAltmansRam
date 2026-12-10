@@ -3,6 +3,9 @@
 [ext_resource type="Script" uid="uid://cju7y3xhpj0gu" path="res://script/playerScripts/weapons.gd" id="1_fjp46"]
 [ext_resource type="PackedScene" uid="uid://jvcopae5mhwd" path="res://scenes/playerStuff/arms.scn" id="2_2bujg"]
 
+[sub_resource type="BoxMesh" id="BoxMesh_2qw5g"]
+size = Vector3(0.19, 0.18, 0.1)
+
 [node name="weapons" type="Node3D" unique_id=1990929830]
 script = ExtResource("1_fjp46")
 
@@ -26,5 +29,62 @@ one_shot = true
 
 [node name="arms" parent="." unique_id=1342069054 instance=ExtResource("2_2bujg")]
 transform = Transform3D(-1.3113417e-08, 0, 0.3, 0, 0.3, 0, -0.3, 0, -1.3113417e-08, -0.5, 0, 0)
+
+[node name="shotgunPellets" type="Node3D" parent="." unique_id=561838765]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 0.5, 0)
+
+[node name="RayCast3D" type="RayCast3D" parent="shotgunPellets" unique_id=782961555]
+target_position = Vector3(0, 0, -500)
+collision_mask = 2
+debug_shape_custom_color = Color(1, 1, 1, 1)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="shotgunPellets/RayCast3D" unique_id=1391867452]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9802322e-08, 0, -3.876276)
+mesh = SubResource("BoxMesh_2qw5g")
+
+[node name="RayCast3D2" type="RayCast3D" parent="shotgunPellets" unique_id=126528566]
+target_position = Vector3(0, 0, -500)
+collision_mask = 2
+debug_shape_custom_color = Color(1, 1, 1, 1)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="shotgunPellets/RayCast3D2" unique_id=1203840457]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9802322e-08, 0, -3.876276)
+mesh = SubResource("BoxMesh_2qw5g")
+
+[node name="RayCast3D3" type="RayCast3D" parent="shotgunPellets" unique_id=1084084382]
+target_position = Vector3(0, 0, -500)
+collision_mask = 2
+debug_shape_custom_color = Color(1, 1, 1, 1)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="shotgunPellets/RayCast3D3" unique_id=32388025]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9802322e-08, 0, -3.876276)
+mesh = SubResource("BoxMesh_2qw5g")
+
+[node name="RayCast3D4" type="RayCast3D" parent="shotgunPellets" unique_id=1937292317]
+target_position = Vector3(0, 0, -500)
+collision_mask = 2
+debug_shape_custom_color = Color(1, 1, 1, 1)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="shotgunPellets/RayCast3D4" unique_id=1568002401]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9802322e-08, 0, -3.876276)
+mesh = SubResource("BoxMesh_2qw5g")
+
+[node name="RayCast3D5" type="RayCast3D" parent="shotgunPellets" unique_id=263743903]
+target_position = Vector3(0, 0, -500)
+collision_mask = 2
+debug_shape_custom_color = Color(1, 1, 1, 1)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="shotgunPellets/RayCast3D5" unique_id=469537443]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9802322e-08, 0, -3.876276)
+mesh = SubResource("BoxMesh_2qw5g")
+
+[node name="RayCast3D6" type="RayCast3D" parent="shotgunPellets" unique_id=1659941387]
+target_position = Vector3(0, 0, -500)
+collision_mask = 2
+debug_shape_custom_color = Color(1, 1, 1, 1)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="shotgunPellets/RayCast3D6" unique_id=450673843]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9802322e-08, 0, -3.876276)
+mesh = SubResource("BoxMesh_2qw5g")
 
 [connection signal="timeout" from="reloadTimer" to="." method="_on_reload_timer_timeout"]

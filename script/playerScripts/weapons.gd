@@ -20,12 +20,14 @@ const RPG_DMG := 100
 @onready var reloadTimer := $reloadTimer
 @onready var scrollTimeout := $scrollTimer
 @onready var mesh : arms = $arms
+@onready var shotgunPellets := $shotgunPellets
 
 @export var weaponName := "Pistol"
 @export var currentWeapon := weapon.PISTOL
 @export var ammo := 17
 @export var damage := 10
 @export var reloadTime := 1.5
+@export var shotgunSpread := 24
 
 var currentPistolAmmo := PISTOL_AMMO
 var currentRifleAmmo := RIFLE_AMMO
@@ -45,14 +47,25 @@ enum weapon {
 func _input(event: InputEvent) -> void:
 	if Input.is_action_just_pressed("fire") and timer.is_stopped() and reloadTimer.is_stopped():
 		ammo -= 1
+		if currentWeapon == weapon.SHOTGUN:
+				var getPellets := shotgunPellets.get_children()
+				for i in getPellets.size():
+					getPellets[i].rotation = Vector3(randf_range(-PI / shotgunSpread, PI / shotgunSpread),randf_range(-PI / shotgunSpread, PI / shotgunSpread), 0)
 		if weaponRange.get_collider() == null:
 			pass
 		else:
 			if currentWeapon == weapon.ROCKET_LAUNCHER:
 				pass
+			elif currentWeapon == weapon.SHOTGUN:
+				var getPellets := shotgunPellets.get_children()
+				for i in getPellets.size():
+					if getPellets[i].get_collider() != null:
+						getPellets[i].get_collider().health -= damage / getPellets.size()
+					print(getPellets[i].rotation)
 			else:
 				weaponRange.get_collider().health -= damage
 				print(weaponRange.get_collider().health)
+		
 		timer.start()
 		mesh.changeAnimation(mesh.state.FIRE)
 		await timer.timeout

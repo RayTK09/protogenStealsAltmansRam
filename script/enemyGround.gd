@@ -35,7 +35,6 @@ func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 	
-	print(healthBar.frame)
 	healthBar.look_at(player.position)
 	
 	if health <= 90:

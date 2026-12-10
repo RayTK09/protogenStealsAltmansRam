@@ -48,7 +48,8 @@ func _physics_process(delta: float) -> void:
 	else:
 		linear_velocity = direction * speed
 		dodgeArea.monitoring = false
-		collision_mask
+		set_collision_mask_value(4, false)
+		set_collision_mask_value(2, true)
 		var colliding = get_colliding_bodies()
 		if colliding != []:
 			explosionRadius.monitoring = true
