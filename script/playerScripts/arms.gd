@@ -54,7 +54,8 @@ func changeAnimation(changeToState):
 					stateMachine["parameters/conditions/pistolEquip"] = false
 					stateMachine["parameters/conditions/rifleEquip"] = false
 					stateMachine["parameters/conditions/shotgunEquip"] = true
-					#stateMachine["parameters/pistol/conditions/fire"] = false
+					stateMachine["parameters/shotgun/conditions/fire"] = false
+					stateMachine["parameters/shotgun/conditions/idle"] = true
 				weapon.RPG:
 					stateMachine["parameters/conditions/pistolEquip"] = true
 					stateMachine["parameters/conditions/rifleEquip"] = false
@@ -73,8 +74,8 @@ func changeAnimation(changeToState):
 					stateMachine["parameters/rifle/conditions/fire"] = true
 					stateMachine["parameters/rifle/conditions/idle"] = false
 				weapon.SHOTGUN:
-					pass
-					#stateMachine["parameters/pistol/conditions/fire"] = false
+					stateMachine["parameters/shotgun/conditions/fire"] = true
+					stateMachine["parameters/shotgun/conditions/idle"] = false
 				weapon.RPG:
 					stateMachine["parameters/pistol/conditions/fire"] = true
 					stateMachine["parameters/pistol/conditions/idle"] = false

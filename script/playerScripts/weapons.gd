@@ -14,6 +14,10 @@ const SMG_DMG := 15
 const SHOTGUN_DMG := 25
 const RPG_DMG := 100
 
+const DEFAULT_TTF := 0.2
+const SHOTGUN_TTF := 0.42
+const SMG_TTF := 0.1
+
 @onready var global : globals = get_node("/root/Gobals")
 @onready var weaponRange := $RayCast3D
 @onready var timer := $Timer
@@ -28,6 +32,7 @@ const RPG_DMG := 100
 @export var damage := 10
 @export var reloadTime := 1.5
 @export var shotgunSpread := 24
+@export var timeToShoot := 0.2
 
 var currentPistolAmmo := PISTOL_AMMO
 var currentRifleAmmo := RIFLE_AMMO
@@ -44,7 +49,7 @@ enum weapon {
 }
 
 
-func _input(event: InputEvent) -> void:
+func _input(_event: InputEvent) -> void:
 	if Input.is_action_just_pressed("fire") and timer.is_stopped() and reloadTimer.is_stopped():
 		ammo -= 1
 		if currentWeapon == weapon.SHOTGUN:
@@ -72,7 +77,7 @@ func _input(event: InputEvent) -> void:
 		mesh.changeAnimation(mesh.state.IDLE)
 
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if currentWeapon == weapon.ASSULT_RIFLE or currentWeapon == weapon.SMG:
 		if Input.is_action_pressed("fire") and timer.is_stopped() and reloadTimer.is_stopped():
 			ammo -= 1
@@ -160,11 +165,13 @@ func changeWeapon(changeToWeapon : int, usingNumbers : bool):
 				damage = PISTOL_DMG
 				weaponName = "Pistol"
 				ammo = currentPistolAmmo
+				timer.wait_time = DEFAULT_TTF
 			weapon.ASSULT_RIFLE:
 				if global.rifle:
 					damage = RIFLE_DMG
 					weaponName = "Assult Rifle"
 					ammo = currentRifleAmmo
+					timer.wait_time = DEFAULT_TTF
 				else:
 					changeWeapon(changeToWeapon, false)
 			weapon.SMG:
@@ -172,6 +179,7 @@ func changeWeapon(changeToWeapon : int, usingNumbers : bool):
 					damage = SMG_DMG
 					weaponName = "SMG"
 					ammo = currentSmgAmmo
+					timer.wait_time = SMG_TTF
 				else:
 					changeWeapon(changeToWeapon, false)
 			weapon.SHOTGUN:
@@ -179,6 +187,7 @@ func changeWeapon(changeToWeapon : int, usingNumbers : bool):
 					damage = SHOTGUN_DMG
 					weaponName = "Shotgun"
 					ammo = currentShotgunAmmo
+					timer.wait_time = SHOTGUN_TTF
 				else:
 					changeWeapon(changeToWeapon, false)
 			weapon.ROCKET_LAUNCHER:
@@ -186,17 +195,18 @@ func changeWeapon(changeToWeapon : int, usingNumbers : bool):
 					damage = RPG_DMG
 					weaponName = "RPG"
 					ammo = currentRpgAmmo
+					timer.wait_time = DEFAULT_TTF
 				else:
 					changeWeapon(changeToWeapon, false)
 		if currentWeapon == 5:
-			checkHasWeapon(changeToWeapon)
+			checkHasWeapon()
 	mesh.currentWeapon = currentWeapon
 	mesh.changeWeapon()
 	mesh.changeAnimation(mesh.state.IDLE)
 	print(currentWeapon)
 
 
-func checkHasWeapon(changeToWeapon : int):
+func checkHasWeapon():
 	var topWeapon := [global.rpg, global.shotgun, global.smg, global.rifle, global.pistol]
 	for i in topWeapon.size():
 		if topWeapon[i] == true:
