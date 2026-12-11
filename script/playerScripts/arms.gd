@@ -11,8 +11,6 @@ class_name arms
 @export var currentWeapon : int
 @export var currentState := state.IDLE
 
-var meshRotation := 0.0
-
 enum state {
 	IDLE,
 	FIRE,
@@ -35,64 +33,51 @@ func changeAnimation(changeToState):
 		state.IDLE:
 			match currentWeapon:
 				weapon.PISTOL:
-					stateMachine["parameters/conditions/idlePistol"] = true
-					stateMachine["parameters/conditions/idleRifle"] = false
-					stateMachine["parameters/conditions/shotgunIdle"] = false
-					stateMachine["parameters/conditions/fire"] = false
-					stateMachine["parameters/conditions/rifleFire"] = false
+					stateMachine["parameters/conditions/pistolEquip"] = true
+					stateMachine["parameters/conditions/rifleEquip"] = false
+					stateMachine["parameters/conditions/shotgunEquip"] = false
+					stateMachine["parameters/pistol/conditions/fire"] = false
+					stateMachine["parameters/pistol/conditions/idle"] = true
 				weapon.RIFLE:
-					stateMachine["parameters/conditions/idlePistol"] = false
-					stateMachine["parameters/conditions/idleRifle"] = true
-					stateMachine["parameters/conditions/shotgunIdle"] = false
-					stateMachine["parameters/conditions/fire"] = false
-					stateMachine["parameters/conditions/rifleFire"] = false
+					stateMachine["parameters/conditions/pistolEquip"] = false
+					stateMachine["parameters/conditions/rifleEquip"] = true
+					stateMachine["parameters/conditions/shotgunEquip"] = false
+					stateMachine["parameters/rifle/conditions/fire"] = false
+					stateMachine["parameters/rifle/conditions/idle"] = true
 				weapon.SMG:
-					stateMachine["parameters/conditions/idlePistol"] = false
-					stateMachine["parameters/conditions/idleRifle"] = true
-					stateMachine["parameters/conditions/shotgunIdle"] = false
-					stateMachine["parameters/conditions/fire"] = false
-					stateMachine["parameters/conditions/rifleFire"] = false
+					stateMachine["parameters/conditions/pistolEquip"] = false
+					stateMachine["parameters/conditions/rifleEquip"] = true
+					stateMachine["parameters/conditions/shotgunEquip"] = false
+					stateMachine["parameters/rifle/conditions/fire"] = false
+					stateMachine["parameters/rifle/conditions/idle"] = true
 				weapon.SHOTGUN:
-					stateMachine["parameters/conditions/idlePistol"] = false
-					stateMachine["parameters/conditions/idleRifle"] = false
-					stateMachine["parameters/conditions/shotgunIdle"] = true
-					stateMachine["parameters/conditions/fire"] = false
-					stateMachine["parameters/conditions/rifleFire"] = false
+					stateMachine["parameters/conditions/pistolEquip"] = false
+					stateMachine["parameters/conditions/rifleEquip"] = false
+					stateMachine["parameters/conditions/shotgunEquip"] = true
+					#stateMachine["parameters/pistol/conditions/fire"] = false
 				weapon.RPG:
-					stateMachine["parameters/conditions/idlePistol"] = true
-					stateMachine["parameters/conditions/idleRifle"] = false
-					stateMachine["parameters/conditions/shotgunIdle"] = false
-					stateMachine["parameters/conditions/fire"] = false
-					stateMachine["parameters/conditions/rifleFire"] = false
+					stateMachine["parameters/conditions/pistolEquip"] = true
+					stateMachine["parameters/conditions/rifleEquip"] = false
+					stateMachine["parameters/conditions/shotgunEquip"] = false
+					stateMachine["parameters/pistol/conditions/fire"] = false
+					stateMachine["parameters/pistol/conditions/idle"] = true
 		state.FIRE:
-			stateMachine["parameters/conditions/idlePistol"] = false
-			stateMachine["parameters/conditions/fire"] = true
 			match currentWeapon:
 				weapon.PISTOL:
-					stateMachine["parameters/conditions/idlePistol"] = false
-					stateMachine["parameters/conditions/idleRifle"] = false
-					stateMachine["parameters/conditions/fire"] = true
-					stateMachine["parameters/conditions/rifleFire"] = false
+					stateMachine["parameters/pistol/conditions/fire"] = true
+					stateMachine["parameters/pistol/conditions/idle"] = false
 				weapon.RIFLE:
-					stateMachine["parameters/conditions/idlePistol"] = false
-					stateMachine["parameters/conditions/idleRifle"] = false
-					stateMachine["parameters/conditions/fire"] = false
-					stateMachine["parameters/conditions/rifleFire"] = true
+					stateMachine["parameters/rifle/conditions/fire"] = true
+					stateMachine["parameters/rifle/conditions/idle"] = false
 				weapon.SMG:
-					stateMachine["parameters/conditions/idlePistol"] = false
-					stateMachine["parameters/conditions/idleRifle"] = false
-					stateMachine["parameters/conditions/fire"] = false
-					stateMachine["parameters/conditions/rifleFire"] = true
+					stateMachine["parameters/rifle/conditions/fire"] = true
+					stateMachine["parameters/rifle/conditions/idle"] = false
 				weapon.SHOTGUN:
-					stateMachine["parameters/conditions/idlePistol"] = false
-					stateMachine["parameters/conditions/idleRifle"] = false
-					stateMachine["parameters/conditions/fire"] = false
-					stateMachine["parameters/conditions/rifleFire"] = false
+					pass
+					#stateMachine["parameters/pistol/conditions/fire"] = false
 				weapon.RPG:
-					stateMachine["parameters/conditions/idlePistol"] = false
-					stateMachine["parameters/conditions/idleRifle"] = false
-					stateMachine["parameters/conditions/fire"] = true
-					stateMachine["parameters/conditions/rifleFire"] = false
+					stateMachine["parameters/pistol/conditions/fire"] = true
+					stateMachine["parameters/pistol/conditions/idle"] = false
 
 
 func changeWeapon():
@@ -103,7 +88,6 @@ func changeWeapon():
 			weaponMeshes.get(weapon.SMG).visible = false
 			weaponMeshes.get(weapon.SHOTGUN).visible = false
 			weaponMeshes.get(weapon.RPG).visible = false
-			stateMachine
 		weapon.RIFLE:
 			weaponMeshes.get(weapon.PISTOL).visible = false
 			weaponMeshes.get(weapon.RIFLE).visible = true
@@ -133,16 +117,14 @@ func changeWeapon():
 func reload(reloadTime : float):
 	stateMachine["parameters/conditions/reload"] = true
 	changeAnimation(state.IDLE)
-	var pistolIdle = stateMachine["parameters/conditions/idlePistol"]
-	var rifleIdle = stateMachine["parameters/conditions/idleRifle"]
-	var shotgunIdle = stateMachine["parameters/conditions/shotgunIdle"]
-	stateMachine["parameters/conditions/idlePistol"] = false
-	stateMachine["parameters/conditions/idleRifle"] = false
-	stateMachine["parameters/conditions/shotgunIdle"] = false
-	stateMachine["parameters/conditions/fire"] = false
-	stateMachine["parameters/conditions/rifleFire"] = false
+	var pistol = stateMachine["parameters/conditions/pistolEquip"]
+	var rifle = stateMachine["parameters/conditions/rifleEquip"]
+	var shotgun = stateMachine["parameters/conditions/shotgunEquip"]
+	stateMachine["parameters/conditions/pistolEquip"] = false
+	stateMachine["parameters/conditions/rifleEquip"] = false
+	stateMachine["parameters/conditions/shotgunEquip"] = false
 	await get_tree().create_timer(reloadTime).timeout
 	stateMachine["parameters/conditions/reload"] = false
-	stateMachine["parameters/conditions/idlePistol"] = pistolIdle
-	stateMachine["parameters/conditions/idleRifle"] = rifleIdle
-	stateMachine["parameters/conditions/shotgunIdle"] = shotgunIdle
+	stateMachine["parameters/conditions/pistolEquip"] = pistol
+	stateMachine["parameters/conditions/rifleEquip"] = rifle
+	stateMachine["parameters/conditions/shotgunEquip"] = shotgun

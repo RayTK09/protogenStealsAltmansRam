@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://g81qq63051vn"]
 
 [ext_resource type="PackedScene" uid="uid://dvvg307gmlhc6" path="res://scenes/playerStuff/player.tscn" id="1_errlg"]
-[ext_resource type="Material" path="res://assets/materials/metal/Metal009_1K-JPG.tres" id="2_74lek"]
+[ext_resource type="Material" uid="uid://drrcqihqjjmtx" path="res://assets/materials/metal/Metal009_1K-JPG.tres" id="2_74lek"]
 [ext_resource type="PackedScene" uid="uid://bqwhgpw8dsxoa" path="res://scenes/enemy_test.tscn" id="2_bl13t"]
 [ext_resource type="PackedScene" uid="uid://nwf3gw3x7a60" path="res://scenes/playerStuff/weaponPickup.tscn" id="3_iyx0m"]
 
