@@ -15,7 +15,7 @@ const SHOTGUN_DMG := 25
 const RPG_DMG := 100
 
 const DEFAULT_TTF := 0.2
-const SHOTGUN_TTF := 0.42
+const SHOTGUN_TTF := 0.8
 const SMG_TTF := 0.1
 
 @onready var global : globals = get_node("/root/Gobals")
@@ -26,6 +26,11 @@ const SMG_TTF := 0.1
 @onready var mesh : arms = $arms
 @onready var shotgunPellets := $shotgunPellets
 @onready var shotgunTracers := $shotgunTracers
+#sfx
+@onready var audioPlayer := $AudioStreamPlayer
+@onready var pistolSFX := load("res://assets/sounds/9mm Single.mp3")
+@onready var rifleSFX := load("res://assets/sounds/556 Single MP3.mp3")
+@onready var shotgunSFX := load("res://assets/sounds/20 Gauge Single.mp3")
 
 @export var weaponName := "Pistol"
 @export var currentWeapon := weapon.PISTOL
@@ -51,48 +56,54 @@ enum weapon {
 
 
 func _input(_event: InputEvent) -> void:
-	if Input.is_action_just_pressed("fire") and timer.is_stopped() and reloadTimer.is_stopped():
-		ammo -= 1
-		if currentWeapon == weapon.SHOTGUN:
+	if currentWeapon != weapon.ASSULT_RIFLE or currentWeapon != weapon.SMG:
+		if Input.is_action_just_pressed("fire") and timer.is_stopped() and reloadTimer.is_stopped():
+			ammo -= 1
+			if currentWeapon == weapon.SHOTGUN:
+				audioPlayer.stream = shotgunSFX
 				var getPellets := shotgunPellets.get_children()
 				var getTracers := shotgunTracers.get_children()
 				for i in getPellets.size():
 					getPellets[i].rotation = Vector3(randf_range(-PI / shotgunSpread, PI / shotgunSpread),randf_range(-PI / shotgunSpread, PI / shotgunSpread), 0)
 					getTracers[i].look_at(getPellets[i].get_child(0).global_position)
-				
+					
 				shotgunTracers.show()
 				await get_tree().create_timer(0.05).timeout
 				shotgunTracers.hide()
-		elif currentWeapon == weapon.ROCKET_LAUNCHER:
-			pass
-		else:
-			%bulletTracer.show()
-			await get_tree().create_timer(0.05).timeout
-			%bulletTracer.hide()
-		if weaponRange.get_collider() == null:
-			pass
-		else:
-			if currentWeapon == weapon.ROCKET_LAUNCHER:
+			elif currentWeapon == weapon.ROCKET_LAUNCHER:
 				pass
-			elif currentWeapon == weapon.SHOTGUN:
-				var getPellets := shotgunPellets.get_children()
-				for i in getPellets.size():
-					if getPellets[i].get_collider() != null:
-						getPellets[i].get_collider().health -= damage / getPellets.size()
-					print(getPellets[i].rotation)
 			else:
-				weaponRange.get_collider().health -= damage
-				print(weaponRange.get_collider().health)
-		
-		timer.start()
-		mesh.changeAnimation(mesh.state.FIRE)
-		await timer.timeout
-		mesh.changeAnimation(mesh.state.IDLE)
+				audioPlayer.stream = pistolSFX
+				%bulletTracer.show()
+				await get_tree().create_timer(0.05).timeout
+				%bulletTracer.hide()
+			if weaponRange.get_collider() == null:
+				pass
+			else:
+				if currentWeapon == weapon.ROCKET_LAUNCHER:
+					pass
+				elif currentWeapon == weapon.SHOTGUN:
+					var getPellets := shotgunPellets.get_children()
+					for i in getPellets.size():
+						if getPellets[i].get_collider() != null:
+							getPellets[i].get_collider().health -= damage / getPellets.size()
+						print(getPellets[i].rotation)
+				else:
+					weaponRange.get_collider().health -= damage
+					print(weaponRange.get_collider().health)
+			
+			timer.start()
+			audioPlayer.play()
+			mesh.changeAnimation(mesh.state.FIRE)
+			await timer.timeout
+			mesh.changeAnimation(mesh.state.IDLE)
 
 
 func _process(_delta: float) -> void:
 	if currentWeapon == weapon.ASSULT_RIFLE or currentWeapon == weapon.SMG:
 		if Input.is_action_pressed("fire") and timer.is_stopped() and reloadTimer.is_stopped():
+			audioPlayer.stream = rifleSFX
+			audioPlayer.pitch_scale = randf_range(0.95, 1.05)
 			ammo -= 1
 			if weaponRange.get_collider() == null:
 				pass
@@ -102,8 +113,9 @@ func _process(_delta: float) -> void:
 			mesh.changeAnimation(mesh.state.FIRE)
 			timer.start()
 			%bulletTracer.show()
-			await get_tree().create_timer(0.02).timeout
+			await get_tree().create_timer(0.01).timeout
 			%bulletTracer.hide()
+			audioPlayer.play()
 		elif Input.is_action_just_released("fire"):
 			mesh.changeAnimation(mesh.state.IDLE)
 		

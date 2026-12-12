@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cju7y3xhpj0gu" path="res://script/playerScripts/weapons.gd" id="1_fjp46"]
 [ext_resource type="PackedScene" uid="uid://jvcopae5mhwd" path="res://scenes/playerStuff/arms.scn" id="2_2bujg"]
+[ext_resource type="AudioStream" uid="uid://vg0gcl6ng5qr" path="res://assets/sounds/9mm Single.mp3" id="3_uumb0"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_2bujg"]
 size = Vector3(0.02, 0.02, 14.112)
@@ -148,5 +149,8 @@ transform = Transform3D(0.99897057, 0.002057801, 0.045316298, 0, 0.99897057, -0.
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00022807717, -0.0005915761, -7.05186)
 mesh = SubResource("BoxMesh_2bujg")
 surface_material_override/0 = SubResource("StandardMaterial3D_uumb0")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=2100888806]
+stream = ExtResource("3_uumb0")
 
 [connection signal="timeout" from="reloadTimer" to="." method="_on_reload_timer_timeout"]

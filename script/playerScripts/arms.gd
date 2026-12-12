@@ -80,6 +80,7 @@ func changeAnimation(changeToState):
 					$AnimationPlayer.speed_scale = 1
 					stateMachine["parameters/shotgun/conditions/fire"] = true
 					stateMachine["parameters/shotgun/conditions/idle"] = false
+					
 				weapon.RPG:
 					$AnimationPlayer.speed_scale = 1
 					stateMachine["parameters/pistol/conditions/fire"] = true
