@@ -24,6 +24,10 @@ metal texture from ambientcg - https://ambientcg.com/a/Metal009<br>
 most guns - https://delthor-games.itch.io/free-low-poly-weapons-pack-3<br>
 shotgun - https://3dmodelscc0.itch.io/free-cc0-guns-explosives-pack<br>
 grid texture - https://assetstore.unity.com/packages/2d/textures-materials/gridbox-prototype-materials-129127#publisher<br>
+gun sfx's: <br>
+- https://f8studios.itch.io/snakes-authentic-gun-sounds<br>
+- https://f8studios.itch.io/snakes-second-authentic-gun-sounds-pack<br>
+- https://freesound.org/people/Dentrabert/sounds/673320/
 
 # Screenshots
 
