@@ -3,8 +3,14 @@
 [ext_resource type="Script" uid="uid://cju7y3xhpj0gu" path="res://script/playerScripts/weapons.gd" id="1_fjp46"]
 [ext_resource type="PackedScene" uid="uid://jvcopae5mhwd" path="res://scenes/playerStuff/arms.scn" id="2_2bujg"]
 
-[sub_resource type="BoxMesh" id="BoxMesh_2qw5g"]
-size = Vector3(0.19, 0.18, 0.1)
+[sub_resource type="BoxMesh" id="BoxMesh_2bujg"]
+size = Vector3(0.02, 0.02, 14.112)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uumb0"]
+albedo_color = Color(1, 1, 0.13725491, 1)
+metallic = 0.5
+emission_enabled = true
+emission = Color(1, 1, 0, 1)
 
 [node name="weapons" type="Node3D" unique_id=1990929830]
 script = ExtResource("1_fjp46")
@@ -14,6 +20,16 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 0.5, 0)
 target_position = Vector3(0, 0, -500)
 collision_mask = 2
 debug_shape_custom_color = Color(1, 1, 1, 1)
+
+[node name="controller" type="Node3D" parent="RayCast3D" unique_id=504141129]
+transform = Transform3D(0.99897057, 0.002057801, 0.045316298, 0, 0.99897057, -0.045362994, -0.04536299, 0.045316294, 0.9979423, 0.63801837, -0.64397484, -0.49945682)
+
+[node name="bulletTracer" type="MeshInstance3D" parent="RayCast3D/controller" unique_id=559862177]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00022807717, -0.0005915761, -7.05186)
+visible = false
+mesh = SubResource("BoxMesh_2bujg")
+surface_material_override/0 = SubResource("StandardMaterial3D_uumb0")
 
 [node name="Timer" type="Timer" parent="." unique_id=744338224]
 wait_time = 0.2
@@ -38,53 +54,99 @@ target_position = Vector3(0, 0, -500)
 collision_mask = 2
 debug_shape_custom_color = Color(1, 1, 1, 1)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="shotgunPellets/RayCast3D" unique_id=1391867452]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9802322e-08, 0, -3.876276)
-mesh = SubResource("BoxMesh_2qw5g")
+[node name="Node3D" type="Node3D" parent="shotgunPellets/RayCast3D" unique_id=1536750766]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -14.5)
 
 [node name="RayCast3D2" type="RayCast3D" parent="shotgunPellets" unique_id=126528566]
 target_position = Vector3(0, 0, -500)
 collision_mask = 2
 debug_shape_custom_color = Color(1, 1, 1, 1)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="shotgunPellets/RayCast3D2" unique_id=1203840457]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9802322e-08, 0, -3.876276)
-mesh = SubResource("BoxMesh_2qw5g")
+[node name="Node3D" type="Node3D" parent="shotgunPellets/RayCast3D2" unique_id=1431515597]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -14.5)
 
 [node name="RayCast3D3" type="RayCast3D" parent="shotgunPellets" unique_id=1084084382]
 target_position = Vector3(0, 0, -500)
 collision_mask = 2
 debug_shape_custom_color = Color(1, 1, 1, 1)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="shotgunPellets/RayCast3D3" unique_id=32388025]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9802322e-08, 0, -3.876276)
-mesh = SubResource("BoxMesh_2qw5g")
+[node name="Node3D" type="Node3D" parent="shotgunPellets/RayCast3D3" unique_id=1562967238]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -14.5)
 
 [node name="RayCast3D4" type="RayCast3D" parent="shotgunPellets" unique_id=1937292317]
 target_position = Vector3(0, 0, -500)
 collision_mask = 2
 debug_shape_custom_color = Color(1, 1, 1, 1)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="shotgunPellets/RayCast3D4" unique_id=1568002401]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9802322e-08, 0, -3.876276)
-mesh = SubResource("BoxMesh_2qw5g")
+[node name="Node3D" type="Node3D" parent="shotgunPellets/RayCast3D4" unique_id=1387417696]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -14.5)
 
 [node name="RayCast3D5" type="RayCast3D" parent="shotgunPellets" unique_id=263743903]
 target_position = Vector3(0, 0, -500)
 collision_mask = 2
 debug_shape_custom_color = Color(1, 1, 1, 1)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="shotgunPellets/RayCast3D5" unique_id=469537443]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9802322e-08, 0, -3.876276)
-mesh = SubResource("BoxMesh_2qw5g")
+[node name="Node3D" type="Node3D" parent="shotgunPellets/RayCast3D5" unique_id=140593674]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -14.5)
 
 [node name="RayCast3D6" type="RayCast3D" parent="shotgunPellets" unique_id=1659941387]
 target_position = Vector3(0, 0, -500)
 collision_mask = 2
 debug_shape_custom_color = Color(1, 1, 1, 1)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="shotgunPellets/RayCast3D6" unique_id=450673843]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9802322e-08, 0, -3.876276)
-mesh = SubResource("BoxMesh_2qw5g")
+[node name="Node3D" type="Node3D" parent="shotgunPellets/RayCast3D6" unique_id=1656105672]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -14.5)
+
+[node name="shotgunTracers" type="Node3D" parent="." unique_id=475598672]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.070017874, 0, -1.125811)
+visible = false
+
+[node name="controller" type="Node3D" parent="shotgunTracers" unique_id=1431221950]
+transform = Transform3D(0.99897057, 0.002057801, 0.045316298, 0, 0.99897057, -0.045362994, -0.04536299, 0.045316294, 0.9979423, 0.23801836, -0.14397484, -0.49945682)
+
+[node name="bulletTracer" type="MeshInstance3D" parent="shotgunTracers/controller" unique_id=801216271]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00022807717, -0.0005915761, -7.05186)
+mesh = SubResource("BoxMesh_2bujg")
+surface_material_override/0 = SubResource("StandardMaterial3D_uumb0")
+
+[node name="controller2" type="Node3D" parent="shotgunTracers" unique_id=630047584]
+transform = Transform3D(0.99897057, 0.002057801, 0.045316298, 0, 0.99897057, -0.045362994, -0.04536299, 0.045316294, 0.9979423, 0.23801836, -0.14397484, -0.49945682)
+
+[node name="bulletTracer" type="MeshInstance3D" parent="shotgunTracers/controller2" unique_id=430033165]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00022807717, -0.0005915761, -7.05186)
+mesh = SubResource("BoxMesh_2bujg")
+surface_material_override/0 = SubResource("StandardMaterial3D_uumb0")
+
+[node name="controller3" type="Node3D" parent="shotgunTracers" unique_id=288354432]
+transform = Transform3D(0.99897057, 0.002057801, 0.045316298, 0, 0.99897057, -0.045362994, -0.04536299, 0.045316294, 0.9979423, 0.23801836, -0.14397484, -0.49945682)
+
+[node name="bulletTracer" type="MeshInstance3D" parent="shotgunTracers/controller3" unique_id=1008652124]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00022807717, -0.0005915761, -7.05186)
+mesh = SubResource("BoxMesh_2bujg")
+surface_material_override/0 = SubResource("StandardMaterial3D_uumb0")
+
+[node name="controller4" type="Node3D" parent="shotgunTracers" unique_id=1220201046]
+transform = Transform3D(0.99897057, 0.002057801, 0.045316298, 0, 0.99897057, -0.045362994, -0.04536299, 0.045316294, 0.9979423, 0.23801836, -0.14397484, -0.49945682)
+
+[node name="bulletTracer" type="MeshInstance3D" parent="shotgunTracers/controller4" unique_id=1863352520]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00022807717, -0.0005915761, -7.05186)
+mesh = SubResource("BoxMesh_2bujg")
+surface_material_override/0 = SubResource("StandardMaterial3D_uumb0")
+
+[node name="controller5" type="Node3D" parent="shotgunTracers" unique_id=1463594001]
+transform = Transform3D(0.99897057, 0.002057801, 0.045316298, 0, 0.99897057, -0.045362994, -0.04536299, 0.045316294, 0.9979423, 0.23801836, -0.14397484, -0.49945682)
+
+[node name="bulletTracer" type="MeshInstance3D" parent="shotgunTracers/controller5" unique_id=1981395953]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00022807717, -0.0005915761, -7.05186)
+mesh = SubResource("BoxMesh_2bujg")
+surface_material_override/0 = SubResource("StandardMaterial3D_uumb0")
+
+[node name="controller6" type="Node3D" parent="shotgunTracers" unique_id=403698120]
+transform = Transform3D(0.99897057, 0.002057801, 0.045316298, 0, 0.99897057, -0.045362994, -0.04536299, 0.045316294, 0.9979423, 0.23801836, -0.14397484, -0.49945682)
+
+[node name="bulletTracer" type="MeshInstance3D" parent="shotgunTracers/controller6" unique_id=152657638]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00022807717, -0.0005915761, -7.05186)
+mesh = SubResource("BoxMesh_2bujg")
+surface_material_override/0 = SubResource("StandardMaterial3D_uumb0")
 
 [connection signal="timeout" from="reloadTimer" to="." method="_on_reload_timer_timeout"]

@@ -8,9 +8,9 @@ const SMG_AMMO := 45
 const SHOTGUN_AMMO := 12
 const RPG_AMMO := 1
 
-const PISTOL_DMG := 10
+const PISTOL_DMG := 5
 const RIFLE_DMG := 20
-const SMG_DMG := 15
+const SMG_DMG := 7
 const SHOTGUN_DMG := 25
 const RPG_DMG := 100
 
@@ -25,13 +25,14 @@ const SMG_TTF := 0.1
 @onready var scrollTimeout := $scrollTimer
 @onready var mesh : arms = $arms
 @onready var shotgunPellets := $shotgunPellets
+@onready var shotgunTracers := $shotgunTracers
 
 @export var weaponName := "Pistol"
 @export var currentWeapon := weapon.PISTOL
 @export var ammo := 17
 @export var damage := 10
 @export var reloadTime := 1.5
-@export var shotgunSpread := 24
+@export var shotgunSpread := 36
 @export var timeToShoot := 0.2
 
 var currentPistolAmmo := PISTOL_AMMO
@@ -54,8 +55,20 @@ func _input(_event: InputEvent) -> void:
 		ammo -= 1
 		if currentWeapon == weapon.SHOTGUN:
 				var getPellets := shotgunPellets.get_children()
+				var getTracers := shotgunTracers.get_children()
 				for i in getPellets.size():
 					getPellets[i].rotation = Vector3(randf_range(-PI / shotgunSpread, PI / shotgunSpread),randf_range(-PI / shotgunSpread, PI / shotgunSpread), 0)
+					getTracers[i].look_at(getPellets[i].get_child(0).global_position)
+				
+				shotgunTracers.show()
+				await get_tree().create_timer(0.05).timeout
+				shotgunTracers.hide()
+		elif currentWeapon == weapon.ROCKET_LAUNCHER:
+			pass
+		else:
+			%bulletTracer.show()
+			await get_tree().create_timer(0.05).timeout
+			%bulletTracer.hide()
 		if weaponRange.get_collider() == null:
 			pass
 		else:
@@ -88,6 +101,9 @@ func _process(_delta: float) -> void:
 				print(weaponRange.get_collider().health)
 			mesh.changeAnimation(mesh.state.FIRE)
 			timer.start()
+			%bulletTracer.show()
+			await get_tree().create_timer(0.02).timeout
+			%bulletTracer.hide()
 		elif Input.is_action_just_released("fire"):
 			mesh.changeAnimation(mesh.state.IDLE)
 		

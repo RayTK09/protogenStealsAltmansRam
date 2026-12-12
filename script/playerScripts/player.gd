@@ -207,7 +207,7 @@ func _physics_process(delta: float) -> void:
 		wallrun(direction, delta)
 
 
-func wallrun(direction, delta):
+func wallrun(direction, _delta):
 	camZPivot.rotation.z = lerpf(camZPivot.rotation.z , 0, 0.3)
 	if is_on_wall():
 		wallNormal = get_slide_collision(0)
@@ -271,6 +271,11 @@ func changeHealth(damage : int):
 
 
 func dodge():
+	
+	set_collision_layer_value(4, false)
+	await get_tree().create_timer(0.1).timeout
+	set_collision_layer_value(4, true)
+	
 	Engine.time_scale = Engine.time_scale / 2 
 	await get_tree().create_timer(1).timeout
 	Engine.time_scale = 1

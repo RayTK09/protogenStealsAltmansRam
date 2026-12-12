@@ -48,7 +48,7 @@ func changeAnimation(changeToState):
 					stateMachine["parameters/conditions/pistolEquip"] = false
 					stateMachine["parameters/conditions/rifleEquip"] = true
 					stateMachine["parameters/conditions/shotgunEquip"] = false
-					stateMachine["parameters/rifle/conditions/fire"] = false
+					stateMachine["parameters/rifle/conditions/smgFire"] = false
 					stateMachine["parameters/rifle/conditions/idle"] = true
 				weapon.SHOTGUN:
 					stateMachine["parameters/conditions/pistolEquip"] = false
@@ -65,18 +65,23 @@ func changeAnimation(changeToState):
 		state.FIRE:
 			match currentWeapon:
 				weapon.PISTOL:
+					$AnimationPlayer.speed_scale = 1
 					stateMachine["parameters/pistol/conditions/fire"] = true
 					stateMachine["parameters/pistol/conditions/idle"] = false
 				weapon.RIFLE:
+					$AnimationPlayer.speed_scale = 1
 					stateMachine["parameters/rifle/conditions/fire"] = true
 					stateMachine["parameters/rifle/conditions/idle"] = false
 				weapon.SMG:
-					stateMachine["parameters/rifle/conditions/fire"] = true
+					$AnimationPlayer.speed_scale = 5
+					stateMachine["parameters/rifle/conditions/smgFire"] = true
 					stateMachine["parameters/rifle/conditions/idle"] = false
 				weapon.SHOTGUN:
+					$AnimationPlayer.speed_scale = 1
 					stateMachine["parameters/shotgun/conditions/fire"] = true
 					stateMachine["parameters/shotgun/conditions/idle"] = false
 				weapon.RPG:
+					$AnimationPlayer.speed_scale = 1
 					stateMachine["parameters/pistol/conditions/fire"] = true
 					stateMachine["parameters/pistol/conditions/idle"] = false
 
