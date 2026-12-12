@@ -27,7 +27,8 @@ grid texture - https://assetstore.unity.com/packages/2d/textures-materials/gridb
 gun sfx's: <br>
 - https://f8studios.itch.io/snakes-authentic-gun-sounds<br>
 - https://f8studios.itch.io/snakes-second-authentic-gun-sounds-pack<br>
-- https://freesound.org/people/Dentrabert/sounds/673320/
+- https://freesound.org/people/Dentrabert/sounds/673320/<br>
+- https://soundfxcenter.com/download-sound/rpg-7-v2-firing-sound-effect/
 
 # Screenshots
 
