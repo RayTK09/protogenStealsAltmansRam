@@ -13,11 +13,12 @@ const ACCEL := 3.0
 @onready var enemyDetector := %checkEnemies
 @onready var disToPlayer := $distanceToPlayer
 
+@export var health := 100
 @export var player : player
-@export var enemyType : String
+@export var enemyType := type.WEAK
 @export var currentState := enemyState.IDLE
+@export var allowedDisToPlayer := 6.0
 
-var health := 100
 var playerDetected := false
 
 enum enemyState {
@@ -26,11 +27,17 @@ enum enemyState {
 	ATTACKING
 }
 
+enum type {
+	WEAK,
+	STRONG
+}
+
 
 func _ready() -> void:
 	var getParentNode = get_parent()
 	player = getParentNode.get_node("player")
 	disToPlayer.rotation = rotation
+	nav.target_desired_distance = allowedDisToPlayer
 
 
 func _physics_process(delta: float) -> void:
@@ -113,4 +120,8 @@ func _on_shoot_timer_timeout() -> void:
 
 
 func changeHealth(damage : int):
-	health += damage
+	match enemyType:
+		type.WEAK:
+			health += damage 
+		type.STRONG:
+			health += damage
