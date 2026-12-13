@@ -216,7 +216,6 @@ func _physics_process(delta: float) -> void:
 			weaponNode.mesh.position.y = lerp(weaponNode.mesh.position.y, 0.0, 0.1)
 			viewBob = 0
 		
-		print(int(audioTimer.time_left))
 		move_and_slide()
 		
 		#print(velocity)

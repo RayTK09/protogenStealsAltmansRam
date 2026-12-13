@@ -13,6 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://dynp0gpm3pai6" path="res://assets/textures/controls/control5.png" id="10_ej4tf"]
 [ext_resource type="Script" uid="uid://beyqeoqcxaejc" path="res://script/lava.gd" id="10_g2equ"]
 [ext_resource type="Texture2D" uid="uid://b73m0wq6r81ti" path="res://assets/textures/controls/control4.png" id="11_0hilk"]
+[ext_resource type="Texture2D" uid="uid://dtbdo1rw0wqea" path="res://assets/textures/controls/controls7.png" id="12_4o3hj"]
 [ext_resource type="PackedScene" uid="uid://bqwhgpw8dsxoa" path="res://scenes/enemy_test.tscn" id="14_0hilk"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_8ho6b"]
@@ -83,11 +84,17 @@ albedo_texture = ExtResource("4_gbqnl")
 [sub_resource type="BoxMesh" id="BoxMesh_tbcdj"]
 size = Vector3(0.2, 4, 1.0457764)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_ainam"]
+size = Vector3(18.5, 0.8643799, 23.84216)
+
+[sub_resource type="BoxMesh" id="BoxMesh_gep6m"]
+size = Vector3(1.1, 0.8475342, 2.9977105)
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_0hilk"]
-size = Vector3(18.5, 0.8643799, 10.29187)
+size = Vector3(18.5, 0.8643799, 8.423569)
 
 [sub_resource type="BoxMesh" id="BoxMesh_wr8iv"]
-size = Vector3(1.1, 0.8475342, 1.2851075)
+size = Vector3(1.1, 0.8475342, 1.0480896)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_g2equ"]
 size = Vector3(19, 3.4715576, 8)
@@ -239,11 +246,23 @@ mesh = SubResource("BoxMesh_tbcdj")
 transform = Transform3D(-4.371139e-08, 1, -1.7484555e-07, -1, -4.371139e-08, 0, -7.642742e-15, 1.7484555e-07, 1, 10.983167, 9, -12)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="walls/StaticBody3D12" unique_id=1243905816]
-transform = Transform3D(1, -1.3362995e-21, 0, -1.3362995e-21, 1, 0, 0, 0, 1, -0.34999943, -0.067806244, 4.854065)
-shape = SubResource("BoxShape3D_0hilk")
+transform = Transform3D(1, -1.3362995e-21, 0, -1.3362995e-21, 1, 0, 0, 0, 1, -0.34999943, -0.067806244, 11.975618)
+shape = SubResource("BoxShape3D_ainam")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="walls/StaticBody3D12" unique_id=559488164]
-transform = Transform3D(18, -1.3362995e-21, 0, -2.4053391e-20, 1, 0, 0, 0, 8, -0.09999752, -0.076229095, 4.813476)
+transform = Transform3D(18, -1.3362995e-21, 0, -2.4053391e-20, 1, 0, 0, 0, 8, -0.09998798, -0.076229095, 11.986105)
+material_override = SubResource("StandardMaterial3D_0epgs")
+mesh = SubResource("BoxMesh_gep6m")
+
+[node name="StaticBody3D13" type="StaticBody3D" parent="walls" unique_id=1465139291]
+transform = Transform3D(9.553427e-15, -2.1855695e-07, -1, -1, -4.371139e-08, 0, -4.371139e-08, 1, -2.1855695e-07, 10.883166, 9, 11.678299)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="walls/StaticBody3D13" unique_id=642282468]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.34999943, -0.067806244, 3.9199162)
+shape = SubResource("BoxShape3D_0hilk")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="walls/StaticBody3D13" unique_id=338110744]
+transform = Transform3D(18, 0, 0, 0, 1, 0, 0, 0, 8, -0.099993706, -0.076229095, 3.865406)
 material_override = SubResource("StandardMaterial3D_0epgs")
 mesh = SubResource("BoxMesh_wr8iv")
 
@@ -273,6 +292,10 @@ texture = ExtResource("10_ej4tf")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.978231, 7.4037313, -19.939014)
 texture = ExtResource("11_0hilk")
 
+[node name="Sprite3D7" type="Sprite3D" parent="controls" unique_id=1823962143]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 8.202212, 3.2828655, 19.993477)
+texture = ExtResource("12_4o3hj")
+
 [node name="hazards" type="Node3D" parent="." unique_id=19996240]
 
 [node name="Area3D" type="Area3D" parent="hazards" unique_id=378192611]
@@ -291,7 +314,10 @@ material_override = ExtResource("10_0epgs")
 mesh = SubResource("BoxMesh_ej4tf")
 
 [node name="enemyTest" parent="." unique_id=146386525 instance=ExtResource("14_0hilk")]
-transform = Transform3D(-1, 0, 2.9802322e-08, 0, 1, 0, -2.9802322e-08, 0, -1, 13.822677, 1, 3.753285)
+transform = Transform3D(1, 0, 5.7620454e-08, 0, 1, 0, -5.7620454e-08, 0, 1, 15.928779, 1, 9.713747)
 
 [node name="enemyTest2" parent="." unique_id=659926286 instance=ExtResource("14_0hilk")]
-transform = Transform3D(-1, 0, 2.9802322e-08, 0, 1, 0, -2.9802322e-08, 0, -1, 15.928779, 1, 2.7891831)
+transform = Transform3D(1, 0, 5.7620454e-08, 0, 1, 0, -5.7620454e-08, 0, 1, 13.822677, 1, 10.677849)
+
+[node name="enemyTest3" parent="." unique_id=2015296958 instance=ExtResource("14_0hilk")]
+transform = Transform3D(-1, 0, 2.9802322e-08, 0, 1, 0, -2.9802322e-08, 0, -1, -4.0712214, 1, -3.042605)

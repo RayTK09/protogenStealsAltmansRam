@@ -11,6 +11,7 @@ const ACCEL := 3.0
 @onready var healthBar := %healthBar
 @onready var playerDetector := %playerDetect
 @onready var enemyDetector := %checkEnemies
+@onready var disToPlayer := $distanceToPlayer
 
 @export var player : player
 @export var enemyType : String
@@ -29,6 +30,7 @@ enum enemyState {
 func _ready() -> void:
 	var getParentNode = get_parent()
 	player = getParentNode.get_node("player")
+	disToPlayer.rotation = rotation
 
 
 func _physics_process(delta: float) -> void:
@@ -59,12 +61,13 @@ func _physics_process(delta: float) -> void:
 	if health == 0:
 		healthBar.frame = 10
 	
+	disToPlayer.target_position = player.global_position - global_position
+	
 	if playerDetected or health < 100:
 		currentState = enemyState.ATTACKING
 		playerDetected = true
 		
 		var getBodies : Array = enemyDetector.get_overlapping_bodies()
-		print(getBodies)
 		for i in getBodies.size():
 			getBodies[i].playerDetected = true
 	else:
@@ -74,7 +77,6 @@ func _physics_process(delta: float) -> void:
 		enemyState.IDLE:
 			pass
 		enemyState.ATTACKING:
-			print(currentState)
 			playerDetector.look_at(player.position)
 			#I have used this tutorial to figure out how to move the enemy to the players position
 			#https://www.youtube.com/watch?v=XvRY-g27OQk
@@ -98,8 +100,9 @@ func _physics_process(delta: float) -> void:
 
 
 func _on_player_detect_body_entered(body: Node3D) -> void:
-	if body.get("name") == "player":
-		playerDetected = true
+	if disToPlayer.get_collider() != null:
+		if body.get("name") == "player" and disToPlayer.get_collider() == player:
+			playerDetected = true
 
 
 func _on_shoot_timer_timeout() -> void:
@@ -108,8 +111,6 @@ func _on_shoot_timer_timeout() -> void:
 	currentBullet.player = player
 	currentBullet.shootDirection(player.position)
 
-func checkEnemy():
-	pass
 
 func changeHealth(damage : int):
 	health += damage
