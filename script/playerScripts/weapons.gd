@@ -31,6 +31,7 @@ const SMG_TTF := 0.1
 @onready var pistolSFX := load("res://assets/sounds/9mm Single.mp3")
 @onready var rifleSFX := load("res://assets/sounds/556 Single MP3.mp3")
 @onready var shotgunSFX := load("res://assets/sounds/20 Gauge Single.mp3")
+@onready var rpgSFX := load("res://assets/sounds/rpg7Fire.mp3")
 
 @export var weaponName := "Pistol"
 @export var currentWeapon := weapon.PISTOL
@@ -60,6 +61,7 @@ func _input(_event: InputEvent) -> void:
 		if Input.is_action_just_pressed("fire") and timer.is_stopped() and reloadTimer.is_stopped():
 			ammo -= 1
 			if currentWeapon == weapon.SHOTGUN:
+				audioPlayer.pitch_scale = randf_range(0.90, 1.1)
 				audioPlayer.stream = shotgunSFX
 				var getPellets := shotgunPellets.get_children()
 				var getTracers := shotgunTracers.get_children()
@@ -71,8 +73,10 @@ func _input(_event: InputEvent) -> void:
 				await get_tree().create_timer(0.05).timeout
 				shotgunTracers.hide()
 			elif currentWeapon == weapon.ROCKET_LAUNCHER:
-				pass
+				audioPlayer.pitch_scale = randf_range(0.90, 1.1)
+				audioPlayer.stream = rpgSFX
 			else:
+				audioPlayer.pitch_scale = randf_range(0.90, 1.1)
 				audioPlayer.stream = pistolSFX
 				%bulletTracer.show()
 				await get_tree().create_timer(0.05).timeout

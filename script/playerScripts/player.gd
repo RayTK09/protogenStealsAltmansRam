@@ -26,6 +26,11 @@ const DASH := 20
 #rockets
 @onready var rocketNode := $zPivot/Camera3D/rocket
 @onready var bullet := preload("res://scenes/bullet.tscn")
+#sfx
+@onready var audioTimer := $playAudio
+@onready var audioPlayer := $AudioStreamPlayer
+@onready var walkSFX := load("res://assets/sounds/walk.wav")
+@onready var wallrunSFX := load("res://assets/sounds/wallrun.wav")
 
 
 var health := 100
@@ -174,9 +179,18 @@ func _physics_process(delta: float) -> void:
 			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 			
 		
-		
 		var input_dir := Input.get_vector("left", "right", "forward", "backward")
 		var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
+		
+		if is_on_floor() and audioPlayer.stream != walkSFX:
+			audioPlayer.stream = walkSFX
+		
+		if wallrunning and audioPlayer.stream != wallrunSFX:
+			audioPlayer.stream = wallrunSFX
+		
+		if !is_on_floor() and !wallrunning:
+			audioPlayer.stream = null
+		
 		#dodge/dash
 		if Input.is_action_just_pressed("dodge") and $dodgeCooldown.is_stopped() and direction:
 			$dodgeCooldown.start()
@@ -191,13 +205,18 @@ func _physics_process(delta: float) -> void:
 			weaponNode.mesh.position.x = sin(3 * viewBob) / 10
 			weaponNode.mesh.position.y = sin(viewBob) / 30
 			viewBob += delta
+			#play sound when moving
+			if audioTimer.time_left == 0:
+				audioTimer.start()
 		else:
+			audioTimer.stop()
 			velocity.x = 0
 			velocity.z = 0
 			weaponNode.mesh.position.x = lerp(weaponNode.mesh.position.x, 0.0, 0.1)
 			weaponNode.mesh.position.y = lerp(weaponNode.mesh.position.y, 0.0, 0.1)
 			viewBob = 0
 		
+		print(int(audioTimer.time_left))
 		move_and_slide()
 		
 		#print(velocity)
@@ -283,3 +302,8 @@ func dodge():
 
 func _on_button_pressed() -> void:
 	get_tree().reload_current_scene()
+
+
+func _on_play_audio_timeout() -> void:
+	audioPlayer.pitch_scale = randf_range(0.95, 1.05)
+	audioPlayer.play()

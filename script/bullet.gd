@@ -8,6 +8,8 @@ class_name bullets
 @onready var rocketOn := $rocket
 @onready var bulletMesh := $bulletMesh
 @onready var rocketMesh := $rocketMesh
+#sfx
+@onready var explosion := load("res://assets/sounds/rpg7Explosion.mp3")
 
 @export var bulletType := type.BULLET
 @export var damage := -10
@@ -68,6 +70,11 @@ func _physics_process(delta: float) -> void:
 					bodies[i].changeHealth(damage)
 			await get_tree().physics_frame
 			queue_free()
+			var audioPlayer := AudioStreamPlayer3D.new()
+			audioPlayer.stream = explosion
+			audioPlayer.position = global_position
+			get_parent().add_child(audioPlayer)
+			audioPlayer.play()
 		if position.x > 300 or position.x < -300 or position.y > 300 or position.z > 300 or position.z < -300:
 			queue_free()
 			print("too far, deleting.")

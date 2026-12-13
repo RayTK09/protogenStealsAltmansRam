@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://chc0uckreu163" path="res://script/playerScripts/player.gd" id="1_3vyb7"]
 [ext_resource type="PackedScene" uid="uid://dtb04b2bo35og" path="res://scenes/playerStuff/weapons.tscn" id="2_gjgum"]
 [ext_resource type="Shader" uid="uid://1yln5hmv35ca" path="res://script/playerScripts/hit.gdshader" id="3_qs625"]
+[ext_resource type="AudioStream" uid="uid://b1ao6cnhi6uhn" path="res://assets/sounds/walk.wav" id="4_xwbnl"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_2qw5g"]
 
@@ -254,4 +255,12 @@ target_position = Vector3(1, 0, 0)
 wait_time = 0.5
 one_shot = true
 
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=65443616]
+stream = ExtResource("4_xwbnl")
+volume_db = -5.0
+
+[node name="playAudio" type="Timer" parent="." unique_id=759198576]
+wait_time = 0.36
+
 [connection signal="pressed" from="Control/death/Button" to="." method="_on_button_pressed"]
+[connection signal="timeout" from="playAudio" to="." method="_on_play_audio_timeout"]

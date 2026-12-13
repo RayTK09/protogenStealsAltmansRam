@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://dfgymsrv4f7k0"]
+
+[ext_resource type="Script" uid="uid://6rw7r6gijpp7" path="res://script/menu.gd" id="1_4ytvr"]
+[ext_resource type="Texture2D" uid="uid://hx3bqvbaqoad" path="res://assets/textures/menuGUI/play.png" id="2_g3eks"]
+[ext_resource type="Texture2D" uid="uid://c5yhoks02sb4o" path="res://assets/textures/menuGUI/playSelect.png" id="3_v86rl"]
+[ext_resource type="Texture2D" uid="uid://5ghy7q42nfv8" path="res://assets/textures/menuGUI/quit.png" id="4_13sgg"]
+[ext_resource type="Texture2D" uid="uid://bcgqfrcqelq6j" path="res://assets/textures/menuGUI/quitSelect.png" id="5_i6lef"]
+
+[node name="menu" type="Control" unique_id=453976568]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_4ytvr")
+
+[node name="play" type="TextureButton" parent="." unique_id=1233281510]
+layout_mode = 0
+offset_left = 832.0
+offset_top = 368.0
+offset_right = 1344.0
+offset_bottom = 624.0
+scale = Vector2(0.5, 0.5)
+texture_normal = ExtResource("2_g3eks")
+texture_pressed = ExtResource("3_v86rl")
+
+[node name="quit" type="TextureButton" parent="." unique_id=511333393]
+layout_mode = 0
+offset_left = 832.0
+offset_top = 766.0
+offset_right = 1344.0
+offset_bottom = 1022.0
+scale = Vector2(0.5, 0.5)
+texture_normal = ExtResource("4_13sgg")
+texture_pressed = ExtResource("5_i6lef")
+
+[connection signal="pressed" from="play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="quit" to="." method="_on_quit_pressed"]
