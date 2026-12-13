@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cqkkjjp5781mf"]
 
 [ext_resource type="PackedScene" uid="uid://dvvg307gmlhc6" path="res://scenes/playerStuff/player.tscn" id="1_c13y7"]
-[ext_resource type="Material" path="res://assets/materials/metal/Metal009_1K-JPG.tres" id="2_8ho6b"]
+[ext_resource type="Material" uid="uid://drrcqihqjjmtx" path="res://assets/materials/metal/Metal009_1K-JPG.tres" id="2_8ho6b"]
 [ext_resource type="Texture2D" uid="uid://cowjyn2m5uxod" path="res://assets/textures/controls/control1.png" id="3_4kmhl"]
 [ext_resource type="Texture2D" uid="uid://duoep2kkfolsd" path="res://assets/textures/wall/prototype_512x512_grey2.png" id="3_6yjpi"]
 [ext_resource type="Texture2D" uid="uid://cua6n0xms734p" path="res://assets/textures/controls/control2.png" id="4_cq4me"]
@@ -14,7 +14,6 @@
 [ext_resource type="Script" uid="uid://beyqeoqcxaejc" path="res://script/lava.gd" id="10_g2equ"]
 [ext_resource type="Texture2D" uid="uid://b73m0wq6r81ti" path="res://assets/textures/controls/control4.png" id="11_0hilk"]
 [ext_resource type="PackedScene" uid="uid://bqwhgpw8dsxoa" path="res://scenes/enemy_test.tscn" id="14_0hilk"]
-[ext_resource type="PackedScene" uid="uid://nwf3gw3x7a60" path="res://scenes/playerStuff/weaponPickup.tscn" id="15_wr8iv"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_8ho6b"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -292,42 +291,7 @@ material_override = ExtResource("10_0epgs")
 mesh = SubResource("BoxMesh_ej4tf")
 
 [node name="enemyTest" parent="." unique_id=146386525 instance=ExtResource("14_0hilk")]
-transform = Transform3D(-0.2588191, 0, -0.9659258, 0, 1, 0, 0.9659258, 0, -0.2588191, -3.177323, 1, 6.753285)
+transform = Transform3D(-1, 0, 2.9802322e-08, 0, 1, 0, -2.9802322e-08, 0, -1, 13.822677, 1, 3.753285)
 
 [node name="enemyTest2" parent="." unique_id=659926286 instance=ExtResource("14_0hilk")]
-transform = Transform3D(-0.2588191, 0, -0.9659258, 0, 1, 0, 0.9659258, 0, -0.2588191, -4.3112974, 1, 2.7891831)
-
-[node name="enemyTest3" parent="." unique_id=1394458752 instance=ExtResource("14_0hilk")]
-transform = Transform3D(-0.2588191, 0, -0.9659258, 0, 1, 0, 0.9659258, 0, -0.2588191, -0.21322143, 1, 3.8872595)
-
-[node name="enemyTest4" parent="." unique_id=436840467 instance=ExtResource("14_0hilk")]
-transform = Transform3D(-0.2588191, 0, -0.9659258, 0, 1, 0, 0.9659258, 0, -0.2588191, -1.1773233, 1, 10.217386)
-
-[node name="enemyTest5" parent="." unique_id=1723756892 instance=ExtResource("14_0hilk")]
-transform = Transform3D(-0.2588191, 0, -0.9659258, 0, 1, 0, 0.9659258, 0, -0.2588191, 1.420753, 1, 8.717386)
-
-[node name="enemyTest6" parent="." unique_id=1333489029 instance=ExtResource("14_0hilk")]
-transform = Transform3D(-0.2588191, 0, -0.9659258, 0, 1, 0, 0.9659258, 0, -0.2588191, -3.5792465, 1, 0.057132244)
-
-[node name="enemyTest7" parent="." unique_id=1314999567 instance=ExtResource("14_0hilk")]
-transform = Transform3D(-0.2588191, 0, -0.9659258, 0, 1, 0, 0.9659258, 0, -0.2588191, -0.4811703, 1, -0.5768423)
-
-[node name="enemyTest8" parent="." unique_id=2006764631 instance=ExtResource("14_0hilk")]
-transform = Transform3D(-0.2588191, 0, -0.9659258, 0, 1, 0, 0.9659258, 0, -0.2588191, 0.5188296, 1, 1.1552086)
-
-[node name="weaponPickups" type="Node3D" parent="." unique_id=225608397]
-
-[node name="weaponPickup" parent="weaponPickups" unique_id=1963500979 instance=ExtResource("15_wr8iv")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.567767, 0.5189934, -7.3750973)
-
-[node name="weaponPickup2" parent="weaponPickups" unique_id=676028674 instance=ExtResource("15_wr8iv")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.567767, 0.5189934, -5.958371)
-whichWeapon = 1
-
-[node name="weaponPickup3" parent="weaponPickups" unique_id=503552945 instance=ExtResource("15_wr8iv")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.567767, 0.5189934, -4.0755672)
-whichWeapon = 2
-
-[node name="weaponPickup4" parent="weaponPickups" unique_id=574626501 instance=ExtResource("15_wr8iv")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.567767, 0.5189934, -2.824842)
-whichWeapon = 3
+transform = Transform3D(-1, 0, 2.9802322e-08, 0, 1, 0, -2.9802322e-08, 0, -1, 15.928779, 1, 2.7891831)

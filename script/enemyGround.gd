@@ -10,9 +10,11 @@ const ACCEL := 3.0
 @onready var activeBullets := $activeBullets
 @onready var healthBar := %healthBar
 @onready var playerDetector := %playerDetect
+@onready var enemyDetector := %checkEnemies
 
 @export var player : player
 @export var enemyType : String
+@export var currentState := enemyState.IDLE
 
 var health := 100
 var playerDetected := false
@@ -20,7 +22,6 @@ var playerDetected := false
 enum enemyState {
 	IDLE,
 	PATROLING,
-	CAUTION,
 	ATTACKING
 }
 
@@ -59,19 +60,33 @@ func _physics_process(delta: float) -> void:
 		healthBar.frame = 10
 	
 	if playerDetected or health < 100:
-		playerDetector.look_at(player.position)
+		currentState = enemyState.ATTACKING
+		playerDetected = true
 		
-		#I have used this tutorial to figure out how to move the enemy to the players position
-		#https://www.youtube.com/watch?v=XvRY-g27OQk
-		var direction = (nav.get_next_path_position() - global_position).normalized()
-		if !nav.is_navigation_finished():
-			velocity.x = SPEED * direction.x
-			velocity.z = SPEED * direction.z
-		else:
-			velocity.x = 0
-			velocity.z = 0
-		#print(nav.get_next_path_position())
-		nav.target_position = player.position
+		var getBodies : Array = enemyDetector.get_overlapping_bodies()
+		print(getBodies)
+		for i in getBodies.size():
+			getBodies[i].playerDetected = true
+	else:
+		currentState = enemyState.IDLE
+	
+	match currentState:
+		enemyState.IDLE:
+			pass
+		enemyState.ATTACKING:
+			print(currentState)
+			playerDetector.look_at(player.position)
+			#I have used this tutorial to figure out how to move the enemy to the players position
+			#https://www.youtube.com/watch?v=XvRY-g27OQk
+			var direction = (nav.get_next_path_position() - global_position).normalized()
+			if !nav.is_navigation_finished():
+				velocity.x = SPEED * direction.x
+				velocity.z = SPEED * direction.z
+			else:
+				velocity.x = 0
+				velocity.z = 0
+			#print(nav.get_next_path_position())
+			nav.target_position = player.position
 		
 	move_and_slide()
 	
@@ -83,7 +98,8 @@ func _physics_process(delta: float) -> void:
 
 
 func _on_player_detect_body_entered(body: Node3D) -> void:
-	playerDetected = true
+	if body.get("name") == "player":
+		playerDetected = true
 
 
 func _on_shoot_timer_timeout() -> void:
@@ -92,6 +108,8 @@ func _on_shoot_timer_timeout() -> void:
 	currentBullet.player = player
 	currentBullet.shootDirection(player.position)
 
+func checkEnemy():
+	pass
 
 func changeHealth(damage : int):
 	health += damage
