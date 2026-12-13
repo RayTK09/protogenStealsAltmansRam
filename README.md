@@ -28,7 +28,9 @@ gun sfx's: <br>
 - https://f8studios.itch.io/snakes-authentic-gun-sounds<br>
 - https://f8studios.itch.io/snakes-second-authentic-gun-sounds-pack<br>
 - https://freesound.org/people/Dentrabert/sounds/673320/<br>
-- https://soundfxcenter.com/download-sound/rpg-7-v2-firing-sound-effect/
+- https://soundfxcenter.com/download-sound/rpg-7-v2-firing-sound-effect/<br>
+walking sfx - https://freesound.org/people/Unlistenable/sounds/414332/<br>
+wallrun sfx - https://freesound.org/people/Unlistenable/sounds/414333/
 
 # Screenshots
 
