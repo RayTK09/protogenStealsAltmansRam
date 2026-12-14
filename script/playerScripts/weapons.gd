@@ -18,6 +18,9 @@ const DEFAULT_TTF := 0.2
 const SHOTGUN_TTF := 0.8
 const SMG_TTF := 0.1
 
+const DEFAULT_RELOAD_TIME := 1.5
+const RPG_RELOAD_TIME := 5.0
+
 @onready var global : globals = get_node("/root/Gobals")
 @onready var weaponRange := $RayCast3D
 @onready var timer := $Timer
@@ -37,7 +40,7 @@ const SMG_TTF := 0.1
 @export var currentWeapon := weapon.PISTOL
 @export var ammo := 17
 @export var damage := 10
-@export var reloadTime := 1.5
+@export var reloadTime := 2.0
 @export var shotgunSpread := 36
 @export var timeToShoot := 0.2
 
@@ -126,7 +129,14 @@ func _process(_delta: float) -> void:
 	#print(ammo)
 	
 	if ammo <= 0 and reloadTimer.is_stopped() or Input.is_action_just_pressed("reload") and reloadTimer.is_stopped():
+		if currentWeapon == weapon.ROCKET_LAUNCHER:
+			reloadTime = RPG_RELOAD_TIME
+		else:
+			reloadTime = DEFAULT_RELOAD_TIME
+			
+		reloadTimer.wait_time = reloadTime
 		reloadTimer.start()
+		
 	
 	if reloadTimer.time_left != 0:
 		mesh.reload(reloadTime)

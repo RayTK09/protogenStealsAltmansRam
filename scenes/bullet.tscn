@@ -57,4 +57,10 @@ visible = false
 [node name="rocketMesh" parent="." unique_id=1030452273 instance=ExtResource("3_eoqba")]
 visible = false
 
+[node name="Trail3D" type="Trail3D" parent="." unique_id=1367970616]
+custom_aabb = AABB(-0.1, -0.1, -0.1, 0.2, 0.2, 0.2)
+lifetime = 0.02
+width = 0.05
+color = Color(1, 1, 0, 1)
+
 [connection signal="body_exited" from="dodgeArea" to="." method="_on_dodge_area_body_exited"]

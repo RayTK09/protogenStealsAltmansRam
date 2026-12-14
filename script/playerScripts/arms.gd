@@ -65,24 +65,19 @@ func changeAnimation(changeToState):
 		state.FIRE:
 			match currentWeapon:
 				weapon.PISTOL:
-					$AnimationPlayer.speed_scale = 1
 					stateMachine["parameters/pistol/conditions/fire"] = true
 					stateMachine["parameters/pistol/conditions/idle"] = false
 				weapon.RIFLE:
-					$AnimationPlayer.speed_scale = 1
 					stateMachine["parameters/rifle/conditions/fire"] = true
 					stateMachine["parameters/rifle/conditions/idle"] = false
 				weapon.SMG:
-					$AnimationPlayer.speed_scale = 5
 					stateMachine["parameters/rifle/conditions/smgFire"] = true
 					stateMachine["parameters/rifle/conditions/idle"] = false
 				weapon.SHOTGUN:
-					$AnimationPlayer.speed_scale = 1
 					stateMachine["parameters/shotgun/conditions/fire"] = true
 					stateMachine["parameters/shotgun/conditions/idle"] = false
 					
 				weapon.RPG:
-					$AnimationPlayer.speed_scale = 1
 					stateMachine["parameters/pistol/conditions/fire"] = true
 					stateMachine["parameters/pistol/conditions/idle"] = false
 
@@ -130,6 +125,10 @@ func reload(reloadTime : float):
 	stateMachine["parameters/conditions/pistolEquip"] = false
 	stateMachine["parameters/conditions/rifleEquip"] = false
 	stateMachine["parameters/conditions/shotgunEquip"] = false
+	if currentWeapon == weapon.RPG:
+		stateMachine["parameters/reload/TimeScale/scale"] = 0.33
+	else:
+		stateMachine["parameters/reload/TimeScale/scale"] = 1
 	await get_tree().create_timer(reloadTime).timeout
 	stateMachine["parameters/conditions/reload"] = false
 	stateMachine["parameters/conditions/pistolEquip"] = pistol
