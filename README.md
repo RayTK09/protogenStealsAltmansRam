@@ -17,7 +17,7 @@ pick up the guns from the floor.<br>
 perfectly dashing from an enemies bullet will cause you to move in slow motion
 
 # Download link
-https://github.com/RayTK09/protogenStealsAltmansRam/releases/tag/v0.1
+https://github.com/RayTK09/protogenStealsAltmansRam/releases/tag/v0.3
 
 # assets used
 metal texture from ambientcg - https://ambientcg.com/a/Metal009<br>
