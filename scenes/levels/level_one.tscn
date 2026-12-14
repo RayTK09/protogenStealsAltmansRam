@@ -1,0 +1,455 @@
+[gd_scene format=3 uid="uid://dpkr8rmikh6kg"]
+
+[ext_resource type="Material" uid="uid://drrcqihqjjmtx" path="res://assets/materials/metal/Metal009_1K-JPG.tres" id="1_sn7cj"]
+[ext_resource type="Texture2D" uid="uid://ifg18ucoo34w" path="res://assets/textures/wall/prototype_512x512_orange.png" id="2_63ct5"]
+[ext_resource type="Texture2D" uid="uid://duoep2kkfolsd" path="res://assets/textures/wall/prototype_512x512_grey2.png" id="3_vsfy4"]
+[ext_resource type="Texture2D" uid="uid://byn5u5drxc2a1" path="res://assets/textures/I am at my fucking limit.png" id="4_623cv"]
+[ext_resource type="PackedScene" uid="uid://dvvg307gmlhc6" path="res://scenes/playerStuff/player.tscn" id="4_w53h0"]
+[ext_resource type="PackedScene" uid="uid://nwf3gw3x7a60" path="res://scenes/playerStuff/weaponPickup.tscn" id="5_623cv"]
+[ext_resource type="Texture2D" uid="uid://cbrnrpo5ongy" path="res://assets/textures/win.png" id="5_u6gdm"]
+[ext_resource type="PackedScene" uid="uid://bqwhgpw8dsxoa" path="res://scenes/enemy_test.tscn" id="6_u6gdm"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_vsfy4"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_w53h0"]
+sky_material = SubResource("ProceduralSkyMaterial_vsfy4")
+
+[sub_resource type="Environment" id="Environment_623cv"]
+background_mode = 2
+sky = SubResource("Sky_w53h0")
+glow_enabled = true
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_5tayq"]
+points = PackedVector3Array(30, 0, 30, -30, 0, -53, -30, 0, 30, 30, 0, -53)
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_c6gv3"]
+vertices = PackedVector3Array(-28.25, 0.34999943, -52.5, -28.25, 0.34999943, -52, 26.5, 0.34999943, -52.25, 16.75, 0.34999943, 5, 17, 0.34999943, 6, 26.5, 0.34999943, 6, 26.5, 0.34999943, -51, -28.25, 0.34999943, 6, -17, 0.34999943, 6, -16.75, 0.34999943, 5, -28.25, 0.34999943, -50.75, 0.25, 0.34999943, -51, 27.75, 0.34999943, -51, 27.75, 0.34999943, 29, 29.5, 0.34999943, 29, 29.5, 0.34999943, -51, 16.75, 0.34999943, 7, 26.5, 0.34999943, 29, -16.75, 0.34999943, 7, -28.25, 0.34999943, 29, 29.5, 0.34999943, 30.25, 27.75, 0.34999943, 30.25, 27.5, 0.34999943, 33, 29.5, 0.34999943, 40.5, 26.5, 0.34999943, 32.75, 26.5, 0.34999943, 30.25, -28.25, 0.34999943, 30.25, -28.5, 0.34999943, 31, -29.5, 0.34999943, 40.5, -29.5, 0.34999943, 30.75)
+polygons = [PackedInt32Array(2, 1, 0), PackedInt32Array(4, 3, 5), PackedInt32Array(5, 3, 6), PackedInt32Array(8, 7, 9), PackedInt32Array(9, 7, 10), PackedInt32Array(11, 6, 10), PackedInt32Array(10, 6, 9), PackedInt32Array(9, 6, 3), PackedInt32Array(15, 14, 12), PackedInt32Array(12, 14, 13), PackedInt32Array(4, 5, 16), PackedInt32Array(16, 5, 17), PackedInt32Array(8, 18, 7), PackedInt32Array(7, 18, 19), PackedInt32Array(16, 17, 18), PackedInt32Array(18, 17, 19), PackedInt32Array(21, 20, 22), PackedInt32Array(22, 20, 23), PackedInt32Array(26, 25, 24), PackedInt32Array(22, 23, 24), PackedInt32Array(24, 23, 26), PackedInt32Array(26, 23, 27), PackedInt32Array(27, 23, 28), PackedInt32Array(28, 29, 27)]
+geometry_parsed_geometry_type = 0
+geometry_source_geometry_mode = 2
+geometry_source_group_name = &"geometry"
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_vsfy4"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_w53h0"]
+points = PackedVector3Array(28, 0, 54, -30, 0, -31, -30, 0, 54, 28, 0, -30)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_623cv"]
+albedo_texture = ExtResource("2_63ct5")
+
+[sub_resource type="BoxMesh" id="BoxMesh_u6gdm"]
+size = Vector3(14, 0.6, 10)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_a1u8d"]
+size = Vector3(20, 0.864, 33)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8ri5e"]
+albedo_texture = ExtResource("3_vsfy4")
+
+[sub_resource type="BoxMesh" id="BoxMesh_1057k"]
+size = Vector3(1.1, 0.848, 4.11)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_cxxkw"]
+points = PackedVector3Array(10, 0, 52, -11, 0, -53, -11, 0, 52, 10, 0, -53)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ajekx"]
+albedo_texture = ExtResource("3_vsfy4")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_6t0u7"]
+
+[node name="levelOne" type="Node3D" unique_id=1280343244]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1698252838]
+environment = SubResource("Environment_623cv")
+
+[node name="floors" type="Node3D" parent="." unique_id=1662098264]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="floors" unique_id=1903718588]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -24)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="floors/StaticBody3D" unique_id=22076172]
+shape = SubResource("ConvexPolygonShape3D_5tayq")
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="floors/StaticBody3D" unique_id=181567267]
+navigation_mesh = SubResource("NavigationMesh_c6gv3")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="floors/StaticBody3D/NavigationRegion3D" unique_id=92907 groups=["geometry"]]
+transform = Transform3D(30, 0, 0, 0, 1, 0, 0, 0, 47, 0, 0, -6)
+material_override = ExtResource("1_sn7cj")
+mesh = SubResource("PlaneMesh_vsfy4")
+
+[node name="StaticBody3D2" type="StaticBody3D" parent="floors" unique_id=1506692735]
+transform = Transform3D(1, 0, 0, 0, -1, -8.742278e-08, 0, 8.742278e-08, -1, 0, 19, -24)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="floors/StaticBody3D2" unique_id=509255393]
+shape = SubResource("ConvexPolygonShape3D_w53h0")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="floors/StaticBody3D2" unique_id=556778947]
+transform = Transform3D(30, 0, 0, 0, 1, 0, 0, 0, 54, 0, 0, 0)
+material_override = ExtResource("1_sn7cj")
+mesh = SubResource("PlaneMesh_vsfy4")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="floors" unique_id=744383056]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2904496, 0)
+material_override = SubResource("StandardMaterial3D_623cv")
+mesh = SubResource("BoxMesh_u6gdm")
+
+[node name="walls" type="Node3D" parent="." unique_id=290064372]
+
+[node name="insideWalls" type="Node3D" parent="walls" unique_id=572589600]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="walls/insideWalls" unique_id=1955791464]
+transform = Transform3D(-5.7320566e-15, 1.3113416e-07, 1, -1, -4.371139e-08, 0, 4.371139e-08, -1, 1.3113416e-07, 0.013799667, 9, -18)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="walls/insideWalls/StaticBody3D" unique_id=1469992595]
+transform = Transform3D(1, -1.3362995e-21, 0, -1.3362995e-21, 1, 0, 0, 0, 1, 0, 0, 0)
+shape = SubResource("BoxShape3D_a1u8d")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="walls/insideWalls/StaticBody3D" unique_id=1245697401 groups=["geometry"]]
+transform = Transform3D(18, 0, 0, 0, 1, 0, 0, 0, 8, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_8ri5e")
+mesh = SubResource("BoxMesh_1057k")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="walls" unique_id=1614657010]
+transform = Transform3D(1.9106855e-15, -4.371139e-08, 1, -1, -4.371139e-08, 0, 4.371139e-08, -1, -4.371139e-08, 0, 9, 5.5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="walls/StaticBody3D" unique_id=724932582]
+shape = SubResource("ConvexPolygonShape3D_cxxkw")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="walls/StaticBody3D" unique_id=1515169239 groups=["geometry"]]
+transform = Transform3D(10, 0, -5.421011e-21, 0, 1, 0, 1.6940659e-21, 0, 32, -1, 0, 0)
+material_override = SubResource("StandardMaterial3D_ajekx")
+mesh = SubResource("PlaneMesh_6t0u7")
+
+[node name="StaticBody3D2" type="StaticBody3D" parent="walls" unique_id=353433825]
+transform = Transform3D(4.371139e-08, -1, -8.742278e-08, -1, -4.371139e-08, 0, -3.821371e-15, 8.742278e-08, -1, 27, 9, -25.5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="walls/StaticBody3D2" unique_id=726691250]
+shape = SubResource("ConvexPolygonShape3D_cxxkw")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="walls/StaticBody3D2" unique_id=556410814 groups=["geometry"]]
+transform = Transform3D(10, -3.3407487e-22, 0, -3.3407482e-21, 1, 0, -6.7762636e-21, 0, 43, -1, -3.8146973e-06, 8.999998)
+material_override = SubResource("StandardMaterial3D_ajekx")
+mesh = SubResource("PlaneMesh_6t0u7")
+
+[node name="StaticBody3D3" type="StaticBody3D" parent="walls" unique_id=1983583124]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, -29, 9, -25.5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="walls/StaticBody3D3" unique_id=1326124826]
+shape = SubResource("ConvexPolygonShape3D_cxxkw")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="walls/StaticBody3D3" unique_id=163824590 groups=["geometry"]]
+transform = Transform3D(10, 0, -7.45389e-21, 0, 1, 0, 1.6940659e-21, 0, 44, -1, 0, -12)
+material_override = SubResource("StandardMaterial3D_ajekx")
+mesh = SubResource("PlaneMesh_6t0u7")
+
+[node name="StaticBody3D4" type="StaticBody3D" parent="walls" unique_id=716408324]
+transform = Transform3D(-5.7320566e-15, 1.3113416e-07, -1, -1, -4.371139e-08, 0, -4.371139e-08, 1, 1.3113416e-07, 0, 9, -75.5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="walls/StaticBody3D4" unique_id=201414363]
+shape = SubResource("ConvexPolygonShape3D_cxxkw")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="walls/StaticBody3D4" unique_id=311333039 groups=["geometry"]]
+transform = Transform3D(10, 0, -5.421011e-21, 0, 1, 0, 1.6940659e-21, 0, 32, -1, 0, 0)
+material_override = SubResource("StandardMaterial3D_ajekx")
+mesh = SubResource("PlaneMesh_6t0u7")
+
+[node name="Sprite3D" type="Sprite3D" parent="walls" unique_id=1142022599]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.6475587, -17.570284)
+texture = ExtResource("4_623cv")
+
+[node name="Sprite3D2" type="Sprite3D" parent="walls" unique_id=979156719]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.6475587, -75.370316)
+texture = ExtResource("5_u6gdm")
+
+[node name="player" parent="." unique_id=1397619536 instance=ExtResource("4_w53h0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+
+[node name="weaponPickup" parent="." unique_id=1963500979 instance=ExtResource("5_623cv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 1, -16)
+
+[node name="weaponPickup2" parent="." unique_id=706796921 instance=ExtResource("5_623cv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 1, -16)
+whichWeapon = 1
+
+[node name="weaponPickup3" parent="." unique_id=2093959192 instance=ExtResource("5_623cv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 1, -16)
+whichWeapon = 2
+
+[node name="weaponPickup4" parent="." unique_id=1366370470 instance=ExtResource("5_623cv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 1, -16)
+whichWeapon = 3
+
+[node name="enemyTest" parent="." unique_id=146386525 instance=ExtResource("6_u6gdm")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 1, -31)
+enemyType = 1
+
+[node name="enemyTest2" parent="." unique_id=761758599 instance=ExtResource("6_u6gdm")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 1, -39)
+enemyType = 1
+
+[node name="enemyTest3" parent="." unique_id=566830013 instance=ExtResource("6_u6gdm")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -11, 1, -39)
+enemyType = 1
+
+[node name="enemyTest4" parent="." unique_id=1364609220 instance=ExtResource("6_u6gdm")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -5, 1, -36)
+enemyType = 1
+
+[node name="enemyTest5" parent="." unique_id=2087909398 instance=ExtResource("6_u6gdm")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -12, 1, -34)
+enemyType = 1
+
+[node name="enemyTest6" parent="." unique_id=1929253125 instance=ExtResource("6_u6gdm")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 8.374485, 1, -34)
+enemyType = 1
+
+[node name="enemyTest7" parent="." unique_id=628873617 instance=ExtResource("6_u6gdm")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 15.374485, 1, -44)
+enemyType = 1
+
+[node name="enemyTest8" parent="." unique_id=1083505334 instance=ExtResource("6_u6gdm")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 15.374485, 1, -39)
+enemyType = 1
+
+[node name="enemyTest9" parent="." unique_id=2109162920 instance=ExtResource("6_u6gdm")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 7.374485, 1, -39)
+enemyType = 1
+
+[node name="enemyTest10" parent="." unique_id=797141012 instance=ExtResource("6_u6gdm")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 2.374485, 1, -35)
+enemyType = 1
+
+[node name="enemyTest11" parent="." unique_id=482970663 instance=ExtResource("6_u6gdm")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -6.625515, 1, -29)
+enemyType = 1
+
+[node name="enemyTest12" parent="." unique_id=1402299070 instance=ExtResource("6_u6gdm")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -2.625515, 1, -26)
+enemyType = 1
+
+[node name="enemyTest13" parent="." unique_id=896073681 instance=ExtResource("6_u6gdm")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -2.625515, 1, -46)
+enemyType = 1
+
+[node name="enemyTest14" parent="." unique_id=46907405 instance=ExtResource("6_u6gdm")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -10.625515, 1, -46)
+enemyType = 1
+
+[node name="enemyTest15" parent="." unique_id=129153173 instance=ExtResource("6_u6gdm")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -18.625515, 1, -46)
+enemyType = 1
+
+[node name="enemyTest16" parent="." unique_id=1880386968 instance=ExtResource("6_u6gdm")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -18.625515, 1, -58)
+enemyType = 1
+
+[node name="enemyTest17" parent="." unique_id=1998868800 instance=ExtResource("6_u6gdm")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -7.625515, 1, -58)
+enemyType = 1
+
+[node name="enemyTest18" parent="." unique_id=1584813348 instance=ExtResource("6_u6gdm")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -11.625515, 1, -52)
+enemyType = 1
+
+[node name="enemyTest19" parent="." unique_id=1767417601 instance=ExtResource("6_u6gdm")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -2.625515, 1, -52)
+enemyType = 1
+
+[node name="enemyTest20" parent="." unique_id=1626084761 instance=ExtResource("6_u6gdm")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 5.374485, 1, -52)
+enemyType = 1
+
+[node name="enemyTest21" parent="." unique_id=1044566728 instance=ExtResource("6_u6gdm")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 9.374485, 1, -52)
+enemyType = 1
+
+[node name="enemyTest22" parent="." unique_id=823424714 instance=ExtResource("6_u6gdm")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 9.374485, 1, -46)
+enemyType = 1
+
+[node name="enemyTest23" parent="." unique_id=651196797 instance=ExtResource("6_u6gdm")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 4.374485, 1, -46)
+enemyType = 1
+
+[node name="enemyTest24" parent="." unique_id=825698570 instance=ExtResource("6_u6gdm")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 4.374485, 1, -42)
+enemyType = 1
+
+[node name="enemyTest25" parent="." unique_id=2013774726 instance=ExtResource("6_u6gdm")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -5.625515, 1, -42)
+enemyType = 1
+
+[node name="enemyTest26" parent="." unique_id=988689081 instance=ExtResource("6_u6gdm")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -21.625515, 1, -42)
+enemyType = 1
+
+[node name="enemyTest27" parent="." unique_id=1583102749 instance=ExtResource("6_u6gdm")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -17.625515, 1, -36)
+enemyType = 1
+
+[node name="enemyTest28" parent="." unique_id=481327188 instance=ExtResource("6_u6gdm")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -17.625515, 1, -53)
+enemyType = 1
+
+[node name="enemyTest29" parent="." unique_id=1080815494 instance=ExtResource("6_u6gdm")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -17.625515, 1, -65)
+enemyType = 1
+
+[node name="enemyTest30" parent="." unique_id=150451103 instance=ExtResource("6_u6gdm")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -13.625515, 1, -65)
+enemyType = 1
+
+[node name="enemyTest31" parent="." unique_id=442685222 instance=ExtResource("6_u6gdm")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -9.625515, 1, -65)
+enemyType = 1
+
+[node name="enemyTest32" parent="." unique_id=489543898 instance=ExtResource("6_u6gdm")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -9.625515, 1, -62)
+enemyType = 1
+
+[node name="enemyTest33" parent="." unique_id=867691755 instance=ExtResource("6_u6gdm")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 4.374485, 1, -62)
+enemyType = 1
+
+[node name="enemyTest34" parent="." unique_id=1556337095 instance=ExtResource("6_u6gdm")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -3.625515, 1, -62)
+enemyType = 1
+
+[node name="enemyTest35" parent="." unique_id=1866773545 instance=ExtResource("6_u6gdm")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -3.625515, 1, -57)
+enemyType = 1
+
+[node name="enemyTest36" parent="." unique_id=1368738848 instance=ExtResource("6_u6gdm")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -13.625515, 1, -57)
+enemyType = 1
+
+[node name="enemyTest37" parent="." unique_id=252493188 instance=ExtResource("6_u6gdm")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 3.2247772, 1, -57)
+enemyType = 1
+
+[node name="enemyTest38" parent="." unique_id=1464784628 instance=ExtResource("6_u6gdm")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 12.1566, 1, -57)
+enemyType = 1
+
+[node name="enemyTest39" parent="." unique_id=853718814 instance=ExtResource("6_u6gdm")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 7.1566, 1, -57)
+enemyType = 1
+
+[node name="enemyTest40" parent="." unique_id=1400536895 instance=ExtResource("6_u6gdm")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 7.1566, 1, -62)
+enemyType = 1
+
+[node name="enemyTest41" parent="." unique_id=871187274 instance=ExtResource("6_u6gdm")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 11.723914, 1, -62)
+enemyType = 1
+
+[node name="enemyTest42" parent="." unique_id=1005758516 instance=ExtResource("6_u6gdm")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 18.415707, 1, -62)
+enemyType = 1
+
+[node name="enemyTest43" parent="." unique_id=721235888 instance=ExtResource("6_u6gdm")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 18.415707, 1, -52.952694)
+enemyType = 1
+
+[node name="enemyTest44" parent="." unique_id=267220389 instance=ExtResource("6_u6gdm")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 13.121532, 1, -52.952694)
+enemyType = 1
+
+[node name="enemyTest45" parent="." unique_id=1542916130 instance=ExtResource("6_u6gdm")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 20.63328, 1, -58.40211)
+enemyType = 1
+
+[node name="enemyTest46" parent="." unique_id=206972702 instance=ExtResource("6_u6gdm")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 20.63328, 1, -47.350037)
+enemyType = 1
+
+[node name="enemyTest47" parent="." unique_id=1323983047 instance=ExtResource("6_u6gdm")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 15.598846, 1, -47.350037)
+enemyType = 1
+
+[node name="enemyTest48" parent="." unique_id=1081849108 instance=ExtResource("6_u6gdm")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 15.598846, 1, -37.017513)
+enemyType = 1
+
+[node name="enemyTest49" parent="." unique_id=224493242 instance=ExtResource("6_u6gdm")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 10.982792, 1, -37.017513)
+enemyType = 1
+
+[node name="enemyTest50" parent="." unique_id=51522280 instance=ExtResource("6_u6gdm")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 10.982792, 1, -30.909512)
+enemyType = 1
+
+[node name="enemyTest51" parent="." unique_id=682496462 instance=ExtResource("6_u6gdm")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 10.982792, 1, -28.176546)
+enemyType = 1
+
+[node name="enemyTest52" parent="." unique_id=1448430886 instance=ExtResource("6_u6gdm")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 7.4882946, 1, -28.176546)
+enemyType = 1
+
+[node name="enemyTest53" parent="." unique_id=1630000651 instance=ExtResource("6_u6gdm")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 3.467864, 1, -28.176546)
+enemyType = 1
+
+[node name="enemyTest54" parent="." unique_id=2090191532 instance=ExtResource("6_u6gdm")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 3.467864, 1, -31.55046)
+enemyType = 1
+
+[node name="enemyTest55" parent="." unique_id=1197232302 instance=ExtResource("6_u6gdm")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 7.5758953, 1, -31.55046)
+enemyType = 1
+
+[node name="enemyTest56" parent="." unique_id=2050991275 instance=ExtResource("6_u6gdm")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 18.022482, 1, -31.55046)
+enemyType = 1
+
+[node name="enemyTest57" parent="." unique_id=1891670822 instance=ExtResource("6_u6gdm")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 18.022482, 1, -28.197483)
+enemyType = 1
+
+[node name="enemyTest58" parent="." unique_id=710606122 instance=ExtResource("6_u6gdm")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 13.451525, 1, -28.197483)
+enemyType = 1
+
+[node name="enemyTest59" parent="." unique_id=764305872 instance=ExtResource("6_u6gdm")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 13.451525, 1, -32.537487)
+enemyType = 1
+
+[node name="enemyTest60" parent="." unique_id=1569503321 instance=ExtResource("6_u6gdm")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 21.007877, 1, -38.89073)
+enemyType = 1
+
+[node name="enemyTest61" parent="." unique_id=855098938 instance=ExtResource("6_u6gdm")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -6.4495163, 1, -32.96849)
+enemyType = 1
+
+[node name="enemyTest62" parent="." unique_id=16335899 instance=ExtResource("6_u6gdm")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -11.269275, 1, -25.752577)
+enemyType = 1
+
+[node name="enemyTest63" parent="." unique_id=1285669457 instance=ExtResource("6_u6gdm")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -11.269275, 1, -29.037277)
+enemyType = 1
+
+[node name="enemyTest64" parent="." unique_id=514338444 instance=ExtResource("6_u6gdm")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -14.856192, 1, -29.037277)
+enemyType = 1
+
+[node name="enemyTest65" parent="." unique_id=407996426 instance=ExtResource("6_u6gdm")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -14.856192, 1, -42.037277)
+enemyType = 1
+
+[node name="enemyTest66" parent="." unique_id=1515778436 instance=ExtResource("6_u6gdm")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -14.856192, 1, -48.68563)
+enemyType = 1
+
+[node name="enemyTest67" parent="." unique_id=97536997 instance=ExtResource("6_u6gdm")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -7.3419847, 1, -48.68563)
+enemyType = 1
+
+[node name="enemyTest68" parent="." unique_id=1198163439 instance=ExtResource("6_u6gdm")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -7.3419847, 1, -48.68563)
+enemyType = 1

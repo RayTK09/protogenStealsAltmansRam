@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://c4ckdds2qqgtq"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_4o3hj"]
+size = Vector3(6, 0.6, 6)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uy53l"]
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+
+[node name="light" type="MeshInstance3D" unique_id=184545026]
+mesh = SubResource("BoxMesh_4o3hj")
+surface_material_override/0 = SubResource("StandardMaterial3D_uy53l")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=205152891]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.2, 0)
+light_energy = 3.647
+omni_range = 23.749

@@ -121,7 +121,7 @@ size = Vector3(14, 0.5, 10)
 size = Vector3(13, 5, 9)
 
 [sub_resource type="BoxMesh" id="BoxMesh_4o3hj"]
-size = Vector3(6, 0.6, 9)
+size = Vector3(6, 0.6, 6)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uy53l"]
 emission_enabled = true
@@ -424,7 +424,7 @@ omni_range = 23.749
 
 [node name="exit" parent="." unique_id=253210729 instance=ExtResource("18_wr5d5")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 19, -7)
-levelChange = "res://scenes/levels/tutorial.tscn"
+levelChange = "res://scenes/levels/level_one.tscn"
 exitSize = Vector3(14, 0.2, 9)
 
 [connection signal="body_entered" from="elevator/Area3D" to="elevator" method="_on_area_3d_body_entered"]

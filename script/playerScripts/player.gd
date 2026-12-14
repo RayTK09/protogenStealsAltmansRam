@@ -163,6 +163,7 @@ func _physics_process(delta: float) -> void:
 		elif !is_on_floor() and !is_on_wall():
 			wallrunTimer.stop()
 			wallrunning = false
+			speedMod = 1
 			
 		if !wallrunning:
 			camZPivot.rotation.z = 0
@@ -200,8 +201,8 @@ func _physics_process(delta: float) -> void:
 			currentSpeed = SPEED
 			isDodging = false
 		if direction:
-			velocity.x = currentSpeed * direction.x
-			velocity.z = currentSpeed * direction.z
+			velocity.x = (currentSpeed * speedMod) * direction.x
+			velocity.z = (currentSpeed * speedMod) * direction.z
 			weaponNode.mesh.position.x = sin(3 * viewBob) / 10
 			weaponNode.mesh.position.y = sin(viewBob) / 30
 			viewBob += delta
@@ -234,7 +235,7 @@ func wallrun(direction, _delta):
 		#print("isWallrunning")
 		velocity.y = 0
 		wallrunning = true
-		
+		speedMod = 1.2
 		#originally was going to use the dot product of the player and the wall to change the lean direction.
 		#it did not work out
 		camZPivot.rotation.z = clampf(camZPivot.rotation.z, deg_to_rad(-15), deg_to_rad(15))
@@ -254,6 +255,7 @@ func wallrun(direction, _delta):
 			wallrunTimer.stop()
 			wallrunning = false
 			camZPivot.rotation.z = lerpf(camZPivot.rotation.z , 0, 0.3)
+			speedMod = 1
 			await get_tree().create_timer(0.1).timeout
 			canWallrun = true
 		
@@ -265,6 +267,7 @@ func wallrun(direction, _delta):
 			wallrunTimer.stop()
 			wallrunning = false
 			camZPivot.rotation.z = lerpf(camZPivot.rotation.z , 0, 0.3)
+			speedMod = 1
 			await get_tree().create_timer(0.1).timeout
 			canWallrun = true
 

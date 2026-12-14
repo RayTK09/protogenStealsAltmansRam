@@ -13,6 +13,7 @@ config_version=5
 config/name="protogenStealsAltmansRam"
 run/main_scene="uid://dfgymsrv4f7k0"
 config/features=PackedStringArray("4.8", "Mobile")
+boot_splash/image="uid://q86k27g0170m"
 config/icon="res://icon.svg"
 
 [autoload]
