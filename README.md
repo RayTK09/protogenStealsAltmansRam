@@ -17,7 +17,7 @@ pick up the guns from the floor.<br>
 perfectly dashing from an enemies bullet will cause you to move in slow motion
 
 # Download link
-https://github.com/RayTK09/protogenStealsAltmansRam/releases/tag/v0.1
+https://github.com/RayTK09/protogenStealsAltmansRam/releases/tag/v0.3
 
 # assets used
 metal texture from ambientcg - https://ambientcg.com/a/Metal009<br>
@@ -33,10 +33,11 @@ walking sfx - https://freesound.org/people/Unlistenable/sounds/414332/<br>
 wallrun sfx - https://freesound.org/people/Unlistenable/sounds/414333/
 
 # Screenshots
+<img width="1920" height="1080" alt="20261213194108" src="https://github.com/user-attachments/assets/df899fc1-42d0-4cc1-8f5d-01d032485875" />
+<img width="1920" height="1080" alt="20261213194042" src="https://github.com/user-attachments/assets/a890005a-06b5-457d-a6fa-96a4b886b410" />
+<img width="1920" height="1080" alt="20261213194018" src="https://github.com/user-attachments/assets/1d80e54f-5e76-4337-9c4c-932f048d0ed2" />
+<img width="1920" height="1080" alt="20261213193953" src="https://github.com/user-attachments/assets/747b61f7-364d-4ed5-873d-93c370c00d9f" />
+<img width="1920" height="1080" alt="20261213193945" src="https://github.com/user-attachments/assets/b3ef6542-9520-479a-bad1-c32fe1ed12e8" />
 
-<img width="1838" height="1036" alt="20261206180626" src="https://github.com/user-attachments/assets/d800fcec-33f1-43ea-aec9-faefde6aff0c" />
-<img width="1841" height="1035" alt="20261206180605" src="https://github.com/user-attachments/assets/55cd219e-ed76-4019-b061-241ff783c470" />
-<img width="1840" height="1032" alt="20261206180547" src="https://github.com/user-attachments/assets/44bedac3-f784-4d66-a895-2e39705c8044" />
-<img width="1840" height="1025" alt="20261206180512" src="https://github.com/user-attachments/assets/cf592b46-2286-49c4-8c6c-8bdf373deaf9" />
 
 
