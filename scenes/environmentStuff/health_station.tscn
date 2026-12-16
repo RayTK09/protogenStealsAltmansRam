@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://bnjrcnrhfqgjt"]
+
+[ext_resource type="Script" uid="uid://tb6scj1xlpbd" path="res://script/environmentScripts/health_station.gd" id="1_l332i"]
+[ext_resource type="PackedScene" uid="uid://bfgy1tiab3w1y" path="res://assets/models/healthStation/health Station.gltf" id="2_qif43"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_omv67"]
+size = Vector3(1.5, 2, 1)
+
+[node name="health station" type="Area3D" unique_id=984655715]
+collision_layer = 0
+collision_mask = 8
+script = ExtResource("1_l332i")
+
+[node name="blockbench_export" parent="." unique_id=615647209 instance=ExtResource("2_qif43")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1728061632]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.6)
+shape = SubResource("BoxShape3D_omv67")
+
+[node name="Timer" type="Timer" parent="." unique_id=1442665010]
+one_shot = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

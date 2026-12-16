@@ -39,7 +39,7 @@ func _physics_process(delta: float) -> void:
 		var colliding = get_colliding_bodies()
 		if colliding != []:
 			if colliding[0].get("name") == "player":
-				player.changeHealth(damage)
+				player.changeHealth(damage, false, false)
 				dodgeArea.monitoring = false
 				queue_free()
 			else:
@@ -50,18 +50,21 @@ func _physics_process(delta: float) -> void:
 	else:
 		linear_velocity = direction * speed
 		dodgeArea.monitoring = false
+		
 		set_collision_mask_value(4, false)
 		set_collision_mask_value(2, true)
 		var colliding = get_colliding_bodies()
+		
 		if colliding != []:
 			explosionRadius.monitoring = true
 			linear_velocity = Vector3(0, 0, 0)
+			
 			for i in explosionRadius.get_overlapping_bodies().size():
 				var bodies : Array = explosionRadius.get_overlapping_bodies()
 				if bodies[i].get("name") == "player":
 					var diff = global_position - bodies[i].global_position
 					bodies[i].velocity = diff.normalized() * delta * -1000
-					bodies[i].changeHealth(damage / 4)
+					bodies[i].changeHealth(damage / 4, false, false)
 				else:
 					#thanks to this thread
 					#https://forum.godotengine.org/t/how-do-you-repel-objects-away-form-a-area2d-when-the-objects-are-inside-it/63590

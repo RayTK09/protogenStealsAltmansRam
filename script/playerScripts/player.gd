@@ -272,20 +272,27 @@ func wallrun(direction, _delta):
 			canWallrun = true
 
 
-func changeHealth(damage : int):
-	var getRemainder
-	hitAlpha = 0.5
-	if defense != 0:
-		shader.get_material().set_shader_parameter("hitColor", Vector3(0, 0, 1))
+func changeHealth(damage : int, chargeShield : bool, healing : bool):
+	if chargeShield:
 		defense += damage
-		if defense < 0:
-			getRemainder = defense
-			health += getRemainder
-			defense = 0
-	else:
+	elif healing:
 		health += damage
-		shader.get_material().set_shader_parameter("hitColor", Vector3(1, 0, 0))
-		shader.get_material().set_shader_parameter("alpha", hitAlpha)
+	else:
+		var getRemainder
+		hitAlpha = 0.5
+		%shieldCooldown.start()
+		%shieldRecharge.stop()
+		if defense != 0:
+			shader.get_material().set_shader_parameter("hitColor", Vector3(0, 0, 1))
+			defense += damage / 2
+			if defense < 0:
+				getRemainder = defense
+				health += getRemainder
+				defense = 0
+		else:
+			health += damage
+			shader.get_material().set_shader_parameter("hitColor", Vector3(1, 0, 0))
+			shader.get_material().set_shader_parameter("alpha", hitAlpha)
 	
 	printHealth.text = "health: " + str(health)
 	printDefense.text = "defense: " + str(defense)
@@ -309,3 +316,14 @@ func _on_button_pressed() -> void:
 func _on_play_audio_timeout() -> void:
 	audioPlayer.pitch_scale = randf_range(0.95, 1.05)
 	audioPlayer.play()
+
+
+func _on_shield_recharge_timeout() -> void:
+	if defense > 49:
+		%shieldRecharge.stop()
+	else:
+		changeHealth(1, true, false)
+
+
+func _on_shield_cooldown_timeout() -> void:
+	%shieldRecharge.start()

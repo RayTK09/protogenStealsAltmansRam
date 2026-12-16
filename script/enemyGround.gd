@@ -123,6 +123,6 @@ func _on_shoot_timer_timeout() -> void:
 func changeHealth(damage : int):
 	match enemyType:
 		type.WEAK:
-			health += damage 
+			health += (damage * 4)
 		type.STRONG:
 			health += damage

@@ -262,5 +262,16 @@ volume_db = -5.0
 [node name="playAudio" type="Timer" parent="." unique_id=759198576]
 wait_time = 0.36
 
+[node name="shieldRecharge" type="Timer" parent="." unique_id=370915372]
+unique_name_in_owner = true
+wait_time = 0.2
+
+[node name="shieldCooldown" type="Timer" parent="." unique_id=1325988265]
+unique_name_in_owner = true
+wait_time = 5.0
+one_shot = true
+
 [connection signal="pressed" from="Control/death/Button" to="." method="_on_button_pressed"]
 [connection signal="timeout" from="playAudio" to="." method="_on_play_audio_timeout"]
+[connection signal="timeout" from="shieldRecharge" to="." method="_on_shield_recharge_timeout"]
+[connection signal="timeout" from="shieldCooldown" to="." method="_on_shield_cooldown_timeout"]
