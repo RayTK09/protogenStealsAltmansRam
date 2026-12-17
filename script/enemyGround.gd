@@ -18,6 +18,7 @@ const ACCEL := 3.0
 @export var enemyType := type.WEAK
 @export var currentState := enemyState.IDLE
 @export var allowedDisToPlayer := 6.0
+@export var attack := -10
 
 var playerDetected := false
 
@@ -118,6 +119,7 @@ func _on_shoot_timer_timeout() -> void:
 	activeBullets.add_child(currentBullet)
 	currentBullet.player = player
 	currentBullet.shootDirection(player.position)
+	currentBullet.damage = attack
 
 
 func changeHealth(damage : int):

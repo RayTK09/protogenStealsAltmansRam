@@ -1,0 +1,88 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://dmidomc2ttyf7"]
+
+[ext_resource type="Texture2D" uid="uid://b17beoigo377w" path="res://assets/textures/healthBar-Sheet.png" id="1_th56x"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gep6m"]
+atlas = ExtResource("1_th56x")
+region = Rect2(0, 0, 512, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ainam"]
+atlas = ExtResource("1_th56x")
+region = Rect2(517, 0, 512, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mo2s0"]
+atlas = ExtResource("1_th56x")
+region = Rect2(1034, 0, 512, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1yn4p"]
+atlas = ExtResource("1_th56x")
+region = Rect2(1551, 0, 512, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7wesy"]
+atlas = ExtResource("1_th56x")
+region = Rect2(2068, 0, 512, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j3aj1"]
+atlas = ExtResource("1_th56x")
+region = Rect2(2585, 0, 512, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wdycq"]
+atlas = ExtResource("1_th56x")
+region = Rect2(3102, 0, 512, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g07vx"]
+atlas = ExtResource("1_th56x")
+region = Rect2(3619, 0, 512, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7vixx"]
+atlas = ExtResource("1_th56x")
+region = Rect2(4136, 0, 512, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_joktd"]
+atlas = ExtResource("1_th56x")
+region = Rect2(4653, 0, 512, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5ctt7"]
+atlas = ExtResource("1_th56x")
+region = Rect2(5170, 0, 512, 128)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gep6m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ainam")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mo2s0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1yn4p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7wesy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j3aj1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wdycq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g07vx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7vixx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_joktd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5ctt7")
+}],
+"loop": 0,
+"name": &"healthbar",
+"speed": 5.0
+}]

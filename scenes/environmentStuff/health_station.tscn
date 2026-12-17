@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://tb6scj1xlpbd" path="res://script/environmentScripts/health_station.gd" id="1_l332i"]
 [ext_resource type="PackedScene" uid="uid://bfgy1tiab3w1y" path="res://assets/models/healthStation/health Station.gltf" id="2_qif43"]
+[ext_resource type="SpriteFrames" uid="uid://dmidomc2ttyf7" path="res://assets/healthbar.tres" id="3_qif43"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_omv67"]
 size = Vector3(1.5, 2, 1)
@@ -18,6 +19,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.6)
 shape = SubResource("BoxShape3D_omv67")
 
 [node name="Timer" type="Timer" parent="." unique_id=1442665010]
+wait_time = 0.1
 one_shot = true
+
+[node name="health" type="AnimatedSprite3D" parent="." unique_id=1034592322]
+unique_name_in_owner = true
+transform = Transform3D(0.165, 0, 0, 0, 0.165, 0, 0, 0, 0.165, 0, 0.046023607, -0.0769254)
+sprite_frames = ExtResource("3_qif43")
+animation = &"healthbar"
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
