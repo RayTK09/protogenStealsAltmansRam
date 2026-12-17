@@ -93,10 +93,10 @@ func _input(_event: InputEvent) -> void:
 					var getPellets := shotgunPellets.get_children()
 					for i in getPellets.size():
 						if getPellets[i].get_collider() != null:
-							getPellets[i].get_collider().health -= damage / getPellets.size()
+							getPellets[i].get_collider().changeHealth(-damage / getPellets.size())
 						print(getPellets[i].rotation)
 				else:
-					weaponRange.get_collider().health -= damage
+					weaponRange.get_collider().changeHealth(-damage)
 					print(weaponRange.get_collider().health)
 			
 			timer.start()
@@ -115,7 +115,7 @@ func _process(_delta: float) -> void:
 			if weaponRange.get_collider() == null:
 				pass
 			else:
-				weaponRange.get_collider().health -= damage
+				weaponRange.get_collider().changeHealth(-damage)
 				print(weaponRange.get_collider().health)
 			mesh.changeAnimation(mesh.state.FIRE)
 			timer.start()
