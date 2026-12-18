@@ -31,6 +31,7 @@ gun sfx's: <br>
 - https://soundfxcenter.com/download-sound/rpg-7-v2-firing-sound-effect/<br>
 walking sfx - https://freesound.org/people/Unlistenable/sounds/414332/<br>
 wallrun sfx - https://freesound.org/people/Unlistenable/sounds/414333/
+Cargo container - https://sketchfab.com/3d-models/cargo-container-d58c9efa8eef4494bc3017c7685d6ebb
 
 # Screenshots
 <img width="1920" height="1080" alt="20261213194108" src="https://github.com/user-attachments/assets/df899fc1-42d0-4cc1-8f5d-01d032485875" />
