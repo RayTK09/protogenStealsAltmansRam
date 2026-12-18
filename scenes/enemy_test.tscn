@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bqwhgpw8dsxoa"]
 
-[ext_resource type="Script" uid="uid://bjkqsjrb5vxlf" path="res://script/enemyGround.gd" id="1_y7jog"]
+[ext_resource type="Script" uid="uid://bjkqsjrb5vxlf" path="res://script/enemyScripts/enemyGround.gd" id="1_y7jog"]
 [ext_resource type="Texture2D" uid="uid://b17beoigo377w" path="res://assets/textures/healthBar-Sheet.png" id="2_gep6m"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_2qw5g"]
@@ -8,7 +8,7 @@
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_78ya6"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_y7jog"]
-size = Vector3(7, 3.4, 7)
+size = Vector3(7, 5, 7)
 
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_2qw5g"]
 points = PackedVector3Array(3, 2, 0, -3, 2, 0, 3, 0, 0, -3, 0, 0, -20, -1, -50, 20, -1, -50, 20, 10, -50, -20, 10, -50)

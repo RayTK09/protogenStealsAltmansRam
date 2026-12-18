@@ -37,8 +37,9 @@ enum type {
 func _ready() -> void:
 	var getParentNode = get_parent()
 	player = getParentNode.get_node("player")
-	disToPlayer.rotation = global_rotation
+	disToPlayer.global_rotation.y = 0
 	nav.target_desired_distance = allowedDisToPlayer
+	
 
 
 func _physics_process(delta: float) -> void:
@@ -47,7 +48,7 @@ func _physics_process(delta: float) -> void:
 		velocity += get_gravity() * delta
 	
 	healthBar.look_at(player.position)
-	disToPlayer.get_child(0).position = player.global_position + Vector3(1, 0, 0)
+	#disToPlayer.get_child(0).position = player.global_position + Vector3(1, 0, 0)
 	
 	if health <= 90:
 		healthBar.frame = 1
