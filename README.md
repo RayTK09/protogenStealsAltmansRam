@@ -24,13 +24,15 @@ metal texture from ambientcg - https://ambientcg.com/a/Metal009<br>
 most guns - https://delthor-games.itch.io/free-low-poly-weapons-pack-3<br>
 shotgun - https://3dmodelscc0.itch.io/free-cc0-guns-explosives-pack<br>
 grid texture - https://assetstore.unity.com/packages/2d/textures-materials/gridbox-prototype-materials-129127#publisher<br>
+walking sfx - https://freesound.org/people/Unlistenable/sounds/414332/<br>
+wallrun sfx - https://freesound.org/people/Unlistenable/sounds/414333/<br>
+Cargo container - https://sketchfab.com/3d-models/cargo-container-d58c9efa8eef4494bc3017c7685d6ebb
+explosion sfx - https://binbun3d.itch.io/explosion-fx<br>
 gun sfx's: <br>
 - https://f8studios.itch.io/snakes-authentic-gun-sounds<br>
 - https://f8studios.itch.io/snakes-second-authentic-gun-sounds-pack<br>
 - https://freesound.org/people/Dentrabert/sounds/673320/<br>
 - https://soundfxcenter.com/download-sound/rpg-7-v2-firing-sound-effect/<br>
-walking sfx - https://freesound.org/people/Unlistenable/sounds/414332/<br>
-wallrun sfx - https://freesound.org/people/Unlistenable/sounds/414333/
 
 # Screenshots
 <img width="1920" height="1080" alt="20261213194108" src="https://github.com/user-attachments/assets/df899fc1-42d0-4cc1-8f5d-01d032485875" />
