@@ -47,7 +47,7 @@ func _physics_process(delta: float) -> void:
 		velocity += get_gravity() * delta
 	
 	healthBar.look_at(player.position)
-	#disToPlayer.get_child(0).position = player.global_position + Vector3(1, 0, 0)
+	disToPlayer.get_child(0).position = player.global_position + Vector3(1, 0, 0)
 	
 	if health <= 90:
 		healthBar.frame = 1

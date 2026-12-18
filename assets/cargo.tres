@@ -1,0 +1,14 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cyanwtw4gcr6s"]
+
+[ext_resource type="Texture2D" uid="uid://c8obwxmika5yd" path="res://assets/models/cargo/textures/Container_basecolor.jpeg" id="1_h7oci"]
+[ext_resource type="Texture2D" uid="uid://qnfn167fjiqr" path="res://assets/models/cargo/textures/Container_metallic.jpeg" id="2_sqjhs"]
+[ext_resource type="Texture2D" uid="uid://cbuechl2tagxu" path="res://assets/models/cargo/textures/Container_normal.jpeg" id="3_4q74d"]
+[ext_resource type="Texture2D" uid="uid://dmuwhocq6v2gl" path="res://assets/models/cargo/textures/Container_roughness.jpeg" id="4_rk8ky"]
+
+[resource]
+albedo_texture = ExtResource("1_h7oci")
+metallic = 1.0
+metallic_texture = ExtResource("2_sqjhs")
+roughness_texture = ExtResource("4_rk8ky")
+normal_enabled = true
+normal_texture = ExtResource("3_4q74d")

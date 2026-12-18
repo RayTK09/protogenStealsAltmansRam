@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://c1udwwbwcd8uk"]
+
+[ext_resource type="PackedScene" uid="uid://byvs4mi1l0pxj" path="res://assets/models/cargo/source/Container_LOD_0.fbx" id="1_c35ts"]
+[ext_resource type="Material" uid="uid://cyanwtw4gcr6s" path="res://assets/cargo.tres" id="2_5s7sh"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_c35ts"]
+size = Vector3(6, 2.435, 2.42)
+
+[node name="Container_LOD_0" unique_id=648172094 instance=ExtResource("1_c35ts")]
+
+[node name="Container" parent="." index="0" unique_id=1737446900 groups=["geometry"]]
+material_override = ExtResource("2_5s7sh")
+
+[node name="ContainerDoor" parent="." index="1" unique_id=1100183709 groups=["geometry"]]
+material_override = ExtResource("2_5s7sh")
+
+[node name="ContainerDoor2" parent="." index="2" unique_id=1739230515 groups=["geometry"]]
+material_override = ExtResource("2_5s7sh")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." index="3" unique_id=1457524887]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" index="0" unique_id=302251525]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, 0)
+shape = SubResource("BoxShape3D_c35ts")
