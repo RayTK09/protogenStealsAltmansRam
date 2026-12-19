@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://745e8do1dbw3"]
 
-[ext_resource type="PackedScene" uid="uid://cj2u56q5ffkbf" path="res://assets/models/boss level/BOSS.gltf" id="1_mvh8q"]
+[ext_resource type="PackedScene" uid="uid://by8ne1agbcehm" path="res://assets/models/boss level/BOSS.gltf" id="1_mvh8q"]
 [ext_resource type="Texture2D" uid="uid://bikg8urm0gyrf" path="res://assets/textures/wall/prototype_512x512_grey3.png" id="2_k2q8d"]
 [ext_resource type="Material" uid="uid://dcpkctwnd14pv" path="res://assets/models/boss level/wall.tres" id="2_wmoek"]
 
@@ -29,23 +29,23 @@ plane = Plane(0, -1, 0, 0)
 
 [node name="BOSS" unique_id=1294152977 instance=ExtResource("1_mvh8q")]
 
-[node name="Circle" parent="." index="0" unique_id=1384224970 groups=["geometry"]]
+[node name="Circle" parent="." index="0" unique_id=1730421631 groups=["geometry"]]
 material_override = SubResource("StandardMaterial3D_mvh8q")
 surface_material_override/0 = SubResource("StandardMaterial3D_gxo7s")
 
-[node name="Cube_001" parent="." index="2" unique_id=83205011 groups=["geometry"]]
+[node name="Cube_001" parent="." index="2" unique_id=1872890801 groups=["geometry"]]
 material_override = ExtResource("2_wmoek")
 
-[node name="Cube_002" parent="." index="3" unique_id=1992928320 groups=["geometry"]]
+[node name="Cube_002" parent="." index="3" unique_id=447671423 groups=["geometry"]]
 material_override = ExtResource("2_wmoek")
 
-[node name="Cube_003" parent="." index="4" unique_id=1640522412 groups=["geometry"]]
+[node name="Cube_003" parent="." index="4" unique_id=2105304291 groups=["geometry"]]
 material_override = ExtResource("2_wmoek")
 
-[node name="Cube_004" parent="." index="5" unique_id=1293396147 groups=["geometry"]]
+[node name="Cube_004" parent="." index="5" unique_id=304930624 groups=["geometry"]]
 material_override = ExtResource("2_wmoek")
 
-[node name="Cube_005" parent="." index="6" unique_id=1847331495 groups=["geometry"]]
+[node name="Cube_005" parent="." index="6" unique_id=1120937105 groups=["geometry"]]
 material_override = ExtResource("2_wmoek")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." index="7" unique_id=54447656 groups=["geometry"]]
@@ -151,5 +151,5 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 38, 0)
 transform = Transform3D(3.2, 0, 0, 0, 3.2, 0, 0, 0, 3.2, 0, 0, 0)
 shape = SubResource("WorldBoundaryShape3D_dw0xy")
 
-[node name="Cube_006" parent="." index="16" unique_id=420997436 groups=["geometry"]]
+[node name="Cube_006" parent="." index="16" unique_id=210705446 groups=["geometry"]]
 material_override = ExtResource("2_wmoek")

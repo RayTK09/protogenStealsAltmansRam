@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bqwhgpw8dsxoa"]
 
-[ext_resource type="Script" uid="uid://bjkqsjrb5vxlf" path="res://script/enemyScripts/enemyGround.gd" id="1_y7jog"]
-[ext_resource type="Texture2D" uid="uid://b17beoigo377w" path="res://assets/textures/healthBar-Sheet.png" id="2_gep6m"]
+[ext_resource type="Script" uid="uid://bjkqsjrb5vxlf" path="res://script/enemyScripts/enemyGround.gd" id="1_sfb36"]
+[ext_resource type="Texture2D" uid="uid://b17beoigo377w" path="res://assets/textures/healthBar-Sheet.png" id="2_68me1"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_2qw5g"]
 
@@ -17,47 +17,47 @@ points = PackedVector3Array(3, 2, 0, -3, 2, 0, 3, 0, 0, -3, 0, 0, -20, -1, -50, 
 radius = 10.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_gep6m"]
-atlas = ExtResource("2_gep6m")
+atlas = ExtResource("2_68me1")
 region = Rect2(0, 0, 512, 128)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ainam"]
-atlas = ExtResource("2_gep6m")
+atlas = ExtResource("2_68me1")
 region = Rect2(517, 0, 512, 128)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_mo2s0"]
-atlas = ExtResource("2_gep6m")
+atlas = ExtResource("2_68me1")
 region = Rect2(1034, 0, 512, 128)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1yn4p"]
-atlas = ExtResource("2_gep6m")
+atlas = ExtResource("2_68me1")
 region = Rect2(1551, 0, 512, 128)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_7wesy"]
-atlas = ExtResource("2_gep6m")
+atlas = ExtResource("2_68me1")
 region = Rect2(2068, 0, 512, 128)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_j3aj1"]
-atlas = ExtResource("2_gep6m")
+atlas = ExtResource("2_68me1")
 region = Rect2(2585, 0, 512, 128)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wdycq"]
-atlas = ExtResource("2_gep6m")
+atlas = ExtResource("2_68me1")
 region = Rect2(3102, 0, 512, 128)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_g07vx"]
-atlas = ExtResource("2_gep6m")
+atlas = ExtResource("2_68me1")
 region = Rect2(3619, 0, 512, 128)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_7vixx"]
-atlas = ExtResource("2_gep6m")
+atlas = ExtResource("2_68me1")
 region = Rect2(4136, 0, 512, 128)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_joktd"]
-atlas = ExtResource("2_gep6m")
+atlas = ExtResource("2_68me1")
 region = Rect2(4653, 0, 512, 128)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_5ctt7"]
-atlas = ExtResource("2_gep6m")
+atlas = ExtResource("2_68me1")
 region = Rect2(5170, 0, 512, 128)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_2qw5g"]
@@ -106,7 +106,10 @@ animations = [{
 [node name="enemyTest" type="CharacterBody3D" unique_id=146386525]
 collision_layer = 2
 collision_mask = 3
-script = ExtResource("1_y7jog")
+floor_constant_speed = true
+floor_max_angle = 1.2688544
+floor_snap_length = 0.25
+script = ExtResource("1_sfb36")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=617028326]
 shape = SubResource("CapsuleShape3D_2qw5g")
