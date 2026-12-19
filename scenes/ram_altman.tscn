@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://ddtpmm6quxevp"]
+
+[ext_resource type="Script" uid="uid://clpxb2mqteunl" path="res://script/enemyScripts/ram_altman.gd" id="1_u37de"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_phqef"]
+size = Vector3(2, 2, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_2v4sb"]
+size = Vector3(2, 2, 1)
+
+[node name="ram altman" type="CharacterBody3D" unique_id=2018575660]
+motion_mode = 1
+script = ExtResource("1_u37de")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=391772027]
+shape = SubResource("BoxShape3D_phqef")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1494141289]
+mesh = SubResource("BoxMesh_2v4sb")

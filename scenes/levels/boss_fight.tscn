@@ -4,6 +4,9 @@
 [ext_resource type="Script" uid="uid://dof6t0edd6ve" path="res://script/environmentScripts/boss_fight.gd" id="1_xhsqb"]
 [ext_resource type="Texture2D" uid="uid://hku3vswu18wv" path="res://assets/textures/wall/prototype_512x512_cyan.png" id="2_dw0xy"]
 [ext_resource type="PackedScene" uid="uid://dvvg307gmlhc6" path="res://scenes/playerStuff/player.tscn" id="3_xhsqb"]
+[ext_resource type="PackedScene" uid="uid://bqwhgpw8dsxoa" path="res://scenes/enemy_test.tscn" id="5_xhsqb"]
+[ext_resource type="PackedScene" uid="uid://nwf3gw3x7a60" path="res://scenes/playerStuff/weaponPickup.tscn" id="6_tswhc"]
+[ext_resource type="PackedScene" uid="uid://ddtpmm6quxevp" path="res://scenes/ram_altman.tscn" id="7_cp2kk"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_tswhc"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -114,6 +117,9 @@ geometry_source_group_name = &"geometry"
 [sub_resource type="PlaneMesh" id="PlaneMesh_xhsqb"]
 size = Vector2(78, 62)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_cp2kk"]
+size = Vector3(7, 7, 9)
+
 [node name="bossFight" type="Node3D" unique_id=51402455]
 script = ExtResource("1_xhsqb")
 
@@ -184,40 +190,94 @@ mesh = SubResource("PlaneMesh_xhsqb")
 
 [node name="enemies" type="Node" parent="." unique_id=1031593499]
 
-[node name="Node" type="Node" parent="enemies" unique_id=256363938]
+[node name="enemyTest" parent="enemies" unique_id=146386525 instance=ExtResource("5_xhsqb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31, 1, 0)
+playerDetected = true
 
-[node name="spawner" type="Node3D" parent="enemies/Node" unique_id=612884450]
+[node name="enemyTest2" parent="enemies" unique_id=10405150 instance=ExtResource("5_xhsqb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35, 1, -4)
+playerDetected = true
+
+[node name="enemyTest3" parent="enemies" unique_id=1485024549 instance=ExtResource("5_xhsqb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38, 1, 2)
+enemyType = 1
+attack = -20
+playerDetected = true
+
+[node name="enemyTest4" parent="enemies" unique_id=2030525204 instance=ExtResource("5_xhsqb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38, 1, -2)
+playerDetected = true
+
+[node name="enemyTest5" parent="enemies" unique_id=1859564931 instance=ExtResource("5_xhsqb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -42, 1, -2)
+playerDetected = true
+
+[node name="enemyTest6" parent="enemies" unique_id=751073054 instance=ExtResource("5_xhsqb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -39, 1, -5)
+enemyType = 1
+attack = -30
+playerDetected = true
+
+[node name="spawnerNode" type="Node" parent="." unique_id=256363938]
+
+[node name="spawner" type="Node3D" parent="spawnerNode" unique_id=612884450]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 0, 0)
 
-[node name="spawner2" type="Node3D" parent="enemies/Node" unique_id=1741196588]
+[node name="spawner2" type="Node3D" parent="spawnerNode" unique_id=1741196588]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34, 0, 5)
 
-[node name="spawner3" type="Node3D" parent="enemies/Node" unique_id=2073932936]
+[node name="spawner3" type="Node3D" parent="spawnerNode" unique_id=2073932936]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39, 0, -5)
 
-[node name="spawner4" type="Node3D" parent="enemies/Node" unique_id=534335804]
+[node name="spawner4" type="Node3D" parent="spawnerNode" unique_id=534335804]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39, 0, 1)
 
-[node name="spawner5" type="Node3D" parent="enemies/Node" unique_id=742758405]
+[node name="spawner5" type="Node3D" parent="spawnerNode" unique_id=742758405]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45, 0, 3)
 
-[node name="spawner6" type="Node3D" parent="enemies/Node" unique_id=774546616]
+[node name="spawner6" type="Node3D" parent="spawnerNode" unique_id=774546616]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45, 0, -4)
 
-[node name="spawner7" type="Node3D" parent="enemies/Node" unique_id=1125697336]
+[node name="spawner7" type="Node3D" parent="spawnerNode" unique_id=1125697336]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -46, 0, 0)
 
-[node name="spawner8" type="Node3D" parent="enemies/Node" unique_id=1395229943]
+[node name="spawner8" type="Node3D" parent="spawnerNode" unique_id=1395229943]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44, 0, 5)
 
-[node name="spawner9" type="Node3D" parent="enemies/Node" unique_id=141854504]
+[node name="spawner9" type="Node3D" parent="spawnerNode" unique_id=141854504]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -39, 0, -5)
 
-[node name="spawner10" type="Node3D" parent="enemies/Node" unique_id=630761766]
+[node name="spawner10" type="Node3D" parent="spawnerNode" unique_id=630761766]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -39, 0, 1)
 
-[node name="spawner11" type="Node3D" parent="enemies/Node" unique_id=652527657]
+[node name="spawner11" type="Node3D" parent="spawnerNode" unique_id=652527657]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33, 0, 3)
 
-[node name="spawner12" type="Node3D" parent="enemies/Node" unique_id=1133339306]
+[node name="spawner12" type="Node3D" parent="spawnerNode" unique_id=1133339306]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33, 0, -4)
+
+[node name="checkActiveEnemies" type="Timer" parent="." unique_id=1133478532]
+wait_time = 4.0
+autostart = true
+
+[node name="detectPlayer" type="Area3D" parent="." unique_id=1142707555]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 4, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="detectPlayer" unique_id=287413859]
+shape = SubResource("BoxShape3D_cp2kk")
+
+[node name="weaponPickup" parent="." unique_id=1963500979 instance=ExtResource("6_tswhc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 1.3, 2.8)
+
+[node name="weaponPickup2" parent="." unique_id=688523862 instance=ExtResource("6_tswhc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 1.3, -0.20000005)
+whichWeapon = 1
+
+[node name="weaponPickup3" parent="." unique_id=668231598 instance=ExtResource("6_tswhc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 1.3, -3.2)
+whichWeapon = 2
+
+[node name="ram altman" parent="." unique_id=2018575660 instance=ExtResource("7_cp2kk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9, 0)
+
+[connection signal="timeout" from="checkActiveEnemies" to="." method="_on_check_active_enemies_timeout"]

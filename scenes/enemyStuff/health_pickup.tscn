@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://dyxa6jpcmdtyq"]
+
+[ext_resource type="Script" uid="uid://dods1s4f538n5" path="res://script/environmentScripts/health_pickup.gd" id="1_60jry"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_m1vkh"]
+size = Vector3(1.8, 1.4, 0.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_35cly"]
+size = Vector3(2, 1.5, 1)
+
+[node name="healthPickup" type="Area3D" unique_id=2042489557]
+collision_layer = 0
+collision_mask = 8
+script = ExtResource("1_60jry")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1750872973]
+mesh = SubResource("BoxMesh_m1vkh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=771664542]
+shape = SubResource("BoxShape3D_35cly")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

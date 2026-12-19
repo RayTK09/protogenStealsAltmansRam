@@ -5,12 +5,20 @@ extends Node3D
 @onready var doorDetectOne : Area3D = $doors/detectEnemiesDoor1
 @onready var doorDetectTwo : Area3D = $doors/detectEnemiesDoor2
 @onready var getEnemies : Node = $enemies
-@onready var spawners := $enemies/Node.get_children()
+@onready var spawners := $spawnerNode.get_children()
 @onready var enemy := load("res://scenes/enemy_test.tscn")
+
+@export var allowedEnemies : int = 6
 
 var doorOneOpen := false
 var doorTwoOpen := false
 var activeEnemies : int = 0
+var wave : int = 1
+var spawnWave := false
+
+
+func _ready() -> void:
+	activeEnemies = getEnemies.get_children().size()
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -28,13 +36,27 @@ func _process(_delta: float) -> void:
 		doorTwoOpen = true
 	elif doorDetectTwo.get_overlapping_bodies().size() == 0 and doorTwoOpen:
 		doorTwoAnimation.play_backwards("door open")
-		doorTwoOpen = true
+		doorTwoOpen = false
+	
+	#waves
+	if activeEnemies < allowedEnemies and spawnWave:
+		spawnEnemy()
+	if activeEnemies == 0:
+		spawnWave = true
+		wave += 1
 
 
 func spawnEnemy():
 	var currnetEnemy : enemyGrounded = enemy.instantiate()
 	var spawnPoint := randi_range(0, spawners.size())
 	currnetEnemy.attack = randi_range(-10, -30)
-	currnetEnemy.enemyType = randi_range(0, currnetEnemy.type.size())
-	
-		
+	currnetEnemy.enemyType = randi_range(0, currnetEnemy.type.size() - 1)
+	currnetEnemy.speed = randi_range(6, 10)
+	getEnemies.add_child(currnetEnemy)
+	currnetEnemy.position = spawners[spawnPoint].global_position
+	currnetEnemy.playerDetected = true
+	activeEnemies = getEnemies.get_children().size()
+
+
+func _on_check_active_enemies_timeout() -> void:
+	activeEnemies = getEnemies.get_children().size()

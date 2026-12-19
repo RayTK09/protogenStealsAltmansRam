@@ -1,8 +1,7 @@
 extends CharacterBody3D
 class_name enemyGrounded
 
-const SPEED := 2.0
-const ACCEL := 3.0
+const ACCEL := 6.0
 
 @onready var nav := $NavigationAgent3D
 @onready var mesh := $CollisionShape3D/MeshInstance3D
@@ -14,14 +13,14 @@ const ACCEL := 3.0
 @onready var enemyDetector := %checkEnemies
 @onready var disToPlayer := $distanceToPlayer
 
+@export var speed := 4.0
 @export var health := 100
 @export var player : player
 @export var enemyType := type.WEAK
 @export var currentState := enemyState.IDLE
 @export var allowedDisToPlayer := 6.0
 @export var attack := -10
-
-var playerDetected := false
+@export var playerDetected := false
 
 enum enemyState {
 	IDLE,
@@ -93,8 +92,8 @@ func _physics_process(delta: float) -> void:
 			#https://www.youtube.com/watch?v=XvRY-g27OQk
 			var direction = (nav.get_next_path_position() - global_position).normalized()
 			if !nav.is_navigation_finished():
-				velocity.x = SPEED * direction.x
-				velocity.z = SPEED * direction.z
+				velocity.x = speed * direction.x
+				velocity.z = speed * direction.z
 			else:
 				velocity.x = 0
 				velocity.z = 0
@@ -106,7 +105,7 @@ func _physics_process(delta: float) -> void:
 	if health <= 0:
 		queue_free()
 	
-	if playerDetected and nav.target_reached and shootTimer.is_stopped():
+	if playerDetected and shootTimer.is_stopped():
 		shootTimer.start()
 
 

@@ -94,7 +94,7 @@ func _input(_event: InputEvent) -> void:
 					for i in getPellets.size():
 						if getPellets[i].get_collider() != null:
 							getPellets[i].get_collider().changeHealth(-damage / getPellets.size())
-						print(getPellets[i].rotation)
+						#print(getPellets[i].rotation)
 				else:
 					weaponRange.get_collider().changeHealth(-damage)
 					print(weaponRange.get_collider().health)
