@@ -7,7 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://bikg8urm0gyrf" path="res://assets/textures/wall/prototype_512x512_grey3.png" id="4_vsfy4"]
 [ext_resource type="PackedScene" uid="uid://dvvg307gmlhc6" path="res://scenes/playerStuff/player.tscn" id="4_w53h0"]
 [ext_resource type="PackedScene" uid="uid://c4ckdds2qqgtq" path="res://scenes/environmentStuff/light.tscn" id="6_u6gdm"]
-[ext_resource type="PackedScene" uid="uid://bqwhgpw8dsxoa" path="res://scenes/enemy_test.tscn" id="6_w53h0"]
+[ext_resource type="PackedScene" uid="uid://bqwhgpw8dsxoa" path="res://scenes/enemyStuff/enemy_test.tscn" id="6_w53h0"]
 [ext_resource type="PackedScene" uid="uid://nwf3gw3x7a60" path="res://scenes/playerStuff/weaponPickup.tscn" id="8_623cv"]
 [ext_resource type="PackedScene" uid="uid://c5d168qgy326e" path="res://scenes/environmentStuff/exit.tscn" id="10_a1u8d"]
 

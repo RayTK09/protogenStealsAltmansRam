@@ -6,7 +6,7 @@ extends Node3D
 @onready var doorDetectTwo : Area3D = $doors/detectEnemiesDoor2
 @onready var getEnemies : Node = $enemies
 @onready var spawners := $spawnerNode.get_children()
-@onready var enemy := load("res://scenes/enemy_test.tscn")
+@onready var enemy := load("res://scenes/enemyStuff/enemy_test.tscn")
 
 @export var allowedEnemies : int = 6
 
@@ -44,11 +44,13 @@ func _process(_delta: float) -> void:
 	if activeEnemies == 0:
 		spawnWave = true
 		wave += 1
+	if activeEnemies == allowedEnemies:
+		spawnWave = false
 
 
 func spawnEnemy():
 	var currnetEnemy : enemyGrounded = enemy.instantiate()
-	var spawnPoint := randi_range(0, spawners.size())
+	var spawnPoint := randi_range(0, spawners.size() - 1)
 	currnetEnemy.attack = randi_range(-10, -30)
 	currnetEnemy.enemyType = randi_range(0, currnetEnemy.type.size() - 1)
 	currnetEnemy.speed = randi_range(6, 10)

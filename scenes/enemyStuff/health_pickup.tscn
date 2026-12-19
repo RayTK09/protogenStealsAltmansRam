@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://dods1s4f538n5" path="res://script/environmentScripts/health_pickup.gd" id="1_60jry"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_m1vkh"]
-size = Vector3(1.8, 1.4, 0.1)
+size = Vector3(1.8, 1, 0.1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_35cly"]
 size = Vector3(2, 1.5, 1)

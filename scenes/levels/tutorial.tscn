@@ -14,7 +14,7 @@
 [ext_resource type="Script" uid="uid://beyqeoqcxaejc" path="res://script/lava.gd" id="10_g2equ"]
 [ext_resource type="Texture2D" uid="uid://b73m0wq6r81ti" path="res://assets/textures/controls/control4.png" id="11_0hilk"]
 [ext_resource type="Texture2D" uid="uid://dtbdo1rw0wqea" path="res://assets/textures/controls/controls7.png" id="12_4o3hj"]
-[ext_resource type="PackedScene" uid="uid://bqwhgpw8dsxoa" path="res://scenes/enemy_test.tscn" id="14_0hilk"]
+[ext_resource type="PackedScene" uid="uid://bqwhgpw8dsxoa" path="res://scenes/enemyStuff/enemy_test.tscn" id="14_0hilk"]
 [ext_resource type="Script" uid="uid://cj18tpfmbwddu" path="res://script/environmentScripts/elevator.gd" id="16_uy53l"]
 [ext_resource type="Texture2D" uid="uid://ifg18ucoo34w" path="res://assets/textures/wall/prototype_512x512_orange.png" id="17_l8ohl"]
 [ext_resource type="PackedScene" uid="uid://c5d168qgy326e" path="res://scenes/environmentStuff/exit.tscn" id="18_wr5d5"]

@@ -12,6 +12,7 @@ const ACCEL := 6.0
 @onready var playerDetector := %playerDetect
 @onready var enemyDetector := %checkEnemies
 @onready var disToPlayer := $distanceToPlayer
+@onready var healthPickup := preload("res://scenes/enemyStuff/health_pickup.tscn")
 
 @export var speed := 4.0
 @export var health := 100
@@ -21,6 +22,8 @@ const ACCEL := 6.0
 @export var allowedDisToPlayer := 6.0
 @export var attack := -10
 @export var playerDetected := false
+
+var getParentNode
 
 enum enemyState {
 	IDLE,
@@ -35,10 +38,11 @@ enum type {
 
 
 func _ready() -> void:
-	var getParentNode = get_parent().get_parent()
+	getParentNode = get_parent().get_parent()
 	player = getParentNode.get_node("player")
 	disToPlayer.global_rotation.y = 0
 	nav.target_desired_distance = allowedDisToPlayer
+	shootTimer.wait_time = randf_range(1.4, 2)
 	
 
 
@@ -103,6 +107,11 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	
 	if health <= 0:
+		if randf() >= 0.8:
+			var add = healthPickup.instantiate()
+			getParentNode.add_child(add)
+			add.position = position + Vector3(0, 0.15, 0)
+			
 		queue_free()
 	
 	if playerDetected and shootTimer.is_stopped():

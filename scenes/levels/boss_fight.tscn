@@ -1,12 +1,12 @@
 [gd_scene format=3 uid="uid://bcq3pxpk66pmp"]
 
-[ext_resource type="PackedScene" uid="uid://745e8do1dbw3" path="res://scenes/boss.tscn" id="1_2vlkk"]
+[ext_resource type="PackedScene" uid="uid://745e8do1dbw3" path="res://scenes/environmentStuff/boss.tscn" id="1_2vlkk"]
 [ext_resource type="Script" uid="uid://dof6t0edd6ve" path="res://script/environmentScripts/boss_fight.gd" id="1_xhsqb"]
 [ext_resource type="Texture2D" uid="uid://hku3vswu18wv" path="res://assets/textures/wall/prototype_512x512_cyan.png" id="2_dw0xy"]
 [ext_resource type="PackedScene" uid="uid://dvvg307gmlhc6" path="res://scenes/playerStuff/player.tscn" id="3_xhsqb"]
-[ext_resource type="PackedScene" uid="uid://bqwhgpw8dsxoa" path="res://scenes/enemy_test.tscn" id="5_xhsqb"]
+[ext_resource type="PackedScene" uid="uid://bqwhgpw8dsxoa" path="res://scenes/enemyStuff/enemy_test.tscn" id="5_xhsqb"]
 [ext_resource type="PackedScene" uid="uid://nwf3gw3x7a60" path="res://scenes/playerStuff/weaponPickup.tscn" id="6_tswhc"]
-[ext_resource type="PackedScene" uid="uid://ddtpmm6quxevp" path="res://scenes/ram_altman.tscn" id="7_cp2kk"]
+[ext_resource type="PackedScene" uid="uid://ddtpmm6quxevp" path="res://scenes/enemyStuff/ram_altman.tscn" id="7_cp2kk"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_tswhc"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -108,17 +108,14 @@ _data = {
 size = Vector3(23, 4, 13)
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_dw0xy"]
-vertices = PackedVector3Array(-0.71100235, 25.5, -27.846409, 0.53899765, 25.5, -27.846409, 0.53899765, 25.5, -28.346409, -0.71100235, 25.5, -28.596409, 21.538998, 0.5, 15.153591, 22.038998, 0.5, 14.653591, 22.038998, 0.5, 5.653591, -23.961002, 0.5, -5.346409, -23.961002, 0.5, 4.653591, -22.961002, 0.5, 4.903591, -22.961002, 0.5, -5.596409, -22.961002, 0.5, 13.653591, 0.03899765, 0.5, 26.903591, 23.038998, 0.5, 5.403591, 23.038998, 0.5, -4.846409, 22.038998, 0.5, -5.096409, 0.28899765, 0.5, -26.846409, 22.038998, 0.5, -14.346409, 2.0389977, 0.5, 26.403591, -22.961002, 0.5, -13.846409, -24.211002, 25.5, 13.403591, -24.711002, 25.5, 13.653591, -24.211002, 25.5, 14.153591, -23.961002, 25.5, 14.153591, -23.961002, 25.5, 14.903591, -23.461002, 25.5, 14.653591, -23.961002, 25.5, -14.346409, -23.461002, 25.5, -14.846409, -23.961002, 25.5, -15.096409, -24.211002, 25.5, -14.346409, -24.211002, 25.5, 26.653591, -24.211002, 25.5, -13.346409, -25.211002, 25.5, -13.846409, -23.961002, 25.5, -26.596409, 22.538998, 25.5, -15.346409, 23.038998, 25.5, -14.846409, 23.038998, 25.5, -15.596409, 23.038998, 25.5, -14.096409, 23.788998, 25.5, -14.346409, -52.711002, 0.5, 11.403591, -31.461002, 0.5, 11.403591, -34.961002, 0.5, 9.153591, -34.211002, 0.5, 7.403591, -33.211002, 0.5, 7.653591, -31.461002, 0.5, -10.346409, -34.961002, 0.5, 8.153591, -31.461002, 0.5, -11.346409, -52.711002, 0.5, -11.346409, -25.211002, 0.5, -11.346409, -27.211002, 0.5, -11.346409, -29.711002, 0.5, -9.596409, -25.211002, 0.5, -5.596409, -25.211002, 0.5, 4.903591, -26.961002, 0.5, 11.403591, -25.211002, 0.5, 11.403591, -30.961002, 0.5, -9.596409, 30.788998, 0.5, 9.903591, 31.538998, 0.5, 11.403591, 32.288998, 0.5, 11.403591, 33.038998, 0.5, -7.846409, 24.038998, 0.5, 11.403591, 28.038998, 0.5, 11.403591, 30.038998, 0.5, 9.903591, 24.038998, 0.5, 5.653591, 27.038998, 0.5, -11.346409, 24.038998, 0.5, -11.346409, 24.038998, 0.5, -5.096409, 53.038998, 0.5, -11.346409, 31.538998, 0.5, -11.346409, 34.788998, 0.5, -9.346409, 34.788998, 0.5, -8.096409, 34.288998, 0.5, -7.596409, 53.038998, 0.5, 11.403591, 23.038998, 25.5, 14.653591, 23.038998, 25.5, 15.403591, 23.788998, 25.5, 15.153591, 22.288998, 25.5, 15.653591, 23.038998, 25.5, 16.153591, -0.21100235, 25.5, 27.903591, -0.21100235, 25.5, 28.903591, 1.2889977, 25.5, 28.653591, 1.2889977, 25.5, 27.903591)
-polygons = [PackedInt32Array(1, 0, 2), PackedInt32Array(2, 0, 3), PackedInt32Array(6, 5, 4), PackedInt32Array(7, 10, 8), PackedInt32Array(8, 10, 9), PackedInt32Array(9, 12, 11), PackedInt32Array(13, 6, 14), PackedInt32Array(14, 6, 15), PackedInt32Array(10, 16, 9), PackedInt32Array(9, 16, 17), PackedInt32Array(9, 17, 4), PackedInt32Array(9, 4, 12), PackedInt32Array(15, 6, 4), PackedInt32Array(4, 18, 12), PackedInt32Array(17, 15, 4), PackedInt32Array(10, 19, 16), PackedInt32Array(23, 22, 20), PackedInt32Array(20, 22, 21), PackedInt32Array(23, 25, 24), PackedInt32Array(29, 28, 26), PackedInt32Array(26, 28, 27), PackedInt32Array(23, 24, 22), PackedInt32Array(22, 24, 30), PackedInt32Array(20, 31, 23), PackedInt32Array(23, 31, 26), PackedInt32Array(26, 31, 29), PackedInt32Array(29, 31, 32), PackedInt32Array(29, 33, 28), PackedInt32Array(36, 35, 34), PackedInt32Array(38, 37, 35), PackedInt32Array(41, 40, 39), PackedInt32Array(44, 43, 42), PackedInt32Array(45, 41, 39), PackedInt32Array(42, 45, 44), PackedInt32Array(44, 45, 46), PackedInt32Array(46, 45, 47), PackedInt32Array(47, 45, 39), PackedInt32Array(49, 48, 50), PackedInt32Array(50, 48, 51), PackedInt32Array(8, 52, 7), PackedInt32Array(7, 52, 51), PackedInt32Array(52, 54, 53), PackedInt32Array(50, 51, 55), PackedInt32Array(55, 51, 52), PackedInt32Array(55, 52, 43), PackedInt32Array(43, 52, 53), PackedInt32Array(43, 44, 55), PackedInt32Array(57, 56, 58), PackedInt32Array(58, 56, 59), PackedInt32Array(61, 60, 62), PackedInt32Array(62, 60, 63), PackedInt32Array(66, 65, 64), PackedInt32Array(14, 66, 13), PackedInt32Array(13, 66, 63), PackedInt32Array(62, 63, 56), PackedInt32Array(56, 63, 66), PackedInt32Array(56, 66, 59), PackedInt32Array(59, 66, 64), PackedInt32Array(69, 68, 67), PackedInt32Array(70, 69, 67), PackedInt32Array(58, 59, 71), PackedInt32Array(70, 67, 71), PackedInt32Array(71, 67, 72), PackedInt32Array(71, 72, 58), PackedInt32Array(75, 74, 73), PackedInt32Array(74, 77, 76), PackedInt32Array(81, 80, 78), PackedInt32Array(78, 80, 79)]
+vertices = PackedVector3Array(-1.2990036, 25.3, -28.846413, -1.2990036, 25.3, -28.096413, 0.2009964, 25.3, -28.096413, 0.2009964, 25.3, -28.846413, -0.7990036, 0.3000002, -27.096413, -11.299004, 0.3000002, -20.846413, -9.799004, 0.3000002, -16.596413, 7.2009964, 0.3000002, -12.096413, 7.4509964, 0.3000002, -22.346413, 23.950996, 25.3, 14.403587, 23.200996, 25.3, 14.653587, 23.950996, 25.3, 15.153587, 24.200996, 25.3, 14.403587, 24.200996, 25.3, -13.346413, 24.950996, 25.3, -13.846413, 24.200996, 25.3, -14.096413, 23.950996, 25.3, -14.096413, 23.950996, 25.3, 26.653587, 24.200996, 25.3, 13.403587, 24.950996, 25.3, 13.903587, 23.950996, 25.3, -15.096413, 23.200996, 25.3, -14.846413, 24.200996, 25.3, -26.596413, 10.700996, 0.3000002, -11.096413, 11.200996, 0.3000002, -20.346413, -10.549004, 0.3000002, -15.596413, -22.049004, 0.3000002, -14.846413, -22.049004, 0.3000002, -6.0964127, -13.049004, 0.3000002, -5.8464127, 15.200996, 0.3000002, -9.596413, 15.450996, 0.3000002, -17.846413, 15.700996, 0.3000002, -9.596413, 15.950996, 0.3000002, -8.346413, 22.950996, 0.3000002, -8.346413, 22.950996, 0.3000002, -13.596413, -23.049004, 25.3, -16.096413, -23.049004, 25.3, -15.346413, -22.549004, 25.3, -15.596413, -23.799004, 25.3, -15.096413, -23.049004, 25.3, -14.596413, 12.450996, 12.05, 0.15358734, 12.950996, 12.05, -0.59641266, 12.950996, 12.05, -1.3464127, 8.450996, 12.05, -2.5964127, -6.7990036, 9.05, -5.3464127, -4.0490036, 9.3, -4.5606995, 2.8259964, 12.05, -2.5964127, 2.9055405, 11.8, -3.5964127, -4.0262756, 9.3, -4.8464127, -11.549004, 10.8, -6.8464127, -8.049004, 10.3, -6.5964127, -7.5490036, 9.3, -7.8464127, -6.7990036, 9.05, -14.846413, -9.549004, 9.05, -15.096413, -10.882336, 9.05, -9.596413, -11.215672, 9.55, -8.221413, 8.450996, 12.05, -4.0964127, -6.5490036, 9.05, -7.8464127, 2.9964523, 11.8, -5.4600487, -3.8217316, 9.05, -7.1645947, 10.200996, 12.05, -9.596413, 9.950996, 12.05, -10.346413, 5.7634964, 12.05, -11.471413, -2.6115036, 9.05, -13.721413, 4.4311523, 12.05, -9.828579, 3.4509964, 0.3000002, -2.8464127, 3.9509964, 0.3000002, -2.0964127, 6.2009964, 0.3000002, -10.846413, -9.299004, 0.3000002, -14.846413, -11.049004, 0.3000002, -8.346413, -11.299004, 0.3000002, -6.5964127, -27.299004, 0.3000002, -9.596413, -27.049004, 0.3000002, -8.846413, -24.049004, 0.3000002, -8.846413, -24.049004, 0.3000002, -11.346413, -28.049004, 0.3000002, -11.346413, -31.549004, 0.3000002, -11.346413, -53.049004, 0.3000002, -11.346413, -53.049004, 0.3000002, -9.596413, -31.049004, 0.3000002, -10.096413, -29.799004, 0.3000002, -10.096413, 25.200996, 0.3000002, -8.596413, 31.200996, 0.3000002, -8.596413, 26.950996, 0.3000002, -11.346413, 25.200996, 0.3000002, -11.346413, 34.950996, 0.3000002, -8.596413, 52.700996, 0.3000002, -8.596413, 52.700996, 0.3000002, -11.346413, 34.450996, 0.3000002, -9.596413, 31.450996, 0.3000002, -11.346413, 9.950996, 0.3000002, -8.596413, 9.700996, 0.3000002, -10.096413, 3.4509964, 0.3000002, -1.3464127, 12.200996, 0.3000002, 0.40358734, 14.450996, 0.3000002, -7.5964127, -27.299004, 0.3000002, 9.653587, -29.549004, 0.3000002, 9.903587, -27.049004, 0.3000002, 11.403587, -24.549004, 0.3000002, -7.0964127, -24.049004, 0.3000002, -7.3464127, -27.299004, 0.3000002, -8.346413, -27.299004, 0.3000002, 8.403587, -24.049004, 0.3000002, 11.403587, -24.049004, 0.3000002, 7.4035873, -24.549004, 0.3000002, 7.1535873, -33.049004, 0.3000002, 7.6535873, -32.299004, 0.3000002, 8.403587, -34.049004, 0.3000002, 7.6535873, -34.049004, 0.3000002, -8.346413, -34.799004, 0.3000002, 8.403587, -53.049004, 0.3000002, -8.346413, -53.049004, 0.3000002, 8.403587, 11.450996, 0.3000002, 8.153587, 11.450996, 0.3000002, 8.653587, 12.200996, 0.3000002, 8.903587, 22.950996, 0.3000002, 5.6535873, 22.950996, 0.3000002, -5.0964127, 23.700996, 0.3000002, 5.4035873, 23.700996, 0.3000002, -4.8464127, 22.950996, 0.3000002, 8.653587, 25.200996, 0.3000002, -7.3464127, 25.200996, 0.3000002, 9.403587, 52.700996, 0.3000002, 9.403587, 52.700996, 0.3000002, -7.3464127, -8.049004, 11.05, -4.5964127, -7.0490036, 11.05, 3.9035873, -5.0490036, 11.05, -3.8464127, -14.049004, 11.05, 2.1535873, -22.049004, 0.3000002, 4.9035873, -22.049004, 0.3000002, 9.903587, -17.299004, 0.3000002, 9.903587, -22.299004, 0.3000002, -5.3464127, -22.799004, 0.3000002, -5.3464127, -22.799004, 0.3000002, 4.6535873, -14.049004, 0.3000002, 3.6535873, -7.5490036, 0.3000002, 4.6535873, -7.2990036, 0.3000002, 3.9035873, -6.2990036, 0.3000002, 3.9035873, -6.0490036, 0.3000002, 4.4035873, -4.5490036, 0.3000002, -3.3464127, -11.799004, 0.3000002, -5.3464127, -6.5490036, 0.3000002, 6.4035873, 0.2009964, 0.3000002, 6.9035873, 0.2009964, 0.3000002, 6.1535873, 1.2009964, 0.3000002, 5.9035873, 1.9509964, 0.3000002, -1.5964127, 1.4509964, 0.3000002, 6.9035873, 10.450996, 0.3000002, 6.9035873, 1.4509964, 2.0500002, 5.9035873, 1.4509964, 2.0500002, 7.6535873, 10.450996, 2.0500002, 7.9035873, 12.200996, 2.0500002, 1.1535873, 3.7009964, 2.0500002, -1.3464127, -15.799004, 0.3000002, 9.653587, -10.049004, 0.3000002, 11.403587, -9.299004, 0.3000002, 11.403587, -14.799004, 17.05, 7.9035873, -15.549004, 17.05, 7.9035873, -16.049004, 17.05, 9.153587, -15.799004, 17.05, 10.153587, -1.2990036, 17.05, 13.903587, -7.7990036, 17.05, 9.653587, 0.4509964, 17.05, 7.4035873, -0.0490036, 17.05, 6.6535873, -6.5490036, 17.05, 5.1535873, -8.049004, 0.3000002, 11.903587, -2.5490036, 0.3000002, 13.403587, -1.5490036, 0.3000002, 13.403587, -0.2990036, 0.3000002, 13.903587, 7.7009964, 0.3000002, 16.153587, 8.450996, 0.3000002, 15.903587, 9.950996, 1.3000002, 16.903587, 10.700996, 2.0500002, 9.653587, 10.200996, 2.0500002, 9.403587, -0.2990036, 2.0500002, 14.153587, 8.669746, 2.0500002, 16.559837, 17.200996, 0.3000002, 16.903587, 22.950996, 0.3000002, 13.653587, 12.700996, 0.3000002, 9.653587, -53.049004, 0.3000002, 11.403587, -31.549004, 0.3000002, 11.403587, -34.049004, 0.3000002, 9.653587, -53.049004, 0.3000002, 9.653587, 10.450996, 0.8000002, 16.903587, 10.200996, 0.3000002, 17.903587, 10.950996, 0.3000002, 20.403587, -17.049004, 0.3000002, 10.903587, -22.049004, 0.3000002, 14.153587, -13.049004, 0.3000002, 19.153587, -12.299004, 0.3000002, 12.153587, 25.200996, 0.3000002, 10.653587, 25.200996, 0.3000002, 11.403587, 27.200996, 0.3000002, 11.403587, 27.950996, 0.3000002, 10.903587, 31.450996, 0.3000002, 10.653587, 31.450996, 0.3000002, 11.403587, 52.700996, 0.3000002, 11.403587, 52.700996, 0.3000002, 10.653587, -8.549004, 0.3000002, 21.903587, -8.299004, 0.3000002, 13.153587, -5.0490036, 0.3000002, 23.903587, -4.7990036, 0.3000002, 14.153587, -23.549004, 25.3, 14.403587, -23.049004, 25.3, 14.903587, -23.049004, 25.3, 14.153587, 0.2009964, 0.3000002, 26.903587, -23.049004, 25.3, 15.653587, -22.299004, 25.3, 15.403587, -0.7990036, 25.3, 27.653587, -0.7990036, 25.3, 28.653587, 0.7009964, 25.3, 28.403587, 0.7009964, 25.3, 27.903587)
+polygons = [PackedInt32Array(3, 2, 0), PackedInt32Array(0, 2, 1), PackedInt32Array(5, 4, 6), PackedInt32Array(6, 4, 8), PackedInt32Array(6, 8, 7), PackedInt32Array(12, 11, 9), PackedInt32Array(9, 11, 10), PackedInt32Array(16, 15, 13), PackedInt32Array(13, 15, 14), PackedInt32Array(12, 17, 11), PackedInt32Array(13, 18, 16), PackedInt32Array(16, 18, 9), PackedInt32Array(12, 9, 19), PackedInt32Array(19, 9, 18), PackedInt32Array(16, 21, 20), PackedInt32Array(16, 20, 15), PackedInt32Array(15, 20, 22), PackedInt32Array(23, 7, 24), PackedInt32Array(24, 7, 8), PackedInt32Array(5, 6, 25), PackedInt32Array(5, 25, 26), PackedInt32Array(26, 25, 28), PackedInt32Array(26, 28, 27), PackedInt32Array(29, 23, 30), PackedInt32Array(30, 23, 24), PackedInt32Array(32, 31, 33), PackedInt32Array(33, 31, 34), PackedInt32Array(34, 31, 30), PackedInt32Array(31, 29, 30), PackedInt32Array(37, 36, 35), PackedInt32Array(36, 39, 38), PackedInt32Array(41, 40, 42), PackedInt32Array(42, 40, 43), PackedInt32Array(43, 40, 46), PackedInt32Array(43, 46, 47), PackedInt32Array(47, 46, 45), PackedInt32Array(47, 45, 48), PackedInt32Array(48, 45, 44), PackedInt32Array(49, 55, 50), PackedInt32Array(50, 55, 51), PackedInt32Array(51, 55, 54), PackedInt32Array(51, 54, 53), PackedInt32Array(51, 53, 52), PackedInt32Array(57, 59, 44), PackedInt32Array(44, 59, 48), PackedInt32Array(48, 59, 58), PackedInt32Array(48, 58, 47), PackedInt32Array(47, 58, 56), PackedInt32Array(47, 56, 43), PackedInt32Array(52, 63, 57), PackedInt32Array(57, 63, 59), PackedInt32Array(59, 64, 58), PackedInt32Array(58, 64, 56), PackedInt32Array(56, 64, 60), PackedInt32Array(60, 62, 61), PackedInt32Array(62, 64, 63), PackedInt32Array(63, 64, 59), PackedInt32Array(64, 62, 60), PackedInt32Array(57, 51, 52), PackedInt32Array(67, 66, 65), PackedInt32Array(69, 68, 70), PackedInt32Array(70, 68, 65), PackedInt32Array(65, 68, 67), PackedInt32Array(73, 72, 71), PackedInt32Array(73, 71, 74), PackedInt32Array(74, 71, 75), PackedInt32Array(77, 76, 78), PackedInt32Array(78, 76, 79), PackedInt32Array(80, 75, 71), PackedInt32Array(80, 71, 79), PackedInt32Array(79, 71, 78), PackedInt32Array(84, 83, 81), PackedInt32Array(81, 83, 82), PackedInt32Array(85, 88, 86), PackedInt32Array(86, 88, 87), PackedInt32Array(87, 88, 89), PackedInt32Array(91, 90, 67), PackedInt32Array(67, 90, 66), PackedInt32Array(92, 66, 93), PackedInt32Array(93, 66, 90), PackedInt32Array(93, 90, 94), PackedInt32Array(97, 96, 95), PackedInt32Array(99, 98, 73), PackedInt32Array(73, 98, 72), PackedInt32Array(72, 98, 100), PackedInt32Array(95, 101, 97), PackedInt32Array(97, 101, 102), PackedInt32Array(102, 101, 104), PackedInt32Array(102, 104, 103), PackedInt32Array(106, 105, 101), PackedInt32Array(101, 105, 104), PackedInt32Array(105, 107, 104), PackedInt32Array(104, 107, 98), PackedInt32Array(98, 107, 100), PackedInt32Array(100, 107, 108), PackedInt32Array(107, 109, 108), PackedInt32Array(108, 109, 111), PackedInt32Array(108, 111, 110), PackedInt32Array(113, 112, 114), PackedInt32Array(114, 112, 115), PackedInt32Array(115, 112, 116), PackedInt32Array(116, 112, 32), PackedInt32Array(32, 33, 116), PackedInt32Array(117, 115, 118), PackedInt32Array(118, 115, 116), PackedInt32Array(115, 119, 114), PackedInt32Array(123, 122, 120), PackedInt32Array(120, 122, 121), PackedInt32Array(49, 50, 124), PackedInt32Array(124, 126, 125), PackedInt32Array(49, 124, 127), PackedInt32Array(127, 124, 125), PackedInt32Array(130, 129, 128), PackedInt32Array(27, 28, 131), PackedInt32Array(131, 28, 128), PackedInt32Array(128, 28, 130), PackedInt32Array(132, 131, 133), PackedInt32Array(133, 131, 128), PackedInt32Array(136, 135, 134), PackedInt32Array(139, 138, 137), PackedInt32Array(136, 134, 137), PackedInt32Array(137, 134, 139), PackedInt32Array(139, 134, 140), PackedInt32Array(143, 142, 138), PackedInt32Array(138, 142, 141), PackedInt32Array(143, 138, 144), PackedInt32Array(144, 138, 145), PackedInt32Array(145, 138, 139), PackedInt32Array(145, 92, 144), PackedInt32Array(144, 92, 146), PackedInt32Array(146, 92, 147), PackedInt32Array(147, 92, 93), PackedInt32Array(148, 152, 149), PackedInt32Array(149, 152, 150), PackedInt32Array(150, 152, 151), PackedInt32Array(154, 153, 155), PackedInt32Array(155, 153, 134), PackedInt32Array(155, 134, 135), PackedInt32Array(157, 156, 158), PackedInt32Array(158, 156, 159), PackedInt32Array(159, 156, 161), PackedInt32Array(159, 161, 160), PackedInt32Array(163, 162, 164), PackedInt32Array(164, 162, 161), PackedInt32Array(161, 162, 160), PackedInt32Array(166, 165, 167), PackedInt32Array(167, 165, 141), PackedInt32Array(167, 141, 142), PackedInt32Array(169, 168, 170), PackedInt32Array(170, 168, 146), PackedInt32Array(170, 146, 147), PackedInt32Array(172, 171, 173), PackedInt32Array(173, 171, 175), PackedInt32Array(173, 175, 149), PackedInt32Array(149, 175, 174), PackedInt32Array(149, 150, 173), PackedInt32Array(177, 176, 119), PackedInt32Array(119, 176, 178), PackedInt32Array(119, 178, 114), PackedInt32Array(182, 181, 179), PackedInt32Array(179, 181, 180), PackedInt32Array(183, 185, 184), PackedInt32Array(172, 178, 183), PackedInt32Array(183, 178, 185), PackedInt32Array(185, 178, 176), PackedInt32Array(183, 171, 172), PackedInt32Array(129, 130, 186), PackedInt32Array(129, 186, 187), PackedInt32Array(187, 186, 189), PackedInt32Array(187, 189, 188), PackedInt32Array(191, 190, 192), PackedInt32Array(192, 190, 193), PackedInt32Array(197, 196, 194), PackedInt32Array(194, 196, 195), PackedInt32Array(189, 199, 188), PackedInt32Array(188, 199, 198), PackedInt32Array(199, 201, 198), PackedInt32Array(198, 201, 200), PackedInt32Array(204, 203, 202), PackedInt32Array(185, 205, 184), PackedInt32Array(184, 205, 200), PackedInt32Array(184, 200, 201), PackedInt32Array(207, 206, 203), PackedInt32Array(211, 210, 208), PackedInt32Array(208, 210, 209)]
 geometry_parsed_geometry_type = 0
 geometry_source_geometry_mode = 1
 geometry_source_group_name = &"geometry"
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_xhsqb"]
 size = Vector2(78, 62)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_cp2kk"]
-size = Vector3(7, 7, 9)
 
 [node name="bossFight" type="Node3D" unique_id=51402455]
 script = ExtResource("1_xhsqb")
@@ -131,6 +128,7 @@ transform = Transform3D(-0.8433914, -0.5329445, 0.06827178, 0, 0.12706463, 0.991
 shadow_enabled = true
 
 [node name="BOSS" parent="." unique_id=1294152977 groups=["geometry"] instance=ExtResource("1_2vlkk")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, 0)
 
 [node name="doors" type="Node" parent="." unique_id=1896541699]
 
@@ -221,50 +219,44 @@ playerDetected = true
 [node name="spawnerNode" type="Node" parent="." unique_id=256363938]
 
 [node name="spawner" type="Node3D" parent="spawnerNode" unique_id=612884450]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 2, 0)
 
 [node name="spawner2" type="Node3D" parent="spawnerNode" unique_id=1741196588]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34, 0, 5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34, 2, 5)
 
 [node name="spawner3" type="Node3D" parent="spawnerNode" unique_id=2073932936]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39, 0, -5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39, 2, -5)
 
 [node name="spawner4" type="Node3D" parent="spawnerNode" unique_id=534335804]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39, 0, 1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39, 2, 1)
 
 [node name="spawner5" type="Node3D" parent="spawnerNode" unique_id=742758405]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45, 0, 3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45, 2, 3)
 
 [node name="spawner6" type="Node3D" parent="spawnerNode" unique_id=774546616]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45, 0, -4)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45, 2, -4)
 
 [node name="spawner7" type="Node3D" parent="spawnerNode" unique_id=1125697336]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -46, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -46, 2, 0)
 
 [node name="spawner8" type="Node3D" parent="spawnerNode" unique_id=1395229943]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44, 0, 5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44, 2, 5)
 
 [node name="spawner9" type="Node3D" parent="spawnerNode" unique_id=141854504]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -39, 0, -5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -39, 2, -5)
 
 [node name="spawner10" type="Node3D" parent="spawnerNode" unique_id=630761766]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -39, 0, 1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -39, 2, 1)
 
 [node name="spawner11" type="Node3D" parent="spawnerNode" unique_id=652527657]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33, 0, 3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33, 2, 3)
 
 [node name="spawner12" type="Node3D" parent="spawnerNode" unique_id=1133339306]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33, 0, -4)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33, 2, -4)
 
 [node name="checkActiveEnemies" type="Timer" parent="." unique_id=1133478532]
 wait_time = 4.0
 autostart = true
-
-[node name="detectPlayer" type="Area3D" parent="." unique_id=1142707555]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 4, 0)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="detectPlayer" unique_id=287413859]
-shape = SubResource("BoxShape3D_cp2kk")
 
 [node name="weaponPickup" parent="." unique_id=1963500979 instance=ExtResource("6_tswhc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 1.3, 2.8)
@@ -278,6 +270,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 1.3, -3.2)
 whichWeapon = 2
 
 [node name="ram altman" parent="." unique_id=2018575660 instance=ExtResource("7_cp2kk")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 34, 0)
 
 [connection signal="timeout" from="checkActiveEnemies" to="." method="_on_check_active_enemies_timeout"]
