@@ -106,7 +106,7 @@ func _input(_event: InputEvent) -> void:
 			mesh.changeAnimation(mesh.state.IDLE)
 
 
-func _process(_delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	if currentWeapon == weapon.ASSULT_RIFLE or currentWeapon == weapon.SMG:
 		if Input.is_action_pressed("fire") and timer.is_stopped() and reloadTimer.is_stopped():
 			audioPlayer.stream = rifleSFX

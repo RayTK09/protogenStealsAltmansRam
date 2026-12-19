@@ -1,4 +1,5 @@
 extends CharacterBody3D
+class_name enemyGrounded
 
 const SPEED := 2.0
 const ACCEL := 3.0
@@ -35,7 +36,7 @@ enum type {
 
 
 func _ready() -> void:
-	var getParentNode = get_parent()
+	var getParentNode = get_parent().get_parent()
 	player = getParentNode.get_node("player")
 	disToPlayer.global_rotation.y = 0
 	nav.target_desired_distance = allowedDisToPlayer
