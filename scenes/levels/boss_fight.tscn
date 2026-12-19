@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://bcq3pxpk66pmp"]
+
+[ext_resource type="PackedScene" uid="uid://745e8do1dbw3" path="res://scenes/levels/boss.tscn" id="1_2vlkk"]
+[ext_resource type="Texture2D" uid="uid://hku3vswu18wv" path="res://assets/textures/wall/prototype_512x512_cyan.png" id="2_dw0xy"]
+[ext_resource type="PackedScene" uid="uid://dvvg307gmlhc6" path="res://scenes/playerStuff/player.tscn" id="3_xhsqb"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_tswhc"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_cp2kk"]
+sky_material = SubResource("ProceduralSkyMaterial_tswhc")
+
+[sub_resource type="Environment" id="Environment_kfod8"]
+background_mode = 2
+sky = SubResource("Sky_cp2kk")
+glow_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bavu1"]
+albedo_texture = ExtResource("2_dw0xy")
+
+[sub_resource type="BoxMesh" id="BoxMesh_32r5c"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_78gr8"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lu7xo"]
+albedo_texture = ExtResource("2_dw0xy")
+
+[node name="bossFight" type="Node3D" unique_id=51402455]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=891275477]
+environment = SubResource("Environment_kfod8")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=983761943]
+transform = Transform3D(-0.8433914, -0.5329445, 0.06827178, 0, 0.12706463, 0.9918944, -0.53729963, 0.83655524, -0.10716522, 0, 0, 0)
+shadow_enabled = true
+
+[node name="BOSS" parent="." unique_id=1294152977 instance=ExtResource("1_2vlkk")]
+
+[node name="doors" type="Node" parent="." unique_id=1896541699]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="doors" unique_id=1133940856]
+transform = Transform3D(1, 0, 0, 0, 11.618008, 0, 0, 0, 13.400001, -24.6, 5.2, 0)
+material_override = SubResource("StandardMaterial3D_bavu1")
+mesh = SubResource("BoxMesh_32r5c")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="doors/MeshInstance3D" unique_id=236243428]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="doors/MeshInstance3D/StaticBody3D" unique_id=1546412201]
+shape = SubResource("BoxShape3D_78gr8")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="doors" unique_id=1854108104]
+transform = Transform3D(-1, 0, -1.1714652e-06, 0, 11.618008, 0, 8.742278e-08, 0, -13.400001, 23.6, 5.2, 0)
+material_override = SubResource("StandardMaterial3D_lu7xo")
+mesh = SubResource("BoxMesh_32r5c")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="doors/MeshInstance3D2" unique_id=599966283]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="doors/MeshInstance3D2/StaticBody3D" unique_id=1031160435]
+shape = SubResource("BoxShape3D_78gr8")
+
+[node name="player" parent="." unique_id=1397619536 instance=ExtResource("3_xhsqb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)

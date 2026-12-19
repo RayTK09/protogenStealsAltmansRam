@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://dquyv0ua7mkv0"
-path="res://.godot/imported/bullet.gltf-c6647566f5f75562517523d6c6b4ff0e.scn"
+uid="uid://t358fknnl1ko"
+path="res://.godot/imported/arms.glb-be4ecd9ca7a3415f444a242198b398ab.scn"
 
 [deps]
 
-source_file="res://assets/models/bullet.gltf"
-dest_files=["res://.godot/imported/bullet.gltf-c6647566f5f75562517523d6c6b4ff0e.scn"]
+source_file="res://assets/models/arms/arms.glb"
+dest_files=["res://.godot/imported/arms.glb-be4ecd9ca7a3415f444a242198b398ab.scn"]
 
 [params]
 
@@ -40,7 +40,30 @@ import_script/path=""
 materials/extract=0
 materials/extract_format=0
 materials/extract_path=""
-_subresources={}
+_subresources={
+"materials": {
+"Material": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/Material.tres",
+"use_external/path": "uid://baqwdrv2s0vre"
+},
+"Material.001": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/Material.001.tres",
+"use_external/path": "uid://dxe5gxhmbpss0"
+},
+"Material.002": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/Material.002.tres",
+"use_external/path": "uid://cey26mt4yoo23"
+},
+"Material.004": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/Material.004.tres",
+"use_external/path": "uid://cc888kncstviq"
+}
+}
+}
 gltf/naming_version=2
 gltf/embedded_image_handling=1
 gltf/texture_map_mode=1

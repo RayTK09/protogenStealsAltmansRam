@@ -1,3 +1,4 @@
+@tool
 extends Area3D
 
 @onready var mesh := $MeshInstance3D
@@ -13,6 +14,8 @@ extends Area3D
 func _ready() -> void:
 	mesh.mesh.size = exitSize
 	collision.shape.size = exitSize
+	light.omni_range = lightRange
+	light.light_energy = lightEnergy
 
 
 func _on_body_entered(_body: Node3D) -> void:

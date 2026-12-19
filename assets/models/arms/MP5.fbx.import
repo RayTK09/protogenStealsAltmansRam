@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://5uton07p2uxe"
-path="res://.godot/imported/MP5.fbx-de7cf829aeaa2fa771fd4447980e5c2c.scn"
+path="res://.godot/imported/MP5.fbx-eb7a27ff89d79eded4767668012e530c.scn"
 
 [deps]
 
-source_file="res://assets/models/MP5.fbx"
-dest_files=["res://.godot/imported/MP5.fbx-de7cf829aeaa2fa771fd4447980e5c2c.scn"]
+source_file="res://assets/models/arms/MP5.fbx"
+dest_files=["res://.godot/imported/MP5.fbx-eb7a27ff89d79eded4767668012e530c.scn"]
 
 [params]
 

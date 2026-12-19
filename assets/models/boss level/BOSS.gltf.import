@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://t358fknnl1ko"
-path="res://.godot/imported/arms.glb-1e5d60360872616fb17f9d35eef24c31.scn"
+uid="uid://cj2u56q5ffkbf"
+path="res://.godot/imported/BOSS.gltf-1772f92ebfa655c6e3cf6ded67cf0d86.scn"
 
 [deps]
 
-source_file="res://assets/models/arms.glb"
-dest_files=["res://.godot/imported/arms.glb-1e5d60360872616fb17f9d35eef24c31.scn"]
+source_file="res://assets/models/boss level/BOSS.gltf"
+dest_files=["res://.godot/imported/BOSS.gltf-1772f92ebfa655c6e3cf6ded67cf0d86.scn"]
 
 [params]
 
@@ -41,26 +41,34 @@ materials/extract=0
 materials/extract_format=0
 materials/extract_path=""
 _subresources={
-"materials": {
-"Material": {
-"use_external/enabled": true,
-"use_external/fallback_path": "res://assets/materials/Material.tres",
-"use_external/path": "uid://baqwdrv2s0vre"
+"nodes": {
+"PATH:Circle": {
+"generate/navmesh": 1,
+"generate/physics": true
 },
-"Material.001": {
-"use_external/enabled": true,
-"use_external/fallback_path": "res://assets/materials/Material.001.tres",
-"use_external/path": "uid://dxe5gxhmbpss0"
+"PATH:Cube_001": {
+"generate/navmesh": 1,
+"generate/physics": true
 },
-"Material.002": {
-"use_external/enabled": true,
-"use_external/fallback_path": "res://assets/materials/Material.002.tres",
-"use_external/path": "uid://cey26mt4yoo23"
+"PATH:Cube_002": {
+"generate/navmesh": 1,
+"generate/physics": true
 },
-"Material.004": {
-"use_external/enabled": true,
-"use_external/fallback_path": "res://assets/materials/Material.004.tres",
-"use_external/path": "uid://cc888kncstviq"
+"PATH:Cube_003": {
+"generate/navmesh": 1,
+"generate/physics": true
+},
+"PATH:Cube_004": {
+"generate/navmesh": 1,
+"generate/physics": true
+},
+"PATH:Cube_005": {
+"generate/navmesh": 1,
+"generate/physics": true
+},
+"PATH:Cube_006": {
+"generate/navmesh": 1,
+"generate/physics": true
 }
 }
 }

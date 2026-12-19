@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://nwf3gw3x7a60"]
 
 [ext_resource type="Script" uid="uid://cs35uq4pdq213" path="res://script/weaponPickup.gd" id="1_f7ns1"]
-[ext_resource type="PackedScene" uid="uid://g71hg6cmrelb" path="res://assets/models/M4A1.fbx" id="2_xs2mw"]
-[ext_resource type="PackedScene" uid="uid://5uton07p2uxe" path="res://assets/models/MP5.fbx" id="3_ifxeg"]
-[ext_resource type="PackedScene" uid="uid://b5orwv1seqpji" path="res://assets/models/shotgun.gltf" id="4_bxe6u"]
-[ext_resource type="PackedScene" uid="uid://dvixet0hh23e5" path="res://assets/models/rpg7.gltf" id="5_3ilij"]
-[ext_resource type="PackedScene" uid="uid://bhwbeple56wan" path="res://assets/models/rocket.gltf" id="6_7ru6n"]
+[ext_resource type="PackedScene" uid="uid://g71hg6cmrelb" path="res://assets/models/arms/M4A1.fbx" id="2_xs2mw"]
+[ext_resource type="PackedScene" uid="uid://5uton07p2uxe" path="res://assets/models/arms/MP5.fbx" id="3_ifxeg"]
+[ext_resource type="PackedScene" uid="uid://b5orwv1seqpji" path="res://assets/models/arms/shotgun.gltf" id="4_bxe6u"]
+[ext_resource type="PackedScene" uid="uid://dvixet0hh23e5" path="res://assets/models/arms/rpg7.gltf" id="5_3ilij"]
+[ext_resource type="PackedScene" uid="uid://bhwbeple56wan" path="res://assets/models/arms/rocket.gltf" id="6_7ru6n"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_2qw5g"]
 size = Vector3(1, 0.4, 0.90000004)

@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dvixet0hh23e5"
-path="res://.godot/imported/rpg7.gltf-546af972f77f8e06c03d6939259ba6ee.scn"
+path="res://.godot/imported/rpg7.gltf-344c7c5c56d8315b1cb865b192beae42.scn"
 
 [deps]
 
-source_file="res://assets/models/rpg7.gltf"
-dest_files=["res://.godot/imported/rpg7.gltf-546af972f77f8e06c03d6939259ba6ee.scn"]
+source_file="res://assets/models/arms/rpg7.gltf"
+dest_files=["res://.godot/imported/rpg7.gltf-344c7c5c56d8315b1cb865b192beae42.scn"]
 
 [params]
 

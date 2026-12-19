@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bhwbeple56wan"
-path="res://.godot/imported/rocket.gltf-f7934c8e44bc16a5ec79f25866dde2fc.scn"
+path="res://.godot/imported/rocket.gltf-880d9ec473d01570a684d9cb275fd5c7.scn"
 
 [deps]
 
-source_file="res://assets/models/rocket.gltf"
-dest_files=["res://.godot/imported/rocket.gltf-f7934c8e44bc16a5ec79f25866dde2fc.scn"]
+source_file="res://assets/models/arms/rocket.gltf"
+dest_files=["res://.godot/imported/rocket.gltf-880d9ec473d01570a684d9cb275fd5c7.scn"]
 
 [params]
 

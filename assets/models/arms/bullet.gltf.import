@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://g71hg6cmrelb"
-path="res://.godot/imported/M4A1.fbx-76a3d4a510e643b67eeea4ab69fd3e74.scn"
+uid="uid://dquyv0ua7mkv0"
+path="res://.godot/imported/bullet.gltf-5443f79974a5abaca6ca419b0429d12f.scn"
 
 [deps]
 
-source_file="res://assets/models/M4A1.fbx"
-dest_files=["res://.godot/imported/M4A1.fbx-76a3d4a510e643b67eeea4ab69fd3e74.scn"]
+source_file="res://assets/models/arms/bullet.gltf"
+dest_files=["res://.godot/imported/bullet.gltf-5443f79974a5abaca6ca419b0429d12f.scn"]
 
 [params]
 
@@ -33,23 +33,14 @@ meshes/force_disable_compression=false
 skins/use_named_skins=true
 animation/import=true
 animation/fps=30
-animation/trimming=true
+animation/trimming=false
 animation/remove_immutable_tracks=true
 animation/import_rest_as_RESET=false
 import_script/path=""
 materials/extract=0
 materials/extract_format=0
 materials/extract_path=""
-_subresources={
-"materials": {
-"Mat_Dark": {
-"use_external/enabled": true,
-"use_external/fallback_path": "res://assets/materials/Mat_Dark.tres",
-"use_external/path": "uid://bolwb7ukpvu3w"
-}
-}
-}
-fbx/importer=0
-fbx/allow_geometry_helper_nodes=false
-fbx/embedded_image_handling=1
-fbx/naming_version=2
+_subresources={}
+gltf/naming_version=2
+gltf/embedded_image_handling=1
+gltf/texture_map_mode=1

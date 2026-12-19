@@ -2,20 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bea7g1jei7dn5"
-path.s3tc="res://.godot/imported/arms_Untitled.png-14898c9c9106b1da8350a92fa91b9974.s3tc.ctex"
+uid="uid://b2t2wvh7xwqsc"
+path.s3tc="res://.godot/imported/arms_Untitled_1.png-4479c76cbaa2f66912e441d216d665d2.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "5b185b0bbde0d7459f50c8cebda1d3de"
+"md5": "9d2fbb4e8c7b9cd4df1ff7e41fb4fc81"
 }
 
 [deps]
 
-source_file="res://assets/models/arms_Untitled.png"
-dest_files=["res://.godot/imported/arms_Untitled.png-14898c9c9106b1da8350a92fa91b9974.s3tc.ctex"]
+source_file="res://assets/models/arms/arms_Untitled_1.png"
+dest_files=["res://.godot/imported/arms_Untitled_1.png-4479c76cbaa2f66912e441d216d665d2.s3tc.ctex"]
 
 [params]
 
