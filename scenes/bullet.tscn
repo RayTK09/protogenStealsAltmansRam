@@ -68,7 +68,7 @@ visible = false
 visible = false
 
 [node name="RAM" parent="meshRotation" unique_id=8287031 instance=ExtResource("4_eoqba")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 0)
+transform = Transform3D(-1.3113416e-07, 0, -3, 0, 3, 0, 3, 0, -1.3113416e-07, 0, 0, 0)
 visible = false
 type = 1
 

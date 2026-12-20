@@ -9,6 +9,7 @@ extends Node3D
 @onready var enemy := load("res://scenes/enemyStuff/enemy_test.tscn")
 
 @export var allowedEnemies : int = 12
+@export var disableEnemies := false
 
 var doorOneOpen := false
 var doorTwoOpen := false
@@ -19,6 +20,9 @@ var spawnWave := false
 
 func _ready() -> void:
 	activeEnemies = getEnemies.get_children().size()
+	if disableEnemies:
+		getEnemies.queue_free()
+		$checkActiveEnemies.stop()
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

@@ -23,7 +23,8 @@ var isPlayerShooting := false
 
 enum type {
 	BULLET,
-	EXPLOSIVE
+	EXPLOSIVE,
+	RAM
 }
 
 
@@ -31,24 +32,52 @@ enum type {
 func _physics_process(delta: float) -> void:
 	if bulletType == type.BULLET:
 		bulletOn.disabled = false
-		bulletMesh.visible = true
+		bulletMesh.show()
+	elif bulletType == type.RAM:
+		rocketOn.disabled = false
+		ramMesh.show()
 	else:
 		rocketOn.disabled = false
-		rocketMesh.visible = true
+		rocketMesh.show()
 	
 	if !isPlayerShooting:
-		linear_velocity = direction * speed
-		var colliding = get_colliding_bodies()
-		if colliding != []:
-			if colliding[0].get("name") == "player":
-				player.changeHealth(damage, false, false)
+		match bulletType:
+			type.BULLET:
+				linear_velocity = direction * speed
+				var colliding = get_colliding_bodies()
+				if colliding != []:
+					if colliding[0].get("name") == "player":
+						player.changeHealth(damage, false, false)
+						dodgeArea.monitoring = false
+						queue_free()
+					else:
+						queue_free()
+						if position.x > 500 or position.x < -500 or position.y > 500 or position.z > 500 or position.z < -500:
+							queue_free()
+							print("too far, deleting.")
+			type.RAM:
+				linear_velocity = Vector3(0, -speed, 0)
 				dodgeArea.monitoring = false
-				queue_free()
-			else:
-				queue_free()
-				if position.x > 500 or position.x < -500 or position.y > 500 or position.z > 500 or position.z < -500:
+				
+				var colliding = get_colliding_bodies()
+				if colliding != []:
+					explosionRadius.monitoring = true
+					linear_velocity = Vector3(0, 0, 0)
+					
+					for i in explosionRadius.get_overlapping_bodies().size():
+						var bodies : Array = explosionRadius.get_overlapping_bodies()
+						if bodies[i].get("name") == "player":
+							var diff = global_position - bodies[i].global_position
+							bodies[i].velocity = diff.normalized() * delta * -1000
+							bodies[i].changeHealth(damage, false, false)
+					await get_tree().physics_frame
 					queue_free()
-					print("too far, deleting.")
+					var effect = explosion.instantiate()
+					get_parent().add_child(effect)
+					effect.global_position = global_position
+					effect.emitting = true
+		
+		
 	else:
 		linear_velocity = direction * speed
 		dodgeArea.monitoring = false

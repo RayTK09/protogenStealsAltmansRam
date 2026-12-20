@@ -123,6 +123,7 @@ size = Vector2(78, 62)
 [node name="bossFight" type="Node3D" unique_id=51402455]
 script = ExtResource("1_xhsqb")
 allowedEnemies = 8
+disableEnemies = true
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=891275477]
 environment = SubResource("Environment_kfod8")
@@ -275,6 +276,7 @@ whichWeapon = 2
 
 [node name="ram altman" parent="." unique_id=2018575660 instance=ExtResource("7_cp2kk")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 17, 0)
+currentAttack = 2
 
 [node name="altmanPoints" type="Node" parent="." unique_id=1562066832]
 
