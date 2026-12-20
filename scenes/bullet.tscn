@@ -57,14 +57,16 @@ lifetime = 0.02
 width = 0.05
 color = Color(1, 1, 0, 1)
 
-[node name="bulletMesh" parent="." unique_id=1112402188 instance=ExtResource("2_l5glv")]
+[node name="meshRotation" type="Node3D" parent="." unique_id=1679339313]
+
+[node name="bulletMesh" parent="meshRotation" unique_id=1112402188 instance=ExtResource("2_l5glv")]
 transform = Transform3D(1.4, 0, 0, 0, 1.4, 0, 0, 0, 1.4, 0, 0, -0.10623018)
 visible = false
 
-[node name="rocketMesh" parent="." unique_id=1030452273 instance=ExtResource("3_eoqba")]
+[node name="rocketMesh" parent="meshRotation" unique_id=1030452273 instance=ExtResource("3_eoqba")]
 visible = false
 
-[node name="RAM" parent="." unique_id=8287031 instance=ExtResource("4_eoqba")]
+[node name="RAM" parent="meshRotation" unique_id=8287031 instance=ExtResource("4_eoqba")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 0)
 visible = false
 type = 1

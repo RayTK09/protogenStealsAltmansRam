@@ -109,4 +109,4 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 5.7,
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2362385, 1.1500002, -6.3073435)
 
 [node name="ram altman" parent="." unique_id=2018575660 instance=ExtResource("6_koekj")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 2, 0)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -13, 2, 0)

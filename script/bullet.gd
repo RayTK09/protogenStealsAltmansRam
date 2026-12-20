@@ -6,8 +6,10 @@ class_name bullets
 @onready var dodgeArea := $dodgeArea
 @onready var bulletOn := $bullet
 @onready var rocketOn := $rocket
-@onready var bulletMesh := $bulletMesh
-@onready var rocketMesh := $rocketMesh
+@onready var meshRotation := $meshRotation
+@onready var bulletMesh := $meshRotation/bulletMesh
+@onready var rocketMesh := $meshRotation/rocketMesh
+@onready var ramMesh := $meshRotation/RAM
 #sfx
 @onready var explosion := load("res://scenes/effects/vfx_ground_explosion_01.tscn")
 
@@ -36,9 +38,9 @@ func _physics_process(delta: float) -> void:
 		rocketMesh.visible = true
 	
 	if !isPlayerShooting:
+		print(linear_velocity)
 		if !latch:
 			linear_velocity = direction * speed
-			print(linear_velocity)
 			latch = true
 		var colliding = get_colliding_bodies()
 		if colliding != []:
@@ -87,7 +89,7 @@ func _physics_process(delta: float) -> void:
 
 func shootDirection(playerPosition : Vector3):
 	direction = global_position.direction_to(playerPosition)
-	look_at(playerPosition)
+	meshRotation.look_at(playerPosition)
 
 
 func _on_dodge_area_body_exited(body: Node3D) -> void:

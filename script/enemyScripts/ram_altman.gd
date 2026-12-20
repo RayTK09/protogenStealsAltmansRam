@@ -35,7 +35,8 @@ func changeHealth(damage : int):
 
 func bulletBarrage():
 	var newBullet : bullets = bullet.instantiate()
-	getBullets.add_child(newBullet)
+	get_parent().add_child(newBullet)
+	newBullet.position = global_position
 	newBullet.damage = playerDamage
 	newBullet.player = getPlayer
 	newBullet.shootDirection(getPlayer.position)
