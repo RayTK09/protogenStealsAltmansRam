@@ -19,7 +19,7 @@ script = ExtResource("1_fjp46")
 [node name="RayCast3D" type="RayCast3D" parent="." unique_id=702965883]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 0.5, 0)
 target_position = Vector3(0, 0, -500)
-collision_mask = 2
+collision_mask = 34
 debug_shape_custom_color = Color(1, 1, 1, 1)
 
 [node name="controller" type="Node3D" parent="RayCast3D" unique_id=504141129]

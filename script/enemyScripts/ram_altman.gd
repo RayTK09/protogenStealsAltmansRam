@@ -3,12 +3,16 @@ extends CharacterBody3D
 @onready var bullet := preload("res://scenes/bullet.tscn")
 @onready var getBullets := $activeBullets
 @onready var shootTimer := $Timer
+@onready var healthBar := $healthBar/red
+@onready var canSeePlayer := $RayCast3D
+@onready var movePoints := get_parent().get_node("altmanPoints")
 
-@export var bossHealth : int = 1000
+@export var bossHealth : int = 5000
 
+var currentHealth : int
 var getPlayer
 var currentAttack
-var playerDamage = -5
+var playerDamage = -10
 
 enum attacks {
 	
@@ -17,6 +21,7 @@ enum attacks {
 
 func _ready() -> void:
 	getPlayer = get_parent().get_node("player")
+	currentHealth = bossHealth
 
 
 func _process(_delta: float) -> void:
@@ -26,22 +31,38 @@ func _process(_delta: float) -> void:
 	if shootTimer.is_stopped():
 		shootTimer.start()
 	
-	move_and_slide()
+	canSeePlayer.target_position = getPlayer.global_position - position
+	
+	if canSeePlayer.get_collider() != getPlayer:
+		checkPlayerPointDistances()
+	
+	healthBar.scale.x = float(currentHealth) / bossHealth
 
 
 func changeHealth(damage : int):
-	bossHealth += damage
+	currentHealth += damage
 
 
 func bulletBarrage():
+	#no seriously. WTF. what was the issue?????
 	var newBullet : bullets = bullet.instantiate()
 	get_parent().add_child(newBullet)
 	newBullet.position = global_position
 	newBullet.damage = playerDamage
 	newBullet.player = getPlayer
-	newBullet.shootDirection(getPlayer.position)
-	#print(newBullet.linear_velocity)
+	newBullet.shootDirection(getPlayer.position + Vector3(randf(), randf(), randf()))
+
+
+func checkPlayerPointDistances():
+	var points : Array = movePoints.get_children()
+	for i in points.size():
+		if points[i].playerDistance < 25:
+			position = points[i].global_position
 
 
 func _on_timer_timeout() -> void:
+	bulletBarrage()
+	bulletBarrage()
+	bulletBarrage()
+	bulletBarrage()
 	bulletBarrage()

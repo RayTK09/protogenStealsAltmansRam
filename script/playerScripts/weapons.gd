@@ -43,6 +43,7 @@ const RPG_RELOAD_TIME := 5.0
 @export var reloadTime := 2.0
 @export var shotgunSpread := 36
 @export var timeToShoot := 0.2
+@export var disableFire := false
 
 var currentPistolAmmo := PISTOL_AMMO
 var currentRifleAmmo := RIFLE_AMMO
@@ -61,7 +62,7 @@ enum weapon {
 
 func _input(_event: InputEvent) -> void:
 	if currentWeapon != weapon.ASSULT_RIFLE or currentWeapon != weapon.SMG:
-		if Input.is_action_just_pressed("fire") and timer.is_stopped() and reloadTimer.is_stopped():
+		if Input.is_action_just_pressed("fire") and timer.is_stopped() and reloadTimer.is_stopped() and !disableFire:
 			ammo -= 1
 			if currentWeapon == weapon.SHOTGUN:
 				audioPlayer.pitch_scale = randf_range(0.90, 1.1)
@@ -97,7 +98,6 @@ func _input(_event: InputEvent) -> void:
 						#print(getPellets[i].rotation)
 				else:
 					weaponRange.get_collider().changeHealth(-damage)
-					print(weaponRange.get_collider().health)
 			
 			timer.start()
 			audioPlayer.play()
@@ -108,7 +108,7 @@ func _input(_event: InputEvent) -> void:
 
 func _physics_process(_delta: float) -> void:
 	if currentWeapon == weapon.ASSULT_RIFLE or currentWeapon == weapon.SMG:
-		if Input.is_action_pressed("fire") and timer.is_stopped() and reloadTimer.is_stopped():
+		if Input.is_action_pressed("fire") and timer.is_stopped() and reloadTimer.is_stopped() and !disableFire:
 			audioPlayer.stream = rifleSFX
 			audioPlayer.pitch_scale = randf_range(0.95, 1.05)
 			ammo -= 1
@@ -116,7 +116,6 @@ func _physics_process(_delta: float) -> void:
 				pass
 			else:
 				weaponRange.get_collider().changeHealth(-damage)
-				print(weaponRange.get_collider().health)
 			mesh.changeAnimation(mesh.state.FIRE)
 			timer.start()
 			%bulletTracer.show()

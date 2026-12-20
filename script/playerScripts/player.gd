@@ -178,6 +178,7 @@ func _physics_process(delta: float) -> void:
 			deathScreen.show()
 			weaponNode.hide()
 			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+			weaponNode.disableFire = true
 			
 		if is_on_floor() and audioPlayer.stream != walkSFX:
 			audioPlayer.stream = walkSFX
@@ -303,10 +304,10 @@ func changeHealth(damage : int, chargeShield : bool, healing : bool):
 func dodge():
 	
 	set_collision_layer_value(4, false)
-	await get_tree().create_timer(0.1).timeout
+	await get_tree().create_timer(0.5).timeout
 	set_collision_layer_value(4, true)
 	
-	Engine.time_scale = Engine.time_scale / 2 
+	Engine.time_scale = 0.5
 	await get_tree().create_timer(1).timeout
 	Engine.time_scale = 1
 

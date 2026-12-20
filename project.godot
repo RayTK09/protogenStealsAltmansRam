@@ -424,6 +424,7 @@ interact={
 3d_physics/layer_2="enemyDetection"
 3d_physics/layer_3="weaponPickup"
 3d_physics/layer_4="playerDetection"
+3d_physics/layer_6="RAM ALTMAN"
 
 [physics]
 

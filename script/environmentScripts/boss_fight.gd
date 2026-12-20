@@ -8,7 +8,7 @@ extends Node3D
 @onready var spawners := $spawnerNode.get_children()
 @onready var enemy := load("res://scenes/enemyStuff/enemy_test.tscn")
 
-@export var allowedEnemies : int = 6
+@export var allowedEnemies : int = 12
 
 var doorOneOpen := false
 var doorTwoOpen := false

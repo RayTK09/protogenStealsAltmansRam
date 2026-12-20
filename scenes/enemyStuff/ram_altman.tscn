@@ -1,16 +1,25 @@
 [gd_scene format=3 uid="uid://ddtpmm6quxevp"]
 
 [ext_resource type="Script" uid="uid://clpxb2mqteunl" path="res://script/enemyScripts/ram_altman.gd" id="1_u37de"]
+[ext_resource type="Texture2D" uid="uid://0ghbs7sr7ccy" path="res://assets/models/boss level/ramAltman.png" id="2_kpsy0"]
+[ext_resource type="Texture2D" uid="uid://dxaiydkawjexu" path="res://assets/textures/healthBar.png" id="2_oceah"]
+[ext_resource type="Texture2D" uid="uid://y2f70jlf0evh" path="res://assets/textures/healthBarEmpty.png" id="3_kpsy0"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_phqef"]
 size = Vector3(2, 2, 1)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kfod8"]
+albedo_texture = ExtResource("2_kpsy0")
+uv1_scale = Vector3(3.075, 2, 2.025)
+uv1_offset = Vector3(-0.01, 0, 0)
+
 [sub_resource type="BoxMesh" id="BoxMesh_2v4sb"]
+material = SubResource("StandardMaterial3D_kfod8")
 size = Vector3(2, 2, 1)
 
 [node name="ram altman" type="CharacterBody3D" unique_id=2018575660]
-collision_layer = 0
-collision_mask = 0
+collision_layer = 32
+collision_mask = 32
 motion_mode = 1
 script = ExtResource("1_u37de")
 
@@ -25,6 +34,23 @@ wait_time = 0.1
 one_shot = true
 autostart = true
 
-[node name="activeBullets" type="Node3D" parent="." unique_id=1107009858]
+[node name="healthBar" type="Node3D" parent="." unique_id=411993627]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 1.5, 0)
+
+[node name="red" type="Sprite3D" parent="healthBar" unique_id=1644391835]
+transform = Transform3D(1, 0, 0, 0, 0.41, 0, 0, 0, 0.41, 1.05, 0, 0)
+billboard = 1
+no_depth_test = true
+texture = ExtResource("2_oceah")
+
+[node name="empty" type="Sprite3D" parent="healthBar" unique_id=719787252]
+transform = Transform3D(1, 0, 0, 0, 0.41, 0, 0, 0, 0.41, 1.05, 0, 0)
+layers = 2
+billboard = 1
+alpha_cut = 1
+texture = ExtResource("3_kpsy0")
+
+[node name="RayCast3D" type="RayCast3D" parent="." unique_id=246581201]
+collision_mask = 9
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
