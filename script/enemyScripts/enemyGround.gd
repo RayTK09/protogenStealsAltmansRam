@@ -77,6 +77,8 @@ func _physics_process(delta: float) -> void:
 	
 	disToPlayer.target_position = player.global_position - global_position
 	
+		
+	
 	if playerDetected or health < 100:
 		currentState = enemyState.ATTACKING
 		playerDetected = true
@@ -103,6 +105,9 @@ func _physics_process(delta: float) -> void:
 				velocity.z = 0
 			#print(nav.get_next_path_position())
 			nav.target_position = player.position
+			if disToPlayer.get_collider() == player:
+				if shootTimer.is_stopped():
+					shootTimer.start()
 		
 	move_and_slide()
 	
@@ -114,8 +119,6 @@ func _physics_process(delta: float) -> void:
 			
 		queue_free()
 	
-	if playerDetected and shootTimer.is_stopped():
-		shootTimer.start()
 
 
 func _on_player_detect_body_entered(body: Node3D) -> void:

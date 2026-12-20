@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bmowm68iaxu15" path="res://script/bullet.gd" id="1_mkf8s"]
 [ext_resource type="PackedScene" uid="uid://dquyv0ua7mkv0" path="res://assets/models/arms/bullet.gltf" id="2_l5glv"]
 [ext_resource type="PackedScene" uid="uid://bhwbeple56wan" path="res://assets/models/arms/rocket.gltf" id="3_eoqba"]
+[ext_resource type="PackedScene" uid="uid://bi3crq1fjp36o" path="res://scenes/ram.tscn" id="4_eoqba"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_qncy5"]
 size = Vector3(0.1, 0.080236815, 0.15495361)
@@ -50,6 +51,12 @@ collision_mask = 8
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.450581e-09, 2.9802322e-08, -0.5931257)
 shape = SubResource("BoxShape3D_mkf8s")
 
+[node name="Trail3D" type="Trail3D" parent="." unique_id=1367970616]
+custom_aabb = AABB(-0.05, -0.05, -0.05, 0.1, 0.1, 0.1)
+lifetime = 0.02
+width = 0.05
+color = Color(1, 1, 0, 1)
+
 [node name="bulletMesh" parent="." unique_id=1112402188 instance=ExtResource("2_l5glv")]
 transform = Transform3D(1.4, 0, 0, 0, 1.4, 0, 0, 0, 1.4, 0, 0, -0.10623018)
 visible = false
@@ -57,10 +64,9 @@ visible = false
 [node name="rocketMesh" parent="." unique_id=1030452273 instance=ExtResource("3_eoqba")]
 visible = false
 
-[node name="Trail3D" type="Trail3D" parent="." unique_id=1367970616]
-custom_aabb = AABB(-0.1, -0.1, -0.1, 0.2, 0.2, 0.2)
-lifetime = 0.02
-width = 0.05
-color = Color(1, 1, 0, 1)
+[node name="RAM" parent="." unique_id=8287031 instance=ExtResource("4_eoqba")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 0)
+visible = false
+type = 1
 
 [connection signal="body_exited" from="dodgeArea" to="." method="_on_dodge_area_body_exited"]

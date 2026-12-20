@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://bi3crq1fjp36o"]
+
+[ext_resource type="PackedScene" uid="uid://dnseith5samnj" path="res://assets/models/ram/ram.gltf" id="1_e104g"]
+[ext_resource type="Script" uid="uid://bjso83yaaii2p" path="res://script/ram.gd" id="2_ae536"]
+
+[node name="RAM" unique_id=8287031 instance=ExtResource("1_e104g")]
+script = ExtResource("2_ae536")

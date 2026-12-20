@@ -179,10 +179,6 @@ func _physics_process(delta: float) -> void:
 			weaponNode.hide()
 			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 			
-		
-		var input_dir := Input.get_vector("left", "right", "forward", "backward")
-		var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
-		
 		if is_on_floor() and audioPlayer.stream != walkSFX:
 			audioPlayer.stream = walkSFX
 		
@@ -191,6 +187,10 @@ func _physics_process(delta: float) -> void:
 		
 		if !is_on_floor() and !wallrunning:
 			audioPlayer.stream = null
+		
+		var input_dir := Input.get_vector("left", "right", "forward", "backward")
+		var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
+		
 		
 		#dodge/dash
 		if Input.is_action_just_pressed("dodge") and $dodgeCooldown.is_stopped() and direction:
@@ -277,6 +277,8 @@ func changeHealth(damage : int, chargeShield : bool, healing : bool):
 		defense += damage
 	elif healing:
 		health += damage
+		if health > 100:
+			health = 100
 	else:
 		var getRemainder
 		hitAlpha = 0.5

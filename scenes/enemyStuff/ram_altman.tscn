@@ -17,3 +17,6 @@ shape = SubResource("BoxShape3D_phqef")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1494141289]
 mesh = SubResource("BoxMesh_2v4sb")
+
+[node name="Timer" type="Timer" parent="." unique_id=641104187]
+wait_time = 0.1

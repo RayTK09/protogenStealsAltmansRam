@@ -1,5 +1,7 @@
 extends CharacterBody3D
 
+@onready var bullet := load("res://scenes/bullet.tscn")
+
 @export var bossHealth : int = 1000
 
 var getPlayer
@@ -24,3 +26,7 @@ func _physics_process(_delta: float) -> void:
 
 func changeHealth(damage : int):
 	bossHealth += damage
+
+
+func bulletBarrage():
+	var newBullet : bullets = bullet.instantiate()
