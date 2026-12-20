@@ -18,6 +18,7 @@ class_name bullets
 var direction
 var player
 var isPlayerShooting := false
+var latch := false
 
 enum type {
 	BULLET,
@@ -35,7 +36,10 @@ func _physics_process(delta: float) -> void:
 		rocketMesh.visible = true
 	
 	if !isPlayerShooting:
-		linear_velocity = direction * speed
+		if !latch:
+			linear_velocity = direction * speed
+			print(linear_velocity)
+			latch = true
 		var colliding = get_colliding_bodies()
 		if colliding != []:
 			if colliding[0].get("name") == "player":

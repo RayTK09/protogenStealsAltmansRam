@@ -273,6 +273,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 7.3, -9.2)
 whichWeapon = 2
 
 [node name="ram altman" parent="." unique_id=2018575660 instance=ExtResource("7_cp2kk")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 24, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 13, 0)
 
 [connection signal="timeout" from="checkActiveEnemies" to="." method="_on_check_active_enemies_timeout"]

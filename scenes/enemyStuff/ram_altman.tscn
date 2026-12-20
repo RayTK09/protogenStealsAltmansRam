@@ -9,6 +9,8 @@ size = Vector3(2, 2, 1)
 size = Vector3(2, 2, 1)
 
 [node name="ram altman" type="CharacterBody3D" unique_id=2018575660]
+collision_layer = 0
+collision_mask = 0
 motion_mode = 1
 script = ExtResource("1_u37de")
 
@@ -19,4 +21,9 @@ shape = SubResource("BoxShape3D_phqef")
 mesh = SubResource("BoxMesh_2v4sb")
 
 [node name="Timer" type="Timer" parent="." unique_id=641104187]
-wait_time = 0.1
+one_shot = true
+autostart = true
+
+[node name="activeBullets" type="Node3D" parent="." unique_id=1107009858]
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
