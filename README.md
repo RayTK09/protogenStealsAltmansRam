@@ -19,7 +19,7 @@ E to interact with health stations<br>
 Dropped RAM give you health
 
 # Download link
-https://github.com/RayTK09/protogenStealsAltmansRam/releases/tag/v0.3
+https://github.com/RayTK09/protogenStealsAltmansRam/releases/tag/alpha
 
 # assets used
 metal texture from ambientcg - https://ambientcg.com/a/Metal009<br>
