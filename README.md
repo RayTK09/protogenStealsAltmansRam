@@ -37,11 +37,19 @@ gun sfx's: <br>
 - https://soundfxcenter.com/download-sound/rpg-7-v2-firing-sound-effect/<br>
 
 # Screenshots
-<img width="1920" height="1080" alt="20261213194108" src="https://github.com/user-attachments/assets/df899fc1-42d0-4cc1-8f5d-01d032485875" />
-<img width="1920" height="1080" alt="20261213194042" src="https://github.com/user-attachments/assets/a890005a-06b5-457d-a6fa-96a4b886b410" />
-<img width="1920" height="1080" alt="20261213194018" src="https://github.com/user-attachments/assets/1d80e54f-5e76-4337-9c4c-932f048d0ed2" />
-<img width="1920" height="1080" alt="20261213193953" src="https://github.com/user-attachments/assets/747b61f7-364d-4ed5-873d-93c370c00d9f" />
-<img width="1920" height="1080" alt="20261213193945" src="https://github.com/user-attachments/assets/b3ef6542-9520-479a-bad1-c32fe1ed12e8" />
+<img width="1920" height="1080" alt="20261220220253" src="https://github.com/user-attachments/assets/3b547c59-d3bd-41a8-9973-749ddbac9087" />
+<img width="1920" height="1080" alt="20261220220237" src="https://github.com/user-attachments/assets/824cac07-8298-4b44-bafe-cbd50e28c70a" />
+<img width="1920" height="1080" alt="20261220220230" src="https://github.com/user-attachments/assets/fdde19e3-0de9-4b7c-a7da-33afc4c79133" />
+<img width="1920" height="1078" alt="20261220220218" src="https://github.com/user-attachments/assets/4ed25a70-ba4d-408d-bde8-6631c86548af" />
+<img width="1920" height="1080" alt="20261220220209" src="https://github.com/user-attachments/assets/5f9ef0b6-b41c-4d0b-934f-c43b2c2e7f90" />
+<img width="1920" height="1080" alt="20261220220201" src="https://github.com/user-attachments/assets/678106cd-0f4c-49a5-8497-7d1c4139963a" />
+<img width="1920" height="1080" alt="20261220220153" src="https://github.com/user-attachments/assets/0539a853-aaa0-4725-8f4c-4bf1705c91c4" />
+<img width="1920" height="1080" alt="20261220220106" src="https://github.com/user-attachments/assets/6c0c91f1-d58d-4b44-bf5c-9073f27ece50" />
+<img width="1920" height="1080" alt="20261220220041" src="https://github.com/user-attachments/assets/58c9abf0-52ff-43aa-92f4-f06063347949" />
+<img width="1920" height="1080" alt="20261220220023" src="https://github.com/user-attachments/assets/0cfb2a1d-6b0d-4a8d-a0d7-9906f4c0256e" />
+<img width="1920" height="1080" alt="20261220220007" src="https://github.com/user-attachments/assets/0bd395a9-2bc0-44ab-b6e0-b984945e5913" />
+<img width="1920" height="1080" alt="20261220215939" src="https://github.com/user-attachments/assets/ca77a8ac-6f28-453d-b7d6-90b006f2d0dc" />
+
 
 
 
