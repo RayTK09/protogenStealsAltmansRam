@@ -51,7 +51,6 @@ texture = ExtResource("2_oceah")
 
 [node name="empty" type="Sprite3D" parent="healthBar" unique_id=719787252]
 transform = Transform3D(1, 0, 0, 0, 0.41, 0, 0, 0, 0.41, 1.05, 0, 0)
-layers = 2
 billboard = 1
 alpha_cut = 1
 texture = ExtResource("3_kpsy0")
@@ -63,7 +62,7 @@ collision_mask = 9
 one_shot = true
 
 [node name="attackCooldown" type="Timer" parent="." unique_id=2069604661]
-wait_time = 3.0
+wait_time = 5.0
 one_shot = true
 autostart = true
 

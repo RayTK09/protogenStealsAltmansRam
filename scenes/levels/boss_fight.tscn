@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://nwf3gw3x7a60" path="res://scenes/playerStuff/weaponPickup.tscn" id="6_tswhc"]
 [ext_resource type="PackedScene" uid="uid://ddtpmm6quxevp" path="res://scenes/enemyStuff/ram_altman.tscn" id="7_cp2kk"]
 [ext_resource type="Script" uid="uid://d2h4ivn1f3cnh" path="res://script/enemyScripts/altman_points.gd" id="8_kfod8"]
+[ext_resource type="PackedScene" uid="uid://bnjrcnrhfqgjt" path="res://scenes/environmentStuff/health_station.tscn" id="9_bavu1"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_tswhc"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -319,5 +320,12 @@ playerPosition = NodePath("../../player")
 
 [node name="RayCast3D" type="RayCast3D" parent="altmanPoints/right" unique_id=1109228598]
 collision_mask = 8
+
+[node name="health station" parent="." unique_id=984655715 instance=ExtResource("9_bavu1")]
+transform = Transform3D(-0.25881904, 0, -0.9659258, 0, 1, 0, 0.9659258, 0, -0.25881904, 8, 1, -4)
+
+[node name="health station2" parent="." unique_id=866764441 instance=ExtResource("9_bavu1")]
+transform = Transform3D(-0.86602545, 0, 0.50000006, 0, 1, 0, -0.50000006, 0, -0.86602545, 8.635442, 1, -22)
+health = 200
 
 [connection signal="timeout" from="checkActiveEnemies" to="." method="_on_check_active_enemies_timeout"]

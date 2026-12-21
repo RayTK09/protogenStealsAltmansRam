@@ -10,10 +10,12 @@ const RAMDMG : int = -80
 @onready var movePoints := get_parent().get_node("altmanPoints")
 @onready var attackTimer := $changeAttack
 @onready var attackCooldown := $attackCooldown
+@onready var lightColour := $MeshInstance3D/OmniLight3D
+@onready var explosion := load("res://scenes/effects/vfx_ground_explosion_01.tscn")
 
 
 @export var currentAttack := attacks.IDLE
-@export var bossHealth : int = 5000
+@export var bossHealth : int = 3000
 
 var currentHealth : int
 var getPlayer
@@ -44,9 +46,11 @@ func _process(_delta: float) -> void:
 	
 	if currentAttack == attacks.IDLE:
 		newPosition = movePoints.get_child(0).global_position
+		lightColour.light_color = Color(1.0, 1.0, 1.0, 1.0)
 	else:
 		if currentAttack == attacks.EXPLODE:
 			newPosition = movePoints.get_child(0).global_position
+			lightColour.light_color = Color(1.0, 0.0, 0.0, 1.0)
 		if shootTimer.is_stopped():
 			shootTimer.start()
 	
@@ -58,6 +62,12 @@ func _process(_delta: float) -> void:
 		checkPlayerPointDistances()
 	
 	healthBar.scale.x = float(currentHealth) / bossHealth
+	
+	if currentHealth <= 0:
+		var explode = explosion.instantiate()
+		get_parent().add_child(explode)
+		explode.position = global_position
+		queue_free()
 
 
 func changeHealth(damage : int):
@@ -93,6 +103,7 @@ func checkPlayerPointDistances():
 func _on_timer_timeout() -> void:
 	match currentAttack:
 		attacks.BULLETS:
+			lightColour.light_color = Color(1.0, 1.0, 0.0, 1.0)
 			playerDamage = BULLETDMG
 			bulletBarrage()
 			bulletBarrage()

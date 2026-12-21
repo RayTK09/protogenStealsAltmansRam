@@ -24,7 +24,7 @@ const RPG_RELOAD_TIME := 5.0
 @onready var global : globals = get_node("/root/Gobals")
 @onready var weaponRange := $RayCast3D
 @onready var timer := $Timer
-@onready var reloadTimer := $reloadTimer
+@onready var reloadTimer : Timer = $reloadTimer
 @onready var scrollTimeout := $scrollTimer
 @onready var mesh : arms = $arms
 @onready var shotgunPellets := $shotgunPellets
@@ -39,7 +39,7 @@ const RPG_RELOAD_TIME := 5.0
 @export var weaponName := "Pistol"
 @export var currentWeapon := weapon.PISTOL
 @export var ammo := 17
-@export var damage := 5
+@export var damage := PISTOL_DMG
 @export var reloadTime := 2.0
 @export var shotgunSpread := 36
 @export var timeToShoot := 0.2
@@ -137,12 +137,14 @@ func _physics_process(_delta: float) -> void:
 		reloadTimer.start()
 		
 	
-	if reloadTimer.time_left != 0:
+	if !reloadTimer.is_stopped():
 		mesh.reload(reloadTime)
 	
 
 
 func changeWeapon(changeToWeapon : int, usingNumbers : bool):
+	reloadTimer.stop()
+	mesh.reset(currentWeapon)
 	#save current ammo
 	match currentWeapon:
 		weapon.PISTOL:

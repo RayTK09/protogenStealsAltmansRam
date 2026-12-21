@@ -345,20 +345,6 @@ light_energy = 16.0
 area_range = 6.042
 area_size = Vector2(16, 1)
 
-[node name="enemyTest" parent="." unique_id=146386525 instance=ExtResource("14_0hilk")]
-transform = Transform3D(1, 0, 5.7620454e-08, 0, 1, 0, -5.7620454e-08, 0, 1, 15.928779, 1, 9.713747)
-
-[node name="enemyTest2" parent="." unique_id=659926286 instance=ExtResource("14_0hilk")]
-transform = Transform3D(1, 0, 5.7620454e-08, 0, 1, 0, -5.7620454e-08, 0, 1, 13.822677, 1, 10.677849)
-
-[node name="enemyTest3" parent="." unique_id=2015296958 instance=ExtResource("14_0hilk")]
-transform = Transform3D(-1, 0, 2.9802322e-08, 0, 1, 0, -2.9802322e-08, 0, -1, -4.0712214, 1, 0.5275185)
-allowedDisToPlayer = 20.0
-
-[node name="enemyTest4" parent="." unique_id=684824934 instance=ExtResource("14_0hilk")]
-transform = Transform3D(-1, 0, 2.9802322e-08, 0, 1, 0, -2.9802322e-08, 0, -1, 3.9287786, 1, 0.5275185)
-allowedDisToPlayer = 20.0
-
 [node name="elevator" type="StaticBody3D" parent="." unique_id=487984372]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.090118945, -6.7270255)
 script = ExtResource("16_uy53l")
@@ -426,6 +412,22 @@ omni_range = 23.749
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 19, -7)
 levelChange = "res://scenes/levels/level_one.tscn"
 exitSize = Vector3(14, 0.2, 9)
+
+[node name="enemies" type="Node" parent="." unique_id=319327173]
+
+[node name="enemyTest" parent="enemies" unique_id=146386525 instance=ExtResource("14_0hilk")]
+transform = Transform3D(1, 0, 5.7620454e-08, 0, 1, 0, -5.7620454e-08, 0, 1, 15.928779, 1, 9.713747)
+
+[node name="enemyTest2" parent="enemies" unique_id=659926286 instance=ExtResource("14_0hilk")]
+transform = Transform3D(1, 0, 5.7620454e-08, 0, 1, 0, -5.7620454e-08, 0, 1, 13.822677, 1, 10.677849)
+
+[node name="enemyTest3" parent="enemies" unique_id=2015296958 instance=ExtResource("14_0hilk")]
+transform = Transform3D(-1, 0, 2.9802322e-08, 0, 1, 0, -2.9802322e-08, 0, -1, -4.0712214, 1, 0.5275185)
+allowedDisToPlayer = 20.0
+
+[node name="enemyTest4" parent="enemies" unique_id=684824934 instance=ExtResource("14_0hilk")]
+transform = Transform3D(-1, 0, 2.9802322e-08, 0, 1, 0, -2.9802322e-08, 0, -1, 3.9287786, 1, 0.5275185)
+allowedDisToPlayer = 20.0
 
 [connection signal="body_entered" from="elevator/Area3D" to="elevator" method="_on_area_3d_body_entered"]
 [connection signal="body_exited" from="elevator/Area3D" to="elevator" method="_on_area_3d_body_exited"]

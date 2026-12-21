@@ -43,6 +43,7 @@ func _ready() -> void:
 	disToPlayer.global_rotation.y = 0
 	nav.target_desired_distance = allowedDisToPlayer
 	shootTimer.wait_time = randf_range(1.4, 2)
+	speed = randi_range(6, 7)
 	
 
 

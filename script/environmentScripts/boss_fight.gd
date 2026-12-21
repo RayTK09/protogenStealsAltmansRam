@@ -50,6 +50,12 @@ func _process(_delta: float) -> void:
 		wave += 1
 	if activeEnemies == allowedEnemies:
 		spawnWave = false
+	
+	if get_node("ram altman") == null and getEnemies != null:
+		getEnemies.queue_free()
+		$checkActiveEnemies.stop()
+		await get_tree().create_timer(3).timeout
+		get_tree().change_scene_to_file("res://scenes/levels/win_screen.tscn")
 
 
 func spawnEnemy():

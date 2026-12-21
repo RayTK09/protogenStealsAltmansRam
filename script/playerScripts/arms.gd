@@ -7,9 +7,12 @@ class_name arms
 @onready var stateMachine = $AnimationTree
 @onready var subCam := %weaponCam
 @onready var rocket := $Armature/Skeleton3D/weaponMeshes/launcher/rocket
+@onready var reloadTimer := $reload
 
 @export var currentWeapon : int
 @export var currentState := state.IDLE
+
+var isResetting := false
 
 enum state {
 	IDLE,
@@ -117,20 +120,69 @@ func changeWeapon():
 
 
 func reload(reloadTime : float):
-	stateMachine["parameters/conditions/reload"] = true
+	#save the state of the guns
 	changeAnimation(state.IDLE)
 	var pistol = stateMachine["parameters/conditions/pistolEquip"]
 	var rifle = stateMachine["parameters/conditions/rifleEquip"]
 	var shotgun = stateMachine["parameters/conditions/shotgunEquip"]
+	#change all states to false
 	stateMachine["parameters/conditions/pistolEquip"] = false
 	stateMachine["parameters/conditions/rifleEquip"] = false
 	stateMachine["parameters/conditions/shotgunEquip"] = false
+	stateMachine["parameters/pistol/conditions/fire"] = false
+	stateMachine["parameters/rifle/conditions/fire"] = false
+	stateMachine["parameters/rifle/conditions/smgFire"] = false
+	stateMachine["parameters/shotgun/conditions/fire"] = false
+	stateMachine["parameters/pistol/conditions/fire"] = false
+	#then set reload
+	stateMachine["parameters/conditions/reload"] = true
+	
 	if currentWeapon == weapon.RPG:
 		stateMachine["parameters/reload/TimeScale/scale"] = 0.33
 	else:
 		stateMachine["parameters/reload/TimeScale/scale"] = 1
-	await get_tree().create_timer(reloadTime).timeout
+		
+	reloadTimer.wait_time = reloadTime
+	reloadTimer.start()
+	await reloadTimer.timeout
 	stateMachine["parameters/conditions/reload"] = false
 	stateMachine["parameters/conditions/pistolEquip"] = pistol
 	stateMachine["parameters/conditions/rifleEquip"] = rifle
 	stateMachine["parameters/conditions/shotgunEquip"] = shotgun
+
+
+func reset(gun):
+	match gun:
+		weapon.PISTOL:
+			stateMachine["parameters/conditions/pistolEquip"] = true
+			stateMachine["parameters/conditions/rifleEquip"] = false
+			stateMachine["parameters/conditions/shotgunEquip"] = false
+			stateMachine["parameters/pistol/conditions/fire"] = false
+			stateMachine["parameters/pistol/conditions/idle"] = true
+		weapon.RIFLE:
+			stateMachine["parameters/conditions/pistolEquip"] = false
+			stateMachine["parameters/conditions/rifleEquip"] = true
+			stateMachine["parameters/conditions/shotgunEquip"] = false
+			stateMachine["parameters/rifle/conditions/fire"] = false
+			stateMachine["parameters/rifle/conditions/idle"] = true
+		weapon.SMG:
+			stateMachine["parameters/conditions/pistolEquip"] = false
+			stateMachine["parameters/conditions/rifleEquip"] = true
+			stateMachine["parameters/conditions/shotgunEquip"] = false
+			stateMachine["parameters/rifle/conditions/smgFire"] = false
+			stateMachine["parameters/rifle/conditions/idle"] = true
+		weapon.SHOTGUN:
+			stateMachine["parameters/conditions/pistolEquip"] = false
+			stateMachine["parameters/conditions/rifleEquip"] = false
+			stateMachine["parameters/conditions/shotgunEquip"] = true
+			stateMachine["parameters/shotgun/conditions/fire"] = false
+			stateMachine["parameters/shotgun/conditions/idle"] = true
+		weapon.RPG:
+			stateMachine["parameters/conditions/pistolEquip"] = true
+			stateMachine["parameters/conditions/rifleEquip"] = false
+			stateMachine["parameters/conditions/shotgunEquip"] = false
+			stateMachine["parameters/pistol/conditions/fire"] = false
+			stateMachine["parameters/pistol/conditions/idle"] = true
+	
+	stateMachine["parameters/conditions/reload"] = false
+	reloadTimer.stop()
