@@ -4,11 +4,13 @@ const BULLETDMG : int = -10
 const RAMDMG : int = -80
 
 @onready var bullet := preload("res://scenes/bullet.tscn")
-@onready var getBullets := $activeBullets
 @onready var shootTimer := $Timer
 @onready var healthBar := $healthBar/red
 @onready var canSeePlayer := $RayCast3D
 @onready var movePoints := get_parent().get_node("altmanPoints")
+@onready var attackTimer := $changeAttack
+@onready var attackCooldown := $attackCooldown
+
 
 @export var currentAttack := attacks.IDLE
 @export var bossHealth : int = 5000
@@ -16,6 +18,7 @@ const RAMDMG : int = -80
 var currentHealth : int
 var getPlayer
 var playerDamage = BULLETDMG
+var newPosition : Vector3
 
 
 enum attacks {
@@ -34,11 +37,20 @@ func _process(_delta: float) -> void:
 	
 	$MeshInstance3D.look_at(getPlayer.global_position)
 	
+	if attackTimer.is_stopped() and attackCooldown.is_stopped():
+		attackTimer.wait_time = randi_range(15, 20)
+		currentAttack = randi_range(1, attacks.size() - 1)
+		attackTimer.start()
+	
 	if currentAttack == attacks.IDLE:
-		pass
+		newPosition = movePoints.get_child(0).global_position
 	else:
+		if currentAttack == attacks.EXPLODE:
+			newPosition = movePoints.get_child(0).global_position
 		if shootTimer.is_stopped():
 			shootTimer.start()
+	
+	position = lerp(position, newPosition, 0.05)
 	
 	canSeePlayer.target_position = getPlayer.global_position - position
 	
@@ -69,14 +81,13 @@ func explosiveRam():
 	newBullet.position = Vector3(randi_range(-20, 20), 35, randi_range(-20, 20))
 	newBullet.damage = playerDamage
 	newBullet.player = getPlayer
-	
 
 
 func checkPlayerPointDistances():
 	var points : Array = movePoints.get_children()
 	for i in points.size():
-		if points[i].playerDistance < 25:
-			position = points[i].global_position
+		if points[i].playerDistance < 20:
+			newPosition = points[i].global_position
 
 
 func _on_timer_timeout() -> void:
@@ -91,3 +102,8 @@ func _on_timer_timeout() -> void:
 		attacks.EXPLODE:
 			playerDamage = RAMDMG
 			explosiveRam()
+
+
+func _on_change_attack_timeout() -> void:
+	currentAttack = attacks.IDLE
+	attackCooldown.start()

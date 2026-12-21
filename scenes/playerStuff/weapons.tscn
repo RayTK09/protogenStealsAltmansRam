@@ -52,7 +52,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 0.5, 0)
 
 [node name="RayCast3D" type="RayCast3D" parent="shotgunPellets" unique_id=782961555]
 target_position = Vector3(0, 0, -500)
-collision_mask = 2
+collision_mask = 34
 debug_shape_custom_color = Color(1, 1, 1, 1)
 
 [node name="Node3D" type="Node3D" parent="shotgunPellets/RayCast3D" unique_id=1536750766]
@@ -60,7 +60,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -14.5)
 
 [node name="RayCast3D2" type="RayCast3D" parent="shotgunPellets" unique_id=126528566]
 target_position = Vector3(0, 0, -500)
-collision_mask = 2
+collision_mask = 34
 debug_shape_custom_color = Color(1, 1, 1, 1)
 
 [node name="Node3D" type="Node3D" parent="shotgunPellets/RayCast3D2" unique_id=1431515597]
@@ -68,7 +68,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -14.5)
 
 [node name="RayCast3D3" type="RayCast3D" parent="shotgunPellets" unique_id=1084084382]
 target_position = Vector3(0, 0, -500)
-collision_mask = 2
+collision_mask = 34
 debug_shape_custom_color = Color(1, 1, 1, 1)
 
 [node name="Node3D" type="Node3D" parent="shotgunPellets/RayCast3D3" unique_id=1562967238]
@@ -76,7 +76,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -14.5)
 
 [node name="RayCast3D4" type="RayCast3D" parent="shotgunPellets" unique_id=1937292317]
 target_position = Vector3(0, 0, -500)
-collision_mask = 2
+collision_mask = 34
 debug_shape_custom_color = Color(1, 1, 1, 1)
 
 [node name="Node3D" type="Node3D" parent="shotgunPellets/RayCast3D4" unique_id=1387417696]
@@ -84,7 +84,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -14.5)
 
 [node name="RayCast3D5" type="RayCast3D" parent="shotgunPellets" unique_id=263743903]
 target_position = Vector3(0, 0, -500)
-collision_mask = 2
+collision_mask = 34
 debug_shape_custom_color = Color(1, 1, 1, 1)
 
 [node name="Node3D" type="Node3D" parent="shotgunPellets/RayCast3D5" unique_id=140593674]
@@ -92,7 +92,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -14.5)
 
 [node name="RayCast3D6" type="RayCast3D" parent="shotgunPellets" unique_id=1659941387]
 target_position = Vector3(0, 0, -500)
-collision_mask = 2
+collision_mask = 34
 debug_shape_custom_color = Color(1, 1, 1, 1)
 
 [node name="Node3D" type="Node3D" parent="shotgunPellets/RayCast3D6" unique_id=1656105672]

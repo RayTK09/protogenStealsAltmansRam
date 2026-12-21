@@ -5,7 +5,6 @@
 [ext_resource type="PackedScene" uid="uid://nwf3gw3x7a60" path="res://scenes/playerStuff/weaponPickup.tscn" id="3_iyx0m"]
 [ext_resource type="PackedScene" uid="uid://bnjrcnrhfqgjt" path="res://scenes/environmentStuff/health_station.tscn" id="5_7115g"]
 [ext_resource type="PackedScene" uid="uid://dyxa6jpcmdtyq" path="res://scenes/enemyStuff/health_pickup.tscn" id="5_koekj"]
-[ext_resource type="PackedScene" uid="uid://ddtpmm6quxevp" path="res://scenes/enemyStuff/ram_altman.tscn" id="6_koekj"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_bl13t"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -107,6 +106,3 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 5.7,
 
 [node name="healthPickup" parent="." unique_id=2042489557 instance=ExtResource("5_koekj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2362385, 1.1500002, -6.3073435)
-
-[node name="ram altman" parent="." unique_id=2018575660 instance=ExtResource("6_koekj")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -13, 2, 0)

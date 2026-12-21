@@ -57,7 +57,7 @@ func spawnEnemy():
 	var spawnPoint := randi_range(0, spawners.size() - 1)
 	currnetEnemy.attack = randi_range(-10, -30)
 	currnetEnemy.enemyType = randi_range(0, currnetEnemy.type.size() - 1)
-	currnetEnemy.speed = randi_range(6, 10)
+	currnetEnemy.speed = randi_range(6, 8)
 	getEnemies.add_child(currnetEnemy)
 	currnetEnemy.position = spawners[spawnPoint].global_position
 	currnetEnemy.playerDetected = true

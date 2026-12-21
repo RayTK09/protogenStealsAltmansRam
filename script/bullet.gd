@@ -10,7 +10,9 @@ class_name bullets
 @onready var bulletMesh := $meshRotation/bulletMesh
 @onready var rocketMesh := $meshRotation/rocketMesh
 @onready var ramMesh := $meshRotation/RAM
-#sfx
+@onready var ramWarning := $meshRotation/RAM/MeshInstance3D
+@onready var getFloor : RayCast3D = $RayCast3D
+#vfx
 @onready var explosion := load("res://scenes/effects/vfx_ground_explosion_01.tscn")
 
 @export var bulletType := type.BULLET
@@ -58,6 +60,8 @@ func _physics_process(delta: float) -> void:
 			type.RAM:
 				linear_velocity = Vector3(0, -speed, 0)
 				dodgeArea.monitoring = false
+				if getFloor.is_colliding():
+					ramWarning.global_position.y = getFloor.get_collision_point().y
 				
 				var colliding = get_colliding_bodies()
 				if colliding != []:

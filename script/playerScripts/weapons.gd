@@ -11,7 +11,7 @@ const RPG_AMMO := 1
 const PISTOL_DMG := 5
 const RIFLE_DMG := 20
 const SMG_DMG := 7
-const SHOTGUN_DMG := 40
+const SHOTGUN_DMG := 80
 const RPG_DMG := 100
 
 const DEFAULT_TTF := 0.2
