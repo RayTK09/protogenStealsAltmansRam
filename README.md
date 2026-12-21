@@ -14,7 +14,9 @@ R to reload<br>
 SHIFT to dash<br>
 go up to a wall to wallrun<br>
 pick up the guns from the floor.<br>
-perfectly dashing from an enemies bullet will cause you to move in slow motion
+perfectly dashing from an enemies bullet will cause you to move in slow motion<br>
+E to interact with health stations<br>
+Dropped RAM give you health
 
 # Download link
 https://github.com/RayTK09/protogenStealsAltmansRam/releases/tag/v0.3
